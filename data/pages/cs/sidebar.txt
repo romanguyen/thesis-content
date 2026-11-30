@@ -29,6 +29,6 @@
   * [[cs:results:start|Výsledky]]
   * [[cs:projekty:start|Projekty]]
   * [[cs:faq:start|FAQ]]
-  * [[https://www.metacentrum.cz/cs/job_offers/|Volná místa]]
+  * [[cs:job_offers:start|Volná místa]]
   * [[cs:news:start|Novinky]]
   * [[cs:outages:start|Odstávky]]

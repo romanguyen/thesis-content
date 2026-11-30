@@ -1,0 +1,19 @@
+====== Volná místa ======
+
+Hledáme nové kolegy na různé pozice, začínající i zkušené.
+
+MetaCentrum je výpočetní centrum pro vědu a výzkum v České republice. Jako Česká národní gridová infrastruktura (NGI_CZ) je součástí Evropské gridové infrastruktury (EGI) a propojuje výpočetní a úložné kapacity akademické komunity v ČR.
+
+===== Co vás čeká =====
+
+  * rozvoj e-infrastruktury, na které vědci řeší výpočetně náročné úlohy,
+  * výzkum a vývoj pro spolehlivý, bezpečný a výkonný provoz infrastruktury,
+  * spolupráce na mezinárodních projektech.
+
+Pracovat můžete v Praze, Brně nebo Plzni.
+
+===== Aktuální nabídky =====
+
+Spřátelené pracoviště na Masarykově univerzitě v Brně hledá **specialistu nebo specialistku repozitářových systémů**. Náplní práce je provázet vědecké týmy vznikem datových repozitářů v Národní repozitářové platformě (NRP) a systému CESNET Invenio. Podrobnosti: [[https://www.jobs.cz/fp/masarykova-univerzita-297802/2001213968/|nabídka na Jobs.cz]].
+
+Aktuální přehled nabídek je na [[https://www.metacentrum.cz/cs/job_offers/|webu MetaCentra]].

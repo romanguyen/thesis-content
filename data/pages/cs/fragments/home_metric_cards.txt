@@ -6,4 +6,4 @@ Format: `Title|Target page id or URL|Bootstrap icon class`
 * Výzkum|projekty:start|bi-search
 * Spolupráce s průmyslem|sluzby:start|bi-gear-wide-connected
 * Pro uživatele|vo:start|bi-people
-* Právě hledáme|about:start|bi-briefcase
+* Právě hledáme|https://www.metacentrum.cz/cs/job_offers/|bi-briefcase

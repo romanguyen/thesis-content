@@ -13,5 +13,10 @@ MetaCentrum** koordinuje**** pořizování nákladného**** programového a apli
   * [[cs:cloud:start|MetaCloud]]
   * [[cs:resources:hardware:start|Seznam HW vybavení]]
 
+===== Naše výpočetní zdroje =====
+{{youtube>m_X7faF70LA?560x315|MetaCentrum – Our Computing Resources}}
+
+Video na YouTube: [[https://www.youtube.com/watch?v=m_X7faF70LA|MetaCentrum – Our Computing Resources]] (4 min)
+
 ===== Mapa rozmístění HW =====
 {{:resources:metacentrum-hw-map-2016.png|Mapa rozmístění HW center MetaCentra (stav 2016)}}

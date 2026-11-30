@@ -13,6 +13,11 @@ MetaCentrum** supports the research projects** in many research disciplines, to 
   * [[en:cloud:start|MetaCloud]]
   * [[en:resources:hardware:start|List of HW]]
 
+===== Our computing resources =====
+{{youtube>m_X7faF70LA?560x315|MetaCentrum – Our Computing Resources}}
+
+Video on YouTube: [[https://www.youtube.com/watch?v=m_X7faF70LA|MetaCentrum – Our Computing Resources]] (4 min)
+
 ===== Map of HW centres =====
 {{:resources:metacentrum-hw-map-2016.png|Map of MetaCentrum HW centres (as of 2016)}}
 

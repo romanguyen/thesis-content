@@ -29,5 +29,6 @@
   * [[en:results:start|Results]]
   * [[en:projekty:start|Projects]]
   * [[en:faq:start|FAQ]]
+  * [[en:job_offers:start|Open positions]]
   * [[en:news:start|News]]
   * [[en:outages:start|Outages]]

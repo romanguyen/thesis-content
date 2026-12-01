@@ -1,0 +1,19 @@
+====== Open positions ======
+
+We are looking for new colleagues for a range of positions, whether you are starting out or already experienced.
+
+MetaCentrum is the computing centre for science and research in the Czech Republic. As the Czech National Grid Infrastructure (NGI_CZ) it is part of the European Grid Infrastructure (EGI) and connects the computing and storage capacity of the Czech academic community.
+
+===== What to expect =====
+
+  * developing the e-infrastructure on which researchers run demanding computations,
+  * research and development for reliable, secure and fast operation of the infrastructure,
+  * work on international projects.
+
+You can work in Prague, Brno or Pilsen.
+
+===== Current openings =====
+
+A partner workplace at Masaryk University in Brno is looking for a **repository systems specialist** to guide research teams through setting up data repositories on the National Repository Platform (NRP) and CESNET Invenio. Details: [[https://www.jobs.cz/fp/masarykova-univerzita-297802/2001213968/|offer on Jobs.cz]] (in Czech).
+
+The up-to-date list is on the [[https://www.metacentrum.cz/cs/job_offers/|MetaCentrum website]] (in Czech).

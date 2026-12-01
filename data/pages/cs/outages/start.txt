@@ -9,6 +9,7 @@ Informace o plánované údržbě a omezeních výpočetní infrastruktury. Aktu
 
 ===== Obnova provozu S3 úložiště CL4 =====
   * **Termín:** 9.–12. 10. 2026
+  * **Stav:** částečně obnoveno; při poslední aktualizaci probíhala migrace dat
   * **Dopad:** pouze malá část uživatelů; projektových adresářů se to netýká
   * **Dotčené služby:** objektové úložiště CL4 (S3)
 
@@ -18,6 +19,7 @@ Softwarová chyba byla opravena. Standardní endpoint https://s3.cl4.du.cesnet.c
 
 ===== Omezená dostupnost služeb (DDoS útok) =====
   * **Termín:** 7. 10. 2026
+  * **Stav:** v době oznámení probíhal; vyřešení nebylo oznámeno
   * **Dopad:** dočasná nedostupnost některých frontendů a diskového pole
   * **Dotčené služby:** vybrané frontendy, /storage/brno2
 
@@ -25,6 +27,7 @@ V současné době čelíme DDoS útoku, který způsobuje dočasnou nedostupnos
 
 ===== Zaplněné diskové pole /storage/brno12-cerit =====
   * **Termín:** od 6. 10. 2026, konec zatím neurčen
+  * **Stav:** v době oznámení trval; konec nebyl oznámen
   * **Dopad:** zápis selhává s chybou "No space left on device"
   * **Dotčené služby:** /storage/brno12-cerit
 
@@ -34,6 +37,7 @@ Po smazání dat bude trvat pět dní, než se změna projeví na kapacitě úlo
 
 ===== Plánovaný výpadek diskového pole /storage/praha1 =====
   * **Termín:** 5.–10. 10. 2026
+  * **Stav:** plánovaná odstávka; dokončení nebylo oznámeno
   * **Dopad:** 5. 10. několikahodinová nedostupnost pole, poté dosynchronizace na pozadí
   * **Dotčené služby:** /storage/praha1 (/storage/vestec1); pražské výpočetní uzly s domovským adresářem na tomto poli
 
@@ -43,6 +47,7 @@ Od 5. října budete moci na novém poli standardně pracovat. Přibližně 5 dn
 
 ===== Služba usegalaxy.cz je dočasně nedostupná =====
   * **Termín:** 18.–24. 9. 2026
+  * **Stav:** vyřešeno (aktualizace 24. 9.)
   * **Dopad:** služba byla nedostupná; běžící úlohy nebyly přerušeny
   * **Dotčené služby:** usegalaxy.cz
 

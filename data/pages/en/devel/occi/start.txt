@@ -8,10 +8,10 @@ rOCCI is a suite of libraries, a command-line client application and a server-si
 
 The rOCCI suite consists of the following components:
 
-* ** rOCCI-core** is an implementation of the OCCI class structure in Ruby. It allows developers to work with OCCI concepts hands-on, treating OCCI classes as actual classes in their program.
-* ** rOCCI-api** is a library for OCCI transport over HTTPs.
-* ** rOCCI-server** is a stateless translation service that accepts OCCI requests, contacts an underlying Cloud Management Framework through a product-specific backend, and translates its response back to OCCI. Backends for different cloud management frameworks as well as popular public cloud services are available. An up-to-date overview of the implementation status of various beckends can be found at the developers' Backend Development Status page.
-* ** rOCCI-cli** is a command-line client, allowing management of cloud resources in any cloud site that exposes an OCCI interface.
+  * ** rOCCI-core** is an implementation of the OCCI class structure in Ruby. It allows developers to work with OCCI concepts hands-on, treating OCCI classes as actual classes in their program.
+  * ** rOCCI-api** is a library for OCCI transport over HTTPs.
+  * ** rOCCI-server** is a stateless translation service that accepts OCCI requests, contacts an underlying Cloud Management Framework through a product-specific backend, and translates its response back to OCCI. Backends for different cloud management frameworks as well as popular public cloud services are available. An up-to-date overview of the implementation status of various beckends can be found at the developers' Backend Development Status page.
+  * ** rOCCI-cli** is a command-line client, allowing management of cloud resources in any cloud site that exposes an OCCI interface.
 
 Cloud users who wish to manage their resources over OCCI may chose from among several implementation approaches. They may use rOCCI-core and rOCCI-api libraries in their own Ruby-based applications. They may also wrap around the existing rOCCI-cli command line client. Other client-side OCCI implementations (e.g., jOCCI) are also available.
 

@@ -440,9 +440,9 @@ Thank you very much for the service and support and for the possibility to work 
 
 Já v současné době Cplex úlohy počítám jinde, nicméně se ptám s ohledem do budoucna, jelikož shledávám ovládání MetaCcentra asi nejlepší z toho kam mám přístup:
 
-* [[http://www.calculquebec.ca/en/resources/compute-servers/guillimin]]
-* [[http://www.calculquebec.ca/en/resources/compute-servers/mammouth|http://www.calculquebec.ca/en/resources/compute-servers/mammouth-parallele-ii]]
-* [[http://www.calculquebec.ca/en/resources/compute-servers/briaree]]
+  * [[http://www.calculquebec.ca/en/resources/compute-servers/guillimin]]
+  * [[http://www.calculquebec.ca/en/resources/compute-servers/mammouth|http://www.calculquebec.ca/en/resources/compute-servers/mammouth-parallele-ii]]
+  * [[http://www.calculquebec.ca/en/resources/compute-servers/briaree]]
 
 takže jej používám nejradši. Dík Kozák :D
 

@@ -6,8 +6,8 @@ Comments and questiones concerning MetaCentrum VO operation, such as membership,
 
 If you have any comments or questions about the clouds, please send uz an e-mail to appropriate address according to the cloud you use:
 
-* MetaCloud - [[cloud@metacentrum.cz|cloud@metacentrum.cz]]
-* FedCloud - [[fedcloud@metacentrum.cz|fedcloud@metacentrum.cz]]
+  * MetaCloud - [[cloud@metacentrum.cz|cloud@metacentrum.cz]]
+  * FedCloud - [[fedcloud@metacentrum.cz|fedcloud@metacentrum.cz]]
 
 Primary contact for solving general problems related to MetaCentrum NGI operation as well as other virtual organizations managed by MetaCentrum is the adress [[support@metacentrum.cz|support@metacentrum.cz]].
 

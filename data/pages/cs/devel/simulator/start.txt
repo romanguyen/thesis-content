@@ -67,10 +67,10 @@ The correctness of the simulator was checked by analyzing the implementations of
 More details can be found via the references in the next section.
 
 ===== Publications =====
-* KLUSÁČEK, Dalibor a Šimon TÓTH a Gabriela PODOLNÍKOVÁ. Complex Job Scheduling Simulations with Alea 4. In** Ninth EAI International Conference on Simulation Tools and Techniques**, Prague, 2016.
-* KLUSÁČEK, Dalibor a Hana RUDOVÁ. Alea 2 - Job Scheduling Simulator. In** 3rd International Conference on Simulation Tools and Techniques**. Institute for Computer Sciences, Social-Informatics and Telecommunications Engineering (ICST), Brussels, 2010.
-* KLUSÁČEK, Dalibor a Luděk MATYSKA a Hana RUDOVÁ. Alea - Grid Scheduling Simulation Environment. In** Parallel Processing and Applied Mathematics**. Springer, Lecture Notes in Computer Science 4967, pages 1029-1038, 2008.
-* KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Data Representation of Large Job Schedules. In** MEMICS 2011, Revised Selected Papers**. Springer, Lecture Notes in Computer Science 7119, pages 103-113, 2011.
-* KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Grid Scheduling through the Incremental Schedule-based Approach.** Computational Intelligence**, Wiley-Blackwell Publishing, Inc, 27(1), pages. 4-22, 2011.
-* Alea - GridSim based Job Scheduling Simulator. Webpage: [[https://github.com/aleasimulator/alea]]
-* KLUSÁČEK, Dalibor. ALEA 3 GridSim based Grid Scheduling Simulator. Webpage: [[http://www.fi.muni.cz/~xklusac/alea/]]
+  * KLUSÁČEK, Dalibor a Šimon TÓTH a Gabriela PODOLNÍKOVÁ. Complex Job Scheduling Simulations with Alea 4. In** Ninth EAI International Conference on Simulation Tools and Techniques**, Prague, 2016.
+  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Alea 2 - Job Scheduling Simulator. In** 3rd International Conference on Simulation Tools and Techniques**. Institute for Computer Sciences, Social-Informatics and Telecommunications Engineering (ICST), Brussels, 2010.
+  * KLUSÁČEK, Dalibor a Luděk MATYSKA a Hana RUDOVÁ. Alea - Grid Scheduling Simulation Environment. In** Parallel Processing and Applied Mathematics**. Springer, Lecture Notes in Computer Science 4967, pages 1029-1038, 2008.
+  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Data Representation of Large Job Schedules. In** MEMICS 2011, Revised Selected Papers**. Springer, Lecture Notes in Computer Science 7119, pages 103-113, 2011.
+  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Grid Scheduling through the Incremental Schedule-based Approach.** Computational Intelligence**, Wiley-Blackwell Publishing, Inc, 27(1), pages. 4-22, 2011.
+  * Alea - GridSim based Job Scheduling Simulator. Webpage: [[https://github.com/aleasimulator/alea]]
+  * KLUSÁČEK, Dalibor. ALEA 3 GridSim based Grid Scheduling Simulator. Webpage: [[http://www.fi.muni.cz/~xklusac/alea/]]

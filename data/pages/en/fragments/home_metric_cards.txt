@@ -2,8 +2,8 @@
 
 Format: `Title|Target page id or URL|Bootstrap icon class`
 
-* Supercomputers|resources:hardware:start|bi-diagram-3
-* Research|projekty:start|bi-search
-* Industry cooperation|sluzby:start|bi-gear-wide-connected
-* For users|vo:start|bi-people
-* Open positions|job_offers:start|bi-briefcase
+  * Supercomputers|resources:hardware:start|bi-diagram-3
+  * Research|projekty:start|bi-search
+  * Industry cooperation|sluzby:start|bi-gear-wide-connected
+  * For users|vo:start|bi-people
+  * Open positions|job_offers:start|bi-briefcase

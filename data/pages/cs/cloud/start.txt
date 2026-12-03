@@ -6,23 +6,23 @@ Cloud rozhraní je určeno pro řešení nestandardních požadavků uživatelů
 MetaCloud nabízí virtuální výpočetní prostředí přístupné prostřednictvím uživatelsky přívětivého webového rozhraní [[https://carach1.ics.muni.cz/|OpenNebula Sunstone]].
 
 ==== Výhody použití MetaCloudu: ====
-* Vysoká škálovatelnost - virtuální stroj lze vytvořit podle vašich požadavků.
-* Snadná přístupnost - virtuální stroje se spravují jednoduchým webovým rozhraním.
-* Flexibilita použití zdrojů - správu vašeho virtuálního stroje máte plně ve svých rukou. Můžete na něj instalovat vlastní programy, spouštět výpočty bez nutnosti někoho kontaktovat.
-* Úložné kapacity - vaše data můžete ukládat ve virtuálním stroji (pomocí sdíleného úložiště, Amazon S3 API, GridFTP) .
-* Použití je zdarma pro všechny členy akademické obce.
+  * Vysoká škálovatelnost - virtuální stroj lze vytvořit podle vašich požadavků.
+  * Snadná přístupnost - virtuální stroje se spravují jednoduchým webovým rozhraním.
+  * Flexibilita použití zdrojů - správu vašeho virtuálního stroje máte plně ve svých rukou. Můžete na něj instalovat vlastní programy, spouštět výpočty bez nutnosti někoho kontaktovat.
+  * Úložné kapacity - vaše data můžete ukládat ve virtuálním stroji (pomocí sdíleného úložiště, Amazon S3 API, GridFTP) .
+  * Použití je zdarma pro všechny členy akademické obce.
 
 ==== Získejte přístup do Cloudu. ====
-* [[cs:vo:metavo:start|Podejte přihlášku do MetaCentra]]
-* [[https://perun.metacentrum.cz/fed/registrar/?vo=meta&group=metacloud|Připojte se do skupiny MetaCloud.]]
-* Vytvořte si virtuální stroje ve [[https://cloud.metacentrum.cz/|webovém rozhraní]].
+  * [[cs:vo:metavo:start|Podejte přihlášku do MetaCentra]]
+  * [[https://perun.metacentrum.cz/fed/registrar/?vo=meta&group=metacloud|Připojte se do skupiny MetaCloud.]]
+  * Vytvořte si virtuální stroje ve [[https://cloud.metacentrum.cz/|webovém rozhraní]].
 
 ==== Máte otázky? ====
 [[http://meta.cesnet.cz/wiki/Kategorie:Cloudy|Projděte si tutoriály MetaCloudu na wiki.]]
 
 nebo
 
-* Napište nám na** cloud@metacentrum.cz**. Váš email bude zaznamenán v našem interním tiketovacím systému.
+  * Napište nám na** cloud@metacentrum.cz**. Váš email bude zaznamenán v našem interním tiketovacím systému.
 
 ** HW zdroje**
 

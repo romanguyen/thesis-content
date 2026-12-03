@@ -20,6 +20,13 @@ git commit -m "Update wiki content"
 git push origin feat/update-page
 ```
 
+`scripts/git_pr_check.php` (the required `validate-content-repo` check runs it with `--mode=all`) fails on paths outside
+the allowlist, CRLF, trailing whitespace, a missing final newline, unbalanced `[[ ]]` or `{{ }}`, e-mail links written as
+`[[mailto:x@y|text]]` (DokuWiki renders them as `mailto:mailto:x@y`; write `[[x@y|text]]` or `<x@y>`) and internal
+links to a page missing from `data/pages`. Link targets are resolved with DokuWiki's ID rules (relative links, `ns:` start
+pages, anchors); links to DokuWiki's bundled `wiki:` and `playground:` pages are not checked. List lines that start with
+`* ` or `- ` without the two leading spaces only produce a warning. Checker regressions: `php scripts/tests/git_pr_check.php`.
+
 ## How content reaches the demo server
 
 The server keeps a clone of `main` and updates it every 5 minutes with `deploy/content-pull.sh` from the

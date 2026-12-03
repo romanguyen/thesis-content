@@ -3,7 +3,7 @@
 **Static prototype snapshot, not current availability.** Its observation date and upstream provenance are not established here. Use the [[https://my.metacentrum.cz/|MetaCentrum resource portal]] for current information.
 
 This page redesign follows the original MetaVO split: inventory first, technical profile second.
-Use `Detail` in the cluster table to open full machine profile in the side drawer.
+Use **Detail** in the cluster table to open full machine profile in the side drawer.
 
 ===== Institution overview =====
 

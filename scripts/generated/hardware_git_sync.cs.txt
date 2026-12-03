@@ -1,9 +1,9 @@
-====== Hardware (Git Sync pilot) ======
+====== Hardware (pilot synchronizace z Gitu, ukázková data) ======
 
-Tato stránka je generována z kanonického zdroje hardware pro experimenty s Git integrací.
+Tato stránka je generována ze souboru ''scripts/hardware_clusters.json'' skriptem ''scripts/git_hardware_sync.php''.
 
-  * Zdrojový repozitář: **CESNET/metacentrum-user-docs**
-  * Poslední aktualizace zdroje: **2026-04-08**
+  * Zdroj dat: **ručně psaná ukázka, nepochází z žádného systému MetaCentra ani CESNETu; hodnoty nebyly ověřeny proti skutečnému hardwaru**
+  * Data poprvé uložena do Gitu: **2026-04-16**
 
 ---- GENERATED:BEGIN hardware-clusters ----
 

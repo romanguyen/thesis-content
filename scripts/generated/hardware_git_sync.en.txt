@@ -1,9 +1,9 @@
-====== Hardware (Git Sync Pilot) ======
+====== Hardware (Git sync pilot, sample data) ======
 
-This page is generated from a canonical hardware source used for Git integration experiments.
+This page is generated from ''scripts/hardware_clusters.json'' by ''scripts/git_hardware_sync.php''.
 
-  * Source repository: **CESNET/metacentrum-user-docs**
-  * Last source update: **2026-04-08**
+  * Data source: **hand-written sample, not taken from any MetaCentrum or CESNET system; the values were not checked against the real hardware**
+  * Data first committed: **2026-04-16**
 
 ---- GENERATED:BEGIN hardware-clusters ----
 

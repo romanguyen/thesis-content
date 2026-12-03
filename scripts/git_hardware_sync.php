@@ -108,12 +108,10 @@ function validateSource($data)
         return $errors;
     }
 
-    if (!isset($data['metadata']['source_repo']) || !is_string($data['metadata']['source_repo'])) {
-        $errors[] = "metadata.source_repo must be a string";
-    }
-
-    if (!isset($data['metadata']['last_updated']) || !is_string($data['metadata']['last_updated'])) {
-        $errors[] = "metadata.last_updated must be a string";
+    foreach (['source_en', 'source_cs', 'first_committed'] as $field) {
+        if (!isset($data['metadata'][$field]) || !is_string($data['metadata'][$field]) || $data['metadata'][$field] === '') {
+            $errors[] = "metadata.{$field} must be a non-empty string";
+        }
     }
 
     if (!isset($data['organizations']) || !is_array($data['organizations'])) {
@@ -159,12 +157,13 @@ function renderPage($data, $language)
 {
     $isEnglish = $language === 'en';
 
-    $title = $isEnglish ? 'Hardware (Git Sync Pilot)' : 'Hardware (Git Sync pilot)';
+    $title = $isEnglish ? 'Hardware (Git sync pilot, sample data)' : 'Hardware (pilot synchronizace z Gitu, ukázková data)';
     $intro = $isEnglish
-        ? 'This page is generated from a canonical hardware source used for Git integration experiments.'
-        : 'Tato stránka je generována z kanonického zdroje hardware pro experimenty s Git integrací.';
-    $sourceLabel = $isEnglish ? 'Source repository' : 'Zdrojový repozitář';
-    $lastUpdateLabel = $isEnglish ? 'Last source update' : 'Poslední aktualizace zdroje';
+        ? "This page is generated from ''scripts/hardware_clusters.json'' by ''scripts/git_hardware_sync.php''."
+        : "Tato stránka je generována ze souboru ''scripts/hardware_clusters.json'' skriptem ''scripts/git_hardware_sync.php''.";
+    $sourceLabel = $isEnglish ? 'Data source' : 'Zdroj dat';
+    $source = $isEnglish ? $data['metadata']['source_en'] : $data['metadata']['source_cs'];
+    $dateLabel = $isEnglish ? 'Data first committed' : 'Data poprvé uložena do Gitu';
     $clusterLabel = $isEnglish ? 'Cluster' : 'Cluster';
     $cpuLabel = 'CPU';
     $nodesLabel = $isEnglish ? 'nodes' : 'uzlů';
@@ -177,8 +176,8 @@ function renderPage($data, $language)
     $lines[] = '';
     $lines[] = $intro;
     $lines[] = '';
-    $lines[] = "  * {$sourceLabel}: **{$data['metadata']['source_repo']}**";
-    $lines[] = "  * {$lastUpdateLabel}: **{$data['metadata']['last_updated']}**";
+    $lines[] = "  * {$sourceLabel}: **{$source}**";
+    $lines[] = "  * {$dateLabel}: **{$data['metadata']['first_committed']}**";
     $lines[] = '';
     $lines[] = '---- GENERATED:BEGIN hardware-clusters ----';
     $lines[] = '';

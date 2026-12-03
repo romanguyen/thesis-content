@@ -3,7 +3,7 @@
 **Statický snímek prototypu, nikoli aktuální dostupnost.** Datum pozorování ani původ dat zde nejsou doloženy. Aktuální informace hledejte v [[https://my.metacentrum.cz/|portálu zdrojů MetaCentra]].
 
 Tato stránka kopíruje původní MetaVO rozdělení: nejprve inventář, potom technický profil.
-Použijte akci `Detail` v tabulce clusterů pro otevření plného profilu v postranním draweru.
+Použijte akci **Detail** v tabulce clusterů pro otevření plného profilu v postranním draweru.
 
 ===== Přehled institucí =====
 

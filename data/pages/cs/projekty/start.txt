@@ -327,7 +327,7 @@ Vývoj Workload Management System (WMS). WMS je používán pro interakci uživa
 ===== Další partnerské projekty =====
 Mimo vlastních projektů MetaCentra se také podílíme na řešení dalších projektů rámcově souvisejících s posláním MetaCentra. To nám na jedné straně umožňuje podílet se na řešení zajímavých projektů se zřetelem na prospěch uživatelů MetaCentra, na straně druhé nám tento přístup otevírá možnost navázat a následně prohlubovat oboustrannou spolupráci s řešiteli takýchto projektů.
 
-V případě, že máte zájem s MetaCentrem spolupracovat formou řešení samostatných projektů, které lze pod MetaCentrem zastřešit, neváhejte nás [[mailto:meta@cesnet.cz|kontaktovat]].
+V případě, že máte zájem s MetaCentrem spolupracovat formou řešení samostatných projektů, které lze pod MetaCentrem zastřešit, neváhejte nás [[meta@cesnet.cz|kontaktovat]].
 
 ~~PROJECT:CoreGRID~~
 ~~PERIOD:2004 – 2007~~

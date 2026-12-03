@@ -105,4 +105,4 @@ Chatovací rozhraní pro práci s jazykovými modely v rámci služeb AIaaS. Dok
 
 ===== Účet a pomoc =====
 
-Začínáte s MetaCentrem? Přečtěte si [[cs:faq:start#clenstvi|jak získat účet]] nebo [[https://docs.metacentrum.cz/en/docs/access/account|návod k registraci (EN)]]. S výběrem vhodné služby vám pomůže [[mailto:meta@cesnet.cz|uživatelská podpora]].
+Začínáte s MetaCentrem? Přečtěte si [[cs:faq:start#clenstvi|jak získat účet]] nebo [[https://docs.metacentrum.cz/en/docs/access/account|návod k registraci (EN)]]. S výběrem vhodné služby vám pomůže [[meta@cesnet.cz|uživatelská podpora]].

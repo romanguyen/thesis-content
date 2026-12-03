@@ -45,11 +45,11 @@ Jedenkrát ročně, obvykle na konci kalendářního roku, uživatel žádá o p
 Výpočetní a datové prostředky dostupné ve VO jsou zčásti dedikované pro jejich vlastníky a zčásti volně přístupné s prioritním přístupem pro vlastníky.
 
 ===== Uživatelská podpora =====
-Dotazy směřujte do RT systému [[mailto:meta@cesnet.cz|meta@cesnet.cz]].
+Dotazy směřujte do RT systému [[meta@cesnet.cz|meta@cesnet.cz]].
 
 ===== VO managers =====
 MetaCentrum, CESNET
 
 [[http://metavo.metacentrum.cz/|http://metavo.metacentrum.cz]]
 
-[[mailto:meta@cesnet.cz|meta@cesnet.cz]]
+[[meta@cesnet.cz|meta@cesnet.cz]]

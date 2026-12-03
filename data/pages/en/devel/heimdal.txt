@@ -24,10 +24,10 @@ Current version of [[http://www.openssh.com/|OpenSSH]] (3.4p1) contains support 
 
 Before deploying OpenSSH we used to use SSH v. 1.2.27 where we rewrote the Kerberos support entirely with the following modifications:
 
-* Ticket forwarding is moved after the authentication stage. So, it's no longer part of authentication process.
-* Acquired ticket is strored on the disk after setuid(). Until not saved it is kept in memory cache.
-* Ticket is stored in the default cache by default. A new ticket filename an be specified with the -u/-U options.
-* Client sends just account name where they want to login to (instead of kerberos principal name).
+  * Ticket forwarding is moved after the authentication stage. So, it's no longer part of authentication process.
+  * Acquired ticket is strored on the disk after setuid(). Until not saved it is kept in memory cache.
+  * Ticket is stored in the default cache by default. A new ticket filename an be specified with the -u/-U options.
+  * Client sends just account name where they want to login to (instead of kerberos principal name).
 
 The [[http://metavo.metacentrum.cz/en/docs/software/devel/gssapi_ssh_patch_0_3_3|gssapi_ssh_patch_0_3_3]] patch (also available from [[ftp://ftp.ncsa.uiuc.edu/aces/gssapi-ssh/]]) must be applied before our patch.
 Please note that lots of security bugs have been found in OpenSSH recently, which could also apply to SSH 1.2.27. You should consider using of OpenSSH instead of old SSH.

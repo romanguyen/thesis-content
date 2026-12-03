@@ -11,9 +11,9 @@ Magrathea podporuje i situaci, kdy uživatel využívá gridové prostředí pro
 ===== Architektura =====
 Magrathea se skládá ze tří hlavních komponent:
 
-* master daemon reprezentující fyzické stroje,
-* slave daemon běžící v každém virtuálním stroji,
-* status cache uchovávající informaci o stavu běžících virtuálních strojů na clusteru.
+  * master daemon reprezentující fyzické stroje,
+  * slave daemon běžící v každém virtuálním stroji,
+  * status cache uchovávající informaci o stavu běžících virtuálních strojů na clusteru.
 
 {{http://wwwtest.metacentrum.cz/export/sites/metacentrum2/cs/metacentrum/ngi/devel/architecture.png|Magrathea architecture}}
 

@@ -14,7 +14,7 @@ National Grid Infrastructure operated by CESNET for the Czech academic community
 === Contact ===
   * CESNET, z. s. p. o.
   * Zikova 4, 160 00 Praha 6
-  * [[mailto:info@cesnet.cz|info@cesnet.cz]]
+  * [[info@cesnet.cz|info@cesnet.cz]]
 </box>
 </grid>
 </bar>

@@ -8,7 +8,7 @@ Personal TCS certificates are available for users from organizations included in
 
 Here you can find manuals
 
-* [[https://pki.cesnet.cz/en/tcs-personal-user.html|For users (how to use the portal)]]
+  * [[https://pki.cesnet.cz/en/tcs-personal-user.html|For users (how to use the portal)]]
 
 ===== CESNET CA4 personal grid certsificate =====
 

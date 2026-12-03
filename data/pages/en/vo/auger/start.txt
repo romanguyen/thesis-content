@@ -26,10 +26,10 @@ System administrators can use their favourite configuration tool and use values 
 ==== Servers supporting auger ====
 Please consult VO ID card at the [[http://operations-portal.egi.eu/|Operations portal]] and BDII queries for most uptodate values.
 
-* VOMS server: voms1.grid.cesnet.cz, voms2.grid.cesnet.cz, port 15004
-* DIRAC server: [[https://dirac.france-grilles.fr/DIRAC/]]
-* LFC catalogue: lfc1.egee.cesnet.cz (used only for old files)
-* UI: ui1.grid.cesnet.cz (account created after registration)
+  * VOMS server: voms1.grid.cesnet.cz, voms2.grid.cesnet.cz, port 15004
+  * DIRAC server: [[https://dirac.france-grilles.fr/DIRAC/]]
+  * LFC catalogue: lfc1.egee.cesnet.cz (used only for old files)
+  * UI: ui1.grid.cesnet.cz (account created after registration)
 
 ===== VO managers =====
 VO auger for setup by CESNET and Institute of Physics of the Academy of Sciencies of the Czech Republic (FZU) after an approval of a collaboration board in spring 2006. FZU is a member of the Pierre Auger collaboration, CESNET provides its resources in the scope of the EGI project.

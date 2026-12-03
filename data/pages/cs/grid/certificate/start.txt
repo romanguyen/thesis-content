@@ -27,4 +27,4 @@ Přečtěte si [[https://pki.cesnet.cz/cs/ch-personal-ca4.html|návod]].
 ===== Registrace gridového certifikátu v MetaCentru =====
 Získaný gridový certifikát je třeba zaregistrovat na portále MetaCentra. Máte-li certifikát nainstalovaný v prohlížeči, [[http://metavo.metacentrum.cz/cs/myaccount/personal|registrace]] se provede při prvním vstupu na [[http://metavo.metacentrum.cz/cs/myaccount/personal|osobní stránky]] MetaCentra.
 
-Podporujeme certifikáty i jiných vydavatelů, každý uživatel může mít zaregistrovaných více certifikátů. V případě problémů nebo dotazů nás kontaktujte přes RT [[mailto:meta@cesnet.cz|meta@cesnet.cz]].
+Podporujeme certifikáty i jiných vydavatelů, každý uživatel může mít zaregistrovaných více certifikátů. V případě problémů nebo dotazů nás kontaktujte přes RT [[meta@cesnet.cz|meta@cesnet.cz]].

@@ -2,7 +2,7 @@
 
 The grid-pkcs11 package contains a set of PKCS11 modules that allows you to integrate access to Grid credentials with common desktop applications, like web browser or mail clients.
 
-* [[https://www.metacentrum.cz/downloads/grid-pkcs11-1.0.tar.gz|grid-pkcs11-1.0]] ([[https://www.metacentrum.cz/downloads/grid-pkcs11-1.0.tar.gz.asc|sig]])
+  * [[https://www.metacentrum.cz/downloads/grid-pkcs11-1.0.tar.gz|grid-pkcs11-1.0]] ([[https://www.metacentrum.cz/downloads/grid-pkcs11-1.0.tar.gz.asc|sig]])
 
 If you're interested in the development of the modules, please check the appropriate [[https://github.com/kouril/grid-pkcs11|GitHub repository]].
 

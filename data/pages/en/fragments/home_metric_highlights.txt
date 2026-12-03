@@ -2,6 +2,6 @@
 
 Format: `Number|Label`
 
-* 2,000+|users
-* 25+|international projects
-* 100+|industry projects
+  * 2,000+|users
+  * 25+|international projects
+  * 100+|industry projects

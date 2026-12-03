@@ -2,20 +2,20 @@
 
 ===== Notifikační služba v systému Perun =====
 ==== Notifikované události ====
-* přijetí přihlášky (akceptace sekretářkou) –//notifikace administrátorovi buňky//
-* žádost o nové/další účty, prodloužení účtu –//notifikace administrátorovi stroje/clusteru//
-* vytvoření/prodloužení účtů (skutečné vytvoření účtů na cílových strojích) –//notifikace uživateli//
-* zrušení přihlášky (zrušení sekretářkou např. v případě duplicitní žádosti) –//notifikace uživateli//
-* zamítnutí účtů (zrušení např. v případě duplicitní žádosti, nebo požadavku na stroje určené k jinému účelu) –//notifikace uživateli//
-* zrušení adresáře na stroji –//notifikace administrátorovi stroje/clusteru//
-* ukončení služby s chybou –//notifikace administrátorovi stroje/clusteru/buňky/realmu//
+  * přijetí přihlášky (akceptace sekretářkou) –//notifikace administrátorovi buňky//
+  * žádost o nové/další účty, prodloužení účtu –//notifikace administrátorovi stroje/clusteru//
+  * vytvoření/prodloužení účtů (skutečné vytvoření účtů na cílových strojích) –//notifikace uživateli//
+  * zrušení přihlášky (zrušení sekretářkou např. v případě duplicitní žádosti) –//notifikace uživateli//
+  * zamítnutí účtů (zrušení např. v případě duplicitní žádosti, nebo požadavku na stroje určené k jinému účelu) –//notifikace uživateli//
+  * zrušení adresáře na stroji –//notifikace administrátorovi stroje/clusteru//
+  * ukončení služby s chybou –//notifikace administrátorovi stroje/clusteru/buňky/realmu//
 
 Výhledově plánujeme:
 
-* přijetí nového projektu –//notifikace hlavnímu řešiteli//
-* přidání člena do projektu –//notifikace hlavnímu řešiteli//
-* změna quoty –//notifikace uživateli//
-* expirace účtu –//notifikace uživateli (s předstihem)//
+  * přijetí nového projektu –//notifikace hlavnímu řešiteli//
+  * přidání člena do projektu –//notifikace hlavnímu řešiteli//
+  * změna quoty –//notifikace uživateli//
+  * expirace účtu –//notifikace uživateli (s předstihem)//
 
 ==== Obecné řešení ====
 === Plánování ===

@@ -257,9 +257,9 @@ Thank you very much for the service and support and for the possibility to work 
 
 I currently compute my Cplex jobs elsewhere, but I am asking with the future in mind, since I find the controls of MetaCcentrum probably the best of those I have access to:
 
-* [[http://www.calculquebec.ca/en/resources/compute-servers/guillimin]]
-* [[http://www.calculquebec.ca/en/resources/compute-servers/mammouth|http://www.calculquebec.ca/en/resources/compute-servers/mammouth-parallele-ii]]
-* [[http://www.calculquebec.ca/en/resources/compute-servers/briaree]]
+  * [[http://www.calculquebec.ca/en/resources/compute-servers/guillimin]]
+  * [[http://www.calculquebec.ca/en/resources/compute-servers/mammouth|http://www.calculquebec.ca/en/resources/compute-servers/mammouth-parallele-ii]]
+  * [[http://www.calculquebec.ca/en/resources/compute-servers/briaree]]
 
 so it is the one I like using most. Thanks, Kozák :D
 

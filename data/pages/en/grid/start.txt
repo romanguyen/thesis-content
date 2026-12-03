@@ -5,8 +5,8 @@ CESNET represents the National Grid Initiative (NGI) of the Czech Republic. The 
 MetaCentrum operates and manages** distributed computing infrastructure** consisting of computing and storage resources owned by CESNET as well as those of co-operative academic centers within the Czech Republic. MetaCentrum is responsible for building the National Grid and its integration to related international activities, especially in the European Union. It is actively involved in many international Grid projects such as EGI, InSpire, EUAsiaGRID, CHAIN.
 
 ==== Benefits ====
-* Owners of the computational resources have priority or exclusive access to theirs facilities. At the same time they are getting significant higher computing power for research.
-* Common authentication trust domain, this means one login and one password access to all resources involved in MetaCentrum.
+  * Owners of the computational resources have priority or exclusive access to theirs facilities. At the same time they are getting significant higher computing power for research.
+  * Common authentication trust domain, this means one login and one password access to all resources involved in MetaCentrum.
 
 ===== Take an advantages of MetaCloud as user =====
 Cloud computing is a great tool for advanced users with specific requirements. Virtual machines are managed by the user only. Unlike [[en:start|MetaCentrum]], there is no batch system for planning user's jobs. User is responsible for security issues, installation and regular updated software running in virtual machine.
@@ -22,7 +22,7 @@ The [[http://www.peachnote.com|Peachnote.com]] uses virtual machines in cloud to
 The [[http://www.muni.cz/research/projects/23884/web/?lang=en|KYPO - Cyber Exercise & Research Platform]] project aims to create an unique environment for research and development of new methods to protect critical infrastructure against cyber attacks. A developed virtualized environment will be used for simulation of complex cybernetic attacks against critical infrastructure and analyze their behavior and impact on the infrastructure. The KYPO will serve for research and development of new security tools and methods. In addition, it will be used for educating members of security teams.
 
 ==== Instructions for a Resource Centre ====
-If you are a site representative and you are interested in joining the NGI infrastructure, please send an e-mail to**** [[mailto:support@metacentrum.cz|support@metacentrum .cz]]. You will be assisted in the process of becoming part of a grid operational unit (NGI), and in the following steps from site registration and to certification.
+If you are a site representative and you are interested in joining the NGI infrastructure, please send an e-mail to**** [[support@metacentrum.cz|support@metacentrum .cz]]. You will be assisted in the process of becoming part of a grid operational unit (NGI), and in the following steps from site registration and to certification.
 
 ==== What is EGI? ====
 Video presentation: [[http://www.youtube.com/europeangrid|EGI and e-Infrastructures in Europe]] (source [[http://www.egi.eu/]])
@@ -45,11 +45,11 @@ NGIs (National Grid Initiatives) are officially recognised bodies that ensure th
 Within the EGI model, NGIs are free to organise and distribute their resources and services among their community as they want. Computing resources continue to be hosted and funded within the member states or the relevant international facilities.
 
 === Technically and organisation-wise NGIs ensure that ===
-* storage and computing resources are provided according to agreed conditions and standards
-* the national grid Infrastructure is continuously operated and maintained to an agreed level of service
-* user communities are registered and supported
-* resource owners/providers are registered and supported
-* standards, policies and other consensus accepted by EGI are implemented.
+  * storage and computing resources are provided according to agreed conditions and standards
+  * the national grid Infrastructure is continuously operated and maintained to an agreed level of service
+  * user communities are registered and supported
+  * resource owners/providers are registered and supported
+  * standards, policies and other consensus accepted by EGI are implemented.
 
 ==== What is ESFRI? ====
 The European Strategy Forum on Research Infrastructures (ESFRI) roadmap projects span social and biomedical sciences, earth and physical sciences, energy, infrastructures and analytical facilities. But despite their variety, the ESFRI projects all have one thing in common: they need to store and analyse vast amounts of data.

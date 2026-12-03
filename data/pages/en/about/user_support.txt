@@ -6,10 +6,10 @@ Comments and questiones concerning MetaCentrum VO operation, such as membership,
 
 If you have any comments or questions about the clouds, please send uz an e-mail to appropriate address according to the cloud you use:
 
-* MetaCloud - [[mailto:cloud@metacentrum.cz|cloud@metacentrum.cz]]
-* FedCloud - [[mailto:fedcloud@metacentrum.cz|fedcloud@metacentrum.cz]]
+  * MetaCloud - [[cloud@metacentrum.cz|cloud@metacentrum.cz]]
+  * FedCloud - [[fedcloud@metacentrum.cz|fedcloud@metacentrum.cz]]
 
-Primary contact for solving general problems related to MetaCentrum NGI operation as well as other virtual organizations managed by MetaCentrum is the adress [[mailto:support@metacentrum.cz|support@metacentrum.cz]].
+Primary contact for solving general problems related to MetaCentrum NGI operation as well as other virtual organizations managed by MetaCentrum is the adress [[support@metacentrum.cz|support@metacentrum.cz]].
 
 === RT system ===
 All new e-mails received at above mentioned e-mail adresses are recorded in our RT (Request Tracking) system, which creates so called** ticket** and assigns a number to it.

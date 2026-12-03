@@ -19,4 +19,4 @@ This issue features:
   * Owen Appleton rounds up the achievements of the gSLM project
 
 As always, your comments/feedback and ideas for stories are very
-welcome – please email [[mailto:press@egi.eu|press@egi.eu]].
+welcome – please email [[press@egi.eu|press@egi.eu]].

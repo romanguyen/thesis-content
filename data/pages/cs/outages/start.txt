@@ -3,7 +3,7 @@
 Informace o plánované údržbě a omezeních výpočetní infrastruktury. Aktuální oznámení ověřujte v provozním přehledu MetaVO.
 
   * [[https://metavo.metacentrum.cz/cs/news/outages.jsp|Aktuální odstávky na MetaVO]]
-  * [[mailto:meta@cesnet.cz|Kontaktovat podporu]]
+  * [[meta@cesnet.cz|Kontaktovat podporu]]
 
 **Archiv místních oznámení:** následující záznamy jsou převzaty z [[https://metavo.metacentrum.cz/cs/news/outages.jsp|oznámení o odstávkách MetaVO]] ze září a října 2026. Nejde o živý přehled aktuálních incidentů.
 
@@ -33,7 +33,7 @@ V současné době čelíme DDoS útoku, který způsobuje dočasnou nedostupnos
 
 Data na poli jsou pouze data uživatelská, administrátoři proto situaci nemohou vyřešit sami. Prosíme uživatele, aby svá data protřídili, nepotřebná data smazali, důležitá primární data a cenné výsledky přesunuli na úložiště S3 a na diskovém poli ponechali pouze data, která jsou aktivně zpracovávána.
 
-Po smazání dat bude trvat pět dní, než se změna projeví na kapacitě úložiště, protože úložiště drží několik časových snímků kvůli obnově dat. Pokud s něčím potřebujete pomoct, obraťte se na [[mailto:meta@cesnet.cz|meta@cesnet.cz]].
+Po smazání dat bude trvat pět dní, než se změna projeví na kapacitě úložiště, protože úložiště drží několik časových snímků kvůli obnově dat. Pokud s něčím potřebujete pomoct, obraťte se na [[meta@cesnet.cz|meta@cesnet.cz]].
 
 ===== Plánovaný výpadek diskového pole /storage/praha1 =====
   * **Termín:** 5.–10. 10. 2026
@@ -51,10 +51,10 @@ Od 5. října budete moci na novém poli standardně pracovat. Přibližně 5 dn
   * **Dopad:** služba byla nedostupná; běžící úlohy nebyly přerušeny
   * **Dotčené služby:** usegalaxy.cz
 
-**Aktualizace 24. 9.:** Na primárním datovém úložišti Galaxy došlo k poškození souborového systému. Všechna uživatelská data se podařilo obnovit a nejsou známy žádné chybějící datové sady. Služba usegalaxy.cz je již plně k dispozici. Při potížích s přístupem k datům se obraťte na [[mailto:galaxy@cesnet.cz|galaxy@cesnet.cz]].
+**Aktualizace 24. 9.:** Na primárním datovém úložišti Galaxy došlo k poškození souborového systému. Všechna uživatelská data se podařilo obnovit a nejsou známy žádné chybějící datové sady. Služba usegalaxy.cz je již plně k dispozici. Při potížích s přístupem k datům se obraťte na [[galaxy@cesnet.cz|galaxy@cesnet.cz]].
 
 ===== Kde sledovat aktuální stav =====
 
 Pro nejnovější oznámení použijte [[https://metavo.metacentrum.cz/cs/news/outages.jsp|provozní přehled MetaVO]]. Další informace najdete v [[https://docs.metacentrum.cz/en/docs/support/outages|dokumentaci odstávek (EN)]].
 
-S neočekávaným problémem se obraťte na [[mailto:meta@cesnet.cz|meta@cesnet.cz]].
+S neočekávaným problémem se obraťte na [[meta@cesnet.cz|meta@cesnet.cz]].

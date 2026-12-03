@@ -31,6 +31,7 @@ $files = $mode === 'all' ? listAllFiles($repoRoot) : getChangedFiles($repoRoot, 
 if ($files === []) exit(0);
 
 $violations = [];
+$warnings = [];
 
 $allowedPrefixes = [
     '.github/',
@@ -90,6 +91,21 @@ foreach ($files as $path) {
         foreach ($syntaxViolations as $violation) {
             $violations[] = $violation;
         }
+
+        $markup = checkWikiMarkup($absolutePath, $path, $repoRoot . '/data/pages', $profile);
+        foreach ($markup['violations'] as $violation) {
+            $violations[] = $violation;
+        }
+        foreach ($markup['warnings'] as $warning) {
+            $warnings[] = $warning;
+        }
+    }
+}
+
+if ($warnings !== []) {
+    fwrite(STDERR, "git PR check warnings (these do not fail the check):\n");
+    foreach ($warnings as $warning) {
+        fwrite(STDERR, "  {$warning}\n");
     }
 }
 
@@ -128,6 +144,10 @@ Usage:
 Profiles:
   content-repo      Validate allowlist/denylist + text policy + wiki syntax sanity for `data/pages/*.txt`
   dokuwiki-monorepo Validate text policy + wiki syntax sanity for `data/pages/*.txt`
+
+Wiki syntax checks (both profiles, `data/pages/*.txt`):
+  errors    unbalanced [[ ]] / {{ }}; [[mailto:...]] links; internal links to a page missing from `data/pages`
+  warnings  list lines starting with "* " or "- " without the two leading spaces (exit status unchanged)
 
 TXT;
 
@@ -259,4 +279,284 @@ function checkWikiSyntaxSanity($absolutePath, $relativePath)
     }
 
     return $violations;
+}
+
+/**
+ * Checks that need DokuWiki's own reading of a page (rules ported from DokuWiki 2025-05-14b):
+ * - error: [[mailto:x@y|text]] (DokuWiki makes the whole target the address: href="mailto:mailto:x@y");
+ * - error: an internal link to a page that is missing from data/pages;
+ * - warning: a list line ("* " or "- ") without the two leading spaces, which DokuWiki shows as running text.
+ * Text that DokuWiki does not read as links is skipped: <code>, <file>, <nowiki>, %%...%%, <html> and
+ * <php> blocks, media tokens {{...}}, preformatted (indented) lines and headings.
+ *
+ * @return array{violations: list<string>, warnings: list<string>}
+ */
+function checkWikiMarkup($absolutePath, $relativePath, $pagesDir, $profile)
+{
+    $result = ['violations' => [], 'warnings' => []];
+    $text = @file_get_contents($absolutePath);
+    if ($text === false || $text === '') return $result;
+
+    $pageId = wikiPageIdFromPath($relativePath);
+    $scan = scanWikiMarkup($text);
+
+    foreach ($scan['listLines'] as $line) {
+        $result['warnings'][] = "list item without two leading spaces (shown as running text): {$relativePath}:{$line}";
+    }
+
+    foreach ($scan['links'] as $link) {
+        $where = "{$relativePath}:{$link['line']}";
+        [$kind, $target] = classifyWikiLink($link['inner']);
+
+        if (preg_match('/^mailto:/i', $target)) {
+            $result['violations'][] = "e-mail link written as [[mailto:...]]: {$where}: use [[x@y|text]] or <x@y> "
+                . "(DokuWiki renders [[mailto:x@y]] as href=\"mailto:mailto:x@y\")";
+            continue;
+        }
+        if ($kind !== 'internal') continue;
+
+        $resolved = resolveWikiPageId($target, $pageId, $pagesDir);
+        if ($resolved['exists']) continue;
+        // DokuWiki's bundled wiki:/playground: pages are not tracked in the content repository.
+        if ($profile === 'content-repo' && preg_match('/^(wiki|playground)(:|$)/', $resolved['id'])) continue;
+        if (!$resolved['exact']) {
+            $result['warnings'][] = "internal link not verified (non-ASCII page ID): {$where}: [[{$target}]]";
+            continue;
+        }
+        $result['violations'][] = "internal link to a missing page: {$where}: [[{$target}]] resolves to "
+            . ($resolved['id'] === '' ? '(empty ID)' : $resolved['id']);
+    }
+
+    return $result;
+}
+
+/**
+ * Links as DokuWiki's lexer finds them (flags "msS": a link may span lines) and unindented list lines.
+ *
+ * @return array{links: list<array{inner: string, line: int}>, listLines: list<int>}
+ */
+function scanWikiMarkup($text)
+{
+    $closers = [
+        '<code' => '</code>', '<file' => '</file>', '<nowiki>' => '</nowiki>', '%%' => '%%',
+        '<html>' => '</html>', '<HTML>' => '</HTML>', '<php>' => '</php>', '<PHP>' => '</PHP>',
+    ];
+    $tokens = '/\[\[.*?\]\](?!\])|\{\{(?:[^\}]|(?:\}[^\}]))+\}\}|<code\b|<file\b|<nowiki>|%%|<html>|<HTML>|<php>|<PHP>/s';
+
+    $found = [];
+    $skipped = [];
+    $offset = 0;
+    while (preg_match($tokens, $text, $match, PREG_OFFSET_CAPTURE, $offset)) {
+        [$token, $start] = $match[0];
+        $offset = $start + strlen($token);
+        if (strncmp($token, '[[', 2) === 0) {
+            $found[] = [substr($token, 2, -2), $start];
+            continue;
+        }
+        if (strncmp($token, '{{', 2) === 0) continue;
+        // Like DokuWiki, a block without its closing tag is plain text.
+        $close = strpos($text, $closers[$token], $offset);
+        if ($close === false) continue;
+        $offset = $close + strlen($closers[$token]);
+        $skipped[] = [$start, $offset];
+    }
+
+    $lines = explode("\n", $text);
+    $lineStarts = [];
+    $position = 0;
+    foreach ($lines as $index => $line) {
+        $lineStarts[$index] = $position;
+        $position += strlen($line) + 1;
+    }
+
+    $links = [];
+    foreach ($found as [$inner, $start]) {
+        $index = substr_count($text, "\n", 0, $start);
+        $line = $lines[$index];
+        $column = $start - $lineStarts[$index];
+        if (isPreformattedWikiLine($line)) continue;
+        // A heading is plain text in DokuWiki; its pattern is not anchored to the line start.
+        if (preg_match('/[ \t]*={2,}[^\n]+={2,}[ \t]*$/', $line, $heading, PREG_OFFSET_CAPTURE) && $heading[0][1] <= $column) continue;
+        $links[] = ['inner' => $inner, 'line' => $index + 1];
+    }
+
+    $listLines = [];
+    foreach ($lines as $index => $line) {
+        if (!preg_match('/^[*-] /', $line)) continue;
+        foreach ($skipped as [$from, $to]) {
+            if ($lineStarts[$index] >= $from && $lineStarts[$index] < $to) continue 2;
+        }
+        $listLines[] = $index + 1;
+    }
+
+    return ['links' => $links, 'listLines' => $listLines];
+}
+
+/** Two spaces or a tab start a preformatted line, unless a list marker follows them. */
+function isPreformattedWikiLine($line)
+{
+    if (!preg_match('/^(  |\t)/', $line)) return false;
+    return !preg_match('/^( {2,}|\t+)[*-]/', $line);
+}
+
+/**
+ * Same order as Doku_Handler::internallink(): interwiki, Windows share, external, e-mail, local anchor, internal.
+ *
+ * @return array{0: string, 1: string} kind and trimmed target
+ */
+function classifyWikiLink($inner)
+{
+    $target = trim(explode('|', $inner, 2)[0]);
+    $atext = '0-9a-zA-Z!#$%&\'*+/=?^_`{|}~-';
+    $email = '[' . $atext . ']+(?:\.[' . $atext . ']+)*@(?i:[0-9a-z][0-9a-z-]*\.)+(?i:[a-z]{2,63})';
+
+    if (preg_match('/^[a-zA-Z0-9\.]+>/u', $target)) return ['interwiki', $target];
+    if (preg_match('/^\\\\\\\\[^\\\\]+?\\\\/u', $target)) return ['windowsshare', $target];
+    if (preg_match('#^([a-z0-9\-\.+]+?)://#i', $target)) return ['external', $target];
+    if (preg_match('<' . $email . '>', $target)) return ['email', $target];
+    if (preg_match('!^#.+!', $target)) return ['local', $target];
+    return ['internal', $target];
+}
+
+/**
+ * Doku_Renderer_xhtml::internallink() + PageResolver::resolveId() with the settings the wiki uses (DokuWiki
+ * defaults): start=start, useslash=0, sepchar=_, deaccent=1, autoplural=0, fnencode=url.
+ *
+ * @return array{id: string, exists: bool, exact: bool} exact=false: non-ASCII ID, cleaned only approximately
+ */
+function resolveWikiPageId($target, $contextId, $pagesDir)
+{
+    $id = explode('?', $target, 2)[0];
+    if ($id === '') $id = $contextId;
+    if (strpos($id, '#') !== false) $id = explode('#', $id, 2)[0];
+
+    if ($id !== '') {
+        $id = str_replace(';', ':', $id);
+        $id = resolveWikiPrefix($id, $contextId);
+        $id = resolveWikiRelatives($id);
+        $id = resolveWikiStartPage($id, $pagesDir);
+    } else {
+        $id = $contextId;
+    }
+
+    $clean = cleanWikiId($id);
+    return ['id' => $clean['id'], 'exists' => wikiPageExists($clean['id'], $pagesDir), 'exact' => $clean['exact']];
+}
+
+/** Resolver::resolvePrefix(): "~" and leading dots, and IDs without a colon relative to the current namespace. */
+function resolveWikiPrefix($id, $contextId)
+{
+    if ($id === '') return $id;
+    $contextNs = (string) wikiGetNs($contextId);
+
+    if ($id[0] === '~') {
+        $id = $contextId . ':' . substr($id, 1);
+    }
+    if ($id[0] === '.') {
+        $id = preg_replace('/^((\.+:)*)(\.+)(?=[^:\.])/', '\1\3:', $id);
+        $id = $contextNs . ':' . $id;
+    }
+    if ($contextId !== '' && strpos($id, ':') === false) {
+        $id = $contextNs . ':' . $id;
+    }
+    return $id;
+}
+
+/** Resolver::resolveRelatives(): "." and ".." parts; a trailing colon is kept. */
+function resolveWikiRelatives($id)
+{
+    $id = rtrim($id, '.');
+    if ($id === '') return '';
+    $trail = substr($id, -1) === ':' ? ':' : '';
+
+    $result = [];
+    foreach (explode(':', $id) as $part) {
+        if ($part === '.' || $part === '') continue;
+        if ($part === '..') {
+            array_pop($result);
+            continue;
+        }
+        $result[] = $part;
+    }
+    return implode(':', $result) . $trail;
+}
+
+/** PageResolver::resolveStartPage(): "ns:" is ns:start, else ns:ns, else the page ns, else ns:start. */
+function resolveWikiStartPage($id, $pagesDir)
+{
+    if ($id === '' || substr($id, -1) !== ':') return $id;
+
+    if (wikiPageExists($id . 'start', $pagesDir)) return $id . 'start';
+    $nsName = wikiNoNs(cleanWikiId($id)['id']);
+    if (wikiPageExists($id . $nsName, $pagesDir)) return $id . $nsName;
+    if (wikiPageExists(substr($id, 0, -1), $pagesDir)) return substr($id, 0, -1);
+    return $id . 'start';
+}
+
+/**
+ * cleanID() for ASCII IDs. DokuWiki deaccents and strips non-ASCII characters with its own tables; for such IDs
+ * this is an approximation (exact=false), so a missing target is reported as a warning, not an error.
+ *
+ * @return array{id: string, exact: bool}
+ */
+function cleanWikiId($raw)
+{
+    $id = trim((string) $raw);
+    $exact = !preg_match('/[\x80-\xFF]/', $id);
+
+    if ($exact) {
+        $id = strtolower($id);
+    } else {
+        if (function_exists('mb_strtolower')) $id = mb_strtolower($id, 'UTF-8');
+        if (class_exists('Normalizer')) {
+            $decomposed = Normalizer::normalize($id, Normalizer::FORM_D);
+            if (is_string($decomposed)) $id = (string) preg_replace('/\p{Mn}+/u', '', $decomposed);
+        }
+    }
+
+    $id = strtr($id, ';/', ':_');
+    // DokuWiki's special characters (ASCII part) and "*" become the separator.
+    $id = preg_replace('/[*\x00-\x20!"#$%&\'()+,\/;<=>?@\[\\\\\]^`{|}~]/', '_', $id);
+    if (!$exact) $id = (string) preg_replace('/[^\p{L}\p{N}_.:\-]/u', '_', $id);
+
+    $id = preg_replace('#_+#', '_', $id);
+    $id = preg_replace('#:+#', ':', $id);
+    $id = trim($id, ':._-');
+    $id = preg_replace('#:[:\._\-]+#', ':', $id);
+    $id = preg_replace('#[:\._\-]+:#', ':', $id);
+
+    return ['id' => $id, 'exact' => $exact];
+}
+
+/** page_exists() + wikiFN() for the current revision. */
+function wikiPageExists($rawId, $pagesDir)
+{
+    $id = cleanWikiId(explode('#', $rawId, 2)[0])['id'];
+    if ($id === '') return false;
+
+    $file = str_replace(':', '/', $id);
+    if (!preg_match('#^[a-zA-Z0-9/_\-\.%]+$#', $file)) {
+        $file = str_replace('%2F', '/', urlencode($file));
+    }
+    return file_exists($pagesDir . '/' . $file . '.txt');
+}
+
+/** data/pages/en/about/start.txt -> en:about:start (file names are URL-encoded, fnencode=url). */
+function wikiPageIdFromPath($relativePath)
+{
+    $path = preg_replace('#^data/pages/#', '', $relativePath);
+    $path = preg_replace('/\.txt$/i', '', $path);
+    return implode(':', array_map('urldecode', explode('/', $path)));
+}
+
+function wikiGetNs($id)
+{
+    $position = strrpos((string) $id, ':');
+    return $position === false ? false : substr((string) $id, 0, $position);
+}
+
+function wikiNoNs($id)
+{
+    $position = strrpos($id, ':');
+    return $position === false ? $id : substr($id, $position + 1);
 }

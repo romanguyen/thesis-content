@@ -22,7 +22,7 @@ MetaCentrum VO provides its members with access to computing and storage capacit
 
 ==== Where can I get help with a question or problem? ====
 
-For questions about your account, computing or MetaCentrum services, contact **[[mailto:meta@cesnet.cz|meta@cesnet.cz]]**. For broader e-INFRA CZ enquiries, use [[mailto:einfra-support@einfra.cz|einfra-support@einfra.cz]].
+For questions about your account, computing or MetaCentrum services, contact **[[meta@cesnet.cz|meta@cesnet.cz]]**. For broader e-INFRA CZ enquiries, use [[einfra-support@einfra.cz|einfra-support@einfra.cz]].
 
 Include the following in your request:
 
@@ -62,11 +62,11 @@ MetaCentrum is available to members, students and employees of Czech academic an
 
 You do not need to establish your own organization for ordinary use of resources through MetaCentrum VO. A separate VO may suit a research community that needs its own membership management and resource-sharing policies.
 
-Discuss your requirements with [[mailto:meta@cesnet.cz|user support]].
+Discuss your requirements with [[meta@cesnet.cz|user support]].
 
 ==== How do I establish a virtual organization? ====
 
-Contact the MetaCentrum administrators through [[mailto:meta@cesnet.cz|user support]] first. Describe the community's purpose, expected number of members and computing or storage requirements.
+Contact the MetaCentrum administrators through [[meta@cesnet.cz|user support]] first. Describe the community's purpose, expected number of members and computing or storage requirements.
 
 The administrators can discuss suitable membership management, access policies and options for joining the infrastructure.
 
@@ -78,4 +78,4 @@ Contact the MetaCentrum administrators to discuss additional capacity or contrib
 
 ===== Further guides and help =====
 
-For technical questions about computing, software and data, use the [[https://docs.metacentrum.cz/en/docs/support/faqs|technical FAQs]]. If you still need help, contact [[mailto:meta@cesnet.cz|meta@cesnet.cz]].
+For technical questions about computing, software and data, use the [[https://docs.metacentrum.cz/en/docs/support/faqs|technical FAQs]]. If you still need help, contact [[meta@cesnet.cz|meta@cesnet.cz]].

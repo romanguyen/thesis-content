@@ -22,7 +22,7 @@ The [[http://www.peachnote.com|Peachnote.com]] uses virtual machines in cloud to
 The [[http://www.muni.cz/research/projects/23884/web/?lang=en|KYPO - Cyber Exercise & Research Platform]] project aims to create an unique environment for research and development of new methods to protect critical infrastructure against cyber attacks. A developed virtualized environment will be used for simulation of complex cybernetic attacks against critical infrastructure and analyze their behavior and impact on the infrastructure. The KYPO will serve for research and development of new security tools and methods. In addition, it will be used for educating members of security teams.
 
 ==== Instructions for a Resource Centre ====
-If you are a site representative and you are interested in joining the NGI infrastructure, please send an e-mail to**** [[mailto:support@metacentrum.cz|support@metacentrum .cz]]. You will be assisted in the process of becoming part of a grid operational unit (NGI), and in the following steps from site registration and to certification.
+If you are a site representative and you are interested in joining the NGI infrastructure, please send an e-mail to**** [[support@metacentrum.cz|support@metacentrum .cz]]. You will be assisted in the process of becoming part of a grid operational unit (NGI), and in the following steps from site registration and to certification.
 
 ==== What is EGI? ====
 Video presentation: [[http://www.youtube.com/europeangrid|EGI and e-Infrastructures in Europe]] (source [[http://www.egi.eu/]])

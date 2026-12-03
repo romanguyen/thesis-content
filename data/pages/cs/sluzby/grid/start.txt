@@ -42,7 +42,7 @@ Mezi oblasti spolupráce patří:
   * provozní dohled a řešení technických problémů,
   * pravidla přístupu k vlastním a sdíleným kapacitám.
 
-Pro projednání možností napište na [[mailto:meta@cesnet.cz|meta@cesnet.cz]] a popište svou instituci, dostupné zdroje a zamýšlené využití.
+Pro projednání možností napište na [[meta@cesnet.cz|meta@cesnet.cz]] a popište svou instituci, dostupné zdroje a zamýšlené využití.
 
 ===== Evropská spolupráce =====
 

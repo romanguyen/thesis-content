@@ -105,4 +105,4 @@ A chat interface for working with language models through AIaaS services. The do
 
 ===== Account and help =====
 
-New to MetaCentrum? Read [[en:faq:start#membership|how to get an account]] or follow the [[https://docs.metacentrum.cz/en/docs/access/account|registration guide]]. Contact [[mailto:meta@cesnet.cz|user support]] for help choosing a service.
+New to MetaCentrum? Read [[en:faq:start#membership|how to get an account]] or follow the [[https://docs.metacentrum.cz/en/docs/access/account|registration guide]]. Contact [[meta@cesnet.cz|user support]] for help choosing a service.

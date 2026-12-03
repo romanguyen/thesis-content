@@ -2,14 +2,14 @@
 
 Před odesláním požadavku se podívejte, zda nenajdete odpověď na svůj dotaz na stránce [[cs:faq:start|FAQ]].
 
-Primární kontakt pro řešení většiny problémů spojených s provozem VO MetaCentra je adresa [[mailto:meta@cesnet.cz|meta@cesnet.cz]]. Na tuto adresu lze posílat všechny připomínky a náměty pro práci MetaCentra NGI, dotazy týkající se zapojení nových zdrojů, gridovým certifikátům, programovému vybavení, atd.
+Primární kontakt pro řešení většiny problémů spojených s provozem VO MetaCentra je adresa [[meta@cesnet.cz|meta@cesnet.cz]]. Na tuto adresu lze posílat všechny připomínky a náměty pro práci MetaCentra NGI, dotazy týkající se zapojení nových zdrojů, gridovým certifikátům, programovému vybavení, atd.
 
-Pro otázky či problémy týkající se MetaCentra NGI a ostatních virtuálních organizací spravovaných MetaCentrem je mailová adresa [[mailto:support@metacentrum.cz|support@metacentrum.cz]].
+Pro otázky či problémy týkající se MetaCentra NGI a ostatních virtuálních organizací spravovaných MetaCentrem je mailová adresa [[support@metacentrum.cz|support@metacentrum.cz]].
 
 Pokud máte otázky ohledně cloudů, zašlete nám email na adresu odpovídající Vámi používaném cloudu:
 
-* MetaCloud - [[mailto:cloud@metacentrum.cz|cloud@metacentrum.cz]]
-* FedCloud - [[mailto:fedcloud@metacentrum.cz|fedcloud@metacentrum.cz]]
+* MetaCloud - [[cloud@metacentrum.cz|cloud@metacentrum.cz]]
+* FedCloud - [[fedcloud@metacentrum.cz|fedcloud@metacentrum.cz]]
 
 ==== RT systém ====
 Veškerá nová korespondence došlá na výše zmiňované emailové adresy je zaznamenána v RT (Request Tracking - sledování požadavků) systému, který vytvoří tzv. lístek a přidělí mu jednací číslo.

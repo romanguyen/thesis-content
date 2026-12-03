@@ -22,7 +22,7 @@ MetaCentrum VO nabízí svým členům přístup k výpočetním a úložným ka
 
 ==== Kam se obrátit s dotazem nebo problémem? ====
 
-Pro otázky k účtu, výpočtům nebo službám MetaCentra napište na **[[mailto:meta@cesnet.cz|meta@cesnet.cz]]**. Pro širší dotazy k e-INFRA CZ můžete využít [[mailto:einfra-support@einfra.cz|einfra-support@einfra.cz]].
+Pro otázky k účtu, výpočtům nebo službám MetaCentra napište na **[[meta@cesnet.cz|meta@cesnet.cz]]**. Pro širší dotazy k e-INFRA CZ můžete využít [[einfra-support@einfra.cz|einfra-support@einfra.cz]].
 
 Do požadavku uveďte:
 
@@ -62,11 +62,11 @@ MetaCentrum je určeno členům, studentům a zaměstnancům českých akademick
 
 Pro běžné využívání zdrojů v MetaCentrum VO nemusíte zakládat vlastní organizaci. Samostatná VO může být vhodná pro výzkumnou komunitu, která potřebuje vlastní správu členství a pravidla sdílení zdrojů.
 
-Možnosti konzultujte s [[mailto:meta@cesnet.cz|uživatelskou podporou]].
+Možnosti konzultujte s [[meta@cesnet.cz|uživatelskou podporou]].
 
 ==== Jak založit virtuální organizaci? ====
 
-Nejprve kontaktujte správce MetaCentra prostřednictvím [[mailto:meta@cesnet.cz|uživatelské podpory]]. Popište účel komunity, předpokládaný počet členů a požadavky na výpočetní či úložné zdroje.
+Nejprve kontaktujte správce MetaCentra prostřednictvím [[meta@cesnet.cz|uživatelské podpory]]. Popište účel komunity, předpokládaný počet členů a požadavky na výpočetní či úložné zdroje.
 
 Správci s vámi mohou projít vhodný způsob správy členství, přístupová pravidla a možnosti zapojení do infrastruktury.
 
@@ -78,4 +78,4 @@ Možnosti rozšíření kapacit nebo připojení vlastních zdrojů konzultujte 
 
 ===== Další návody a pomoc =====
 
-Pro technické otázky k výpočtům, softwaru a datům využijte [[https://docs.metacentrum.cz/en/docs/support/faqs|technické FAQ (EN)]]. Pokud jste odpověď nenašli, napište na [[mailto:meta@cesnet.cz|meta@cesnet.cz]].
+Pro technické otázky k výpočtům, softwaru a datům využijte [[https://docs.metacentrum.cz/en/docs/support/faqs|technické FAQ (EN)]]. Pokud jste odpověď nenašli, napište na [[meta@cesnet.cz|meta@cesnet.cz]].

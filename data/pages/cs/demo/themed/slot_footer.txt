@@ -14,7 +14,7 @@ Národní gridová infrastruktura provozovaná sdružením CESNET pro českou ak
 === Kontakt ===
   * CESNET, z. s. p. o.
   * Zikova 4, 160 00 Praha 6
-  * [[mailto:info@cesnet.cz|info@cesnet.cz]]
+  * [[info@cesnet.cz|info@cesnet.cz]]
 </box>
 </grid>
 </bar>

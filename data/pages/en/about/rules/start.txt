@@ -6,7 +6,7 @@
 - Users may only use MetaCentrum resources for purposes related to science, research, development, promotion of education, culture and prosperity, in compliance with the Acceptable Use Policy of the CESNET Large Infrastructure included among the Terms and Conditions. Exceptional use of MetaCentrum resources for commercial computing is governed by Section “Rules of Commercial Use” below.
 - MetaCentrum services are available free of charge on a “best effort” basis. The operator strives to maintain the availability and security of the service, and makes sure that tools and provisions used in operating and managing the service comply with applicable standards. Services are provided 24/7 with essential services run in high-availability mode and automatically monitored. Support is available during normal working hours.
 - If not stipulated otherwise, personal data processing conforms with Personal Data Processing specification published at [[https://www.cesnet.cz/personal-data-processing/?lang=en]].
-- MetaCentrum typically communicates electronically. All documentation is available on-line at [[start|https://www.metacentrum.cz]]. User requests should be directed by e-mail to [[mailto:meta@cesnet.cz|meta@cesnet.cz]]. E-mail exchanges with users are recorded in a Request Tracking System ([[https://rt.cesnet.cz]]).
+- MetaCentrum typically communicates electronically. All documentation is available on-line at [[start|https://www.metacentrum.cz]]. User requests should be directed by e-mail to [[meta@cesnet.cz|meta@cesnet.cz]]. E-mail exchanges with users are recorded in a Request Tracking System ([[https://rt.cesnet.cz]]).
 
 ===== Virtual Organisations =====
 MetaCentrum Users are members of area-specific virtual organisations (VO), which bring together user groups that need to cooperate while processing data and sharing computing workload. The extent and level of services provided to individual users depends on their membership in VOs. A single user may be a member of multiple VOs.
@@ -24,7 +24,7 @@ Should a person’s membership in a VO expire, their account is disabled (by res
 ===== Safe Conduct =====
 Users may use MetaCentrum services only for such intents and purposes that are in line with the policies of their VO, Terms and Conditions, and these Rules of Use.
 
-Users must protect access details of their MetaCentrum accounts. User accounts are strictly personal and must never be shared with other individuals. User accounts must be protected with non-trivial passwords, which may neither be communicated to others, nor recorded in accessible locations. Should their access details (passwords, keys, etc.) leak, users must immediately change them and notify the MetaCentrum Administrator at [[mailto:abuse@metacentrum.cz|abuse@metacentrum.cz]].
+Users must protect access details of their MetaCentrum accounts. User accounts are strictly personal and must never be shared with other individuals. User accounts must be protected with non-trivial passwords, which may neither be communicated to others, nor recorded in accessible locations. Should their access details (passwords, keys, etc.) leak, users must immediately change them and notify the MetaCentrum Administrator at [[abuse@metacentrum.cz|abuse@metacentrum.cz]].
 
 Any activities that could result in breaching the copyright of software owners or authors, especially copying protected software, analysing or reverse engineering code or using illegally obtained software, are strictly forbidden.
 
@@ -49,7 +49,7 @@ User accounts are created on application ([[http://metavo.metacentrum.cz/en/appl
 
 User accounts cease to exist if not extended, or if explicitly discontinued by decision of MetaVO or the user concerned. Discontinuation notices are sent by e-mail to addresses given by each affected user in their membership application. Data belonging to discontinued accounts are not removed immediately, but rather kept for a period of three years, should the user account be renewed with a new application or request for extension.
 
-E-mail address [[mailto:meta@cesnet.cz|meta@cesnet.cz]] is the primary contact for reporting issues related to MetaVO. All messages arriving to that address are kept in the Request Tracking system (RT), which opens up tickets and assigns each a tracking number. MetaCentrum Service Documentation is available on-line at [[https://docs.metacentrum.cz/]].
+E-mail address [[meta@cesnet.cz|meta@cesnet.cz]] is the primary contact for reporting issues related to MetaVO. All messages arriving to that address are kept in the Request Tracking system (RT), which opens up tickets and assigns each a tracking number. MetaCentrum Service Documentation is available on-line at [[https://docs.metacentrum.cz/]].
 
 Certain services provided by MetaVO are only provided to users who accept additional conditions – typically where licensed software is concerned. Users register for the use of such services by applying for membership in specialized groups; group membership applications are subject to approval by VO or group managers.
 

@@ -42,7 +42,7 @@ Areas of cooperation include:
   * operational monitoring and technical troubleshooting,
   * access policies for dedicated and shared capacity.
 
-Contact [[mailto:meta@cesnet.cz|meta@cesnet.cz]] to discuss options. Describe your institution, available resources and intended use.
+Contact [[meta@cesnet.cz|meta@cesnet.cz]] to discuss options. Describe your institution, available resources and intended use.
 
 ===== European collaboration =====
 

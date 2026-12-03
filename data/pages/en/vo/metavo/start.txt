@@ -58,11 +58,11 @@ Procedure of the approval of a new member is the following: registration form ge
 Computing resources provided for VO will be either dedicated resources of groups taking part in the collaboration or "opportunistic" resources of other organizations offered on the voluntary basis.
 
 ===== Users Support =====
-Primary contact for solving of majority of problems related to MetaCentrum VO operation is RT adress [[mailto:meta@cesnet.cz|meta@cesnet.cz .]] You can also send all error messages or problems you encountered using VO resources, questions regarding concrete application and/or system software as well as information about abnormal function of installed software to the same address. This address is a queue in our local request tracking system (RT) that enables administrators to monitor user requests, analyze them efficiently and provide fast, reliable solutions.
+Primary contact for solving of majority of problems related to MetaCentrum VO operation is RT adress [[meta@cesnet.cz|meta@cesnet.cz .]] You can also send all error messages or problems you encountered using VO resources, questions regarding concrete application and/or system software as well as information about abnormal function of installed software to the same address. This address is a queue in our local request tracking system (RT) that enables administrators to monitor user requests, analyze them efficiently and provide fast, reliable solutions.
 
 ==== VO managers ====
 MetaCentrum, CESNET
 
 [[http://egee.cesnet.cz/en/voce/|http://vo.metacentrum.cz/]]
 
-[[mailto:voce@cesnet.cz|meta@cesnet.cz]]
+[[voce@cesnet.cz|meta@cesnet.cz]]

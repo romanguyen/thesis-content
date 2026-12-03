@@ -20,15 +20,11 @@ git commit -m "Update wiki content"
 git push origin feat/update-page
 ```
 
-## Host sync commands
+## How content reaches the demo server
 
-```bash
-# push host-local commits to remote
-php scripts/git_sync_push.php --repo=/srv/metacentrum-wiki-content --remote=origin --branch=main
-
-# pull merged remote commits to host clone and reindex wiki
-php scripts/git_sync_pull.php --repo=/srv/metacentrum-wiki-content --remote=origin --branch=main --reindex-cmd='php bin/indexer.php -q' --dokuwiki-root=/srv/dokuwiki
-```
+The server keeps a clone of `main` and updates it every 5 minutes with `deploy/content-pull.sh` from the
+application repository (`romanguyen/thesis`). The wiki cannot change that clone: pages and media change only
+through pull requests to this repository, and nothing is pushed from the server.
 
 ## Selective one-way sync pilot (hardware)
 

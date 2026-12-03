@@ -32,7 +32,9 @@ php scripts/git_sync_pull.php --repo=/srv/metacentrum-wiki-content --remote=orig
 
 ## Selective one-way sync pilot (hardware)
 
-Canonical source snapshot is kept in `scripts/hardware_clusters.json`.
+`scripts/hardware_clusters.json` is a hand-written sample, not taken from any MetaCentrum or CESNET system;
+its values were not checked against the real hardware. The pilot shows generation from a data file, not a sync
+with a real source.
 
 Regenerate pages:
 

@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "source_repo": "CESNET/metacentrum-user-docs",
-    "source_path": "data/hardware/clusters.json",
-    "last_updated": "2026-04-08"
+    "source_en": "hand-written sample, not taken from any MetaCentrum or CESNET system; the values were not checked against the real hardware",
+    "source_cs": "ručně psaná ukázka, nepochází z žádného systému MetaCentra ani CESNETu; hodnoty nebyly ověřeny proti skutečnému hardwaru",
+    "first_committed": "2026-04-16"
   },
   "organizations": [
     {

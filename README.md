@@ -20,15 +20,11 @@ git commit -m "Update wiki content"
 git push origin feat/update-page
 ```
 
-## Host sync commands
+## How content reaches the demo server
 
-```bash
-# push host-local commits to remote
-php scripts/git_sync_push.php --repo=/srv/metacentrum-wiki-content --remote=origin --branch=main
-
-# pull merged remote commits to host clone and reindex wiki
-php scripts/git_sync_pull.php --repo=/srv/metacentrum-wiki-content --remote=origin --branch=main --reindex-cmd='php bin/indexer.php -q' --dokuwiki-root=/srv/dokuwiki
-```
+The server keeps a clone of `main` and updates it every 5 minutes with `deploy/content-pull.sh` from the
+application repository (`romanguyen/thesis`). The wiki cannot change that clone: pages and media change only
+through pull requests to this repository, and nothing is pushed from the server.
 
 ## Selective one-way sync pilot (hardware)
 
@@ -49,6 +45,29 @@ the public hardware page is `resources:hardware:start`):
 - `scripts/generated/hardware_git_sync.cs.txt`
 
 The `Hardware Sync Check` workflow regenerates both files and fails if they differ from the committed copies.
+
+## Reused upstream table (frontends)
+
+`scripts/reuse_frontends.py` turns the frontends table of the MetaCentrum user documentation
+(`content/docs/include/frontends.md` in `CESNET/metacentrum-user-docs`, CC BY 4.0) into a Czech and an English
+DokuWiki page. It reads the table at the commit pinned in `scripts/reuse_frontends.json`, so the pages change only
+when a pull request changes that pin.
+
+```bash
+git clone --filter=blob:none --no-checkout https://github.com/CESNET/metacentrum-user-docs /tmp/metacentrum-user-docs
+python3 scripts/reuse_frontends.py --upstream /tmp/metacentrum-user-docs
+python3 scripts/reuse_frontends.py --self-test
+```
+
+The script stops without writing anything when the table has other columns than expected, a row it cannot convert
+safely, or a link outside `https://docs.metacentrum.cz`. Each page carries the CC BY 4.0 attribution: source file,
+revision, authors, licence and the changes made. Outputs (wiki pages, linked from the sidebar under Resources):
+
+- `data/pages/cs/resources/frontends.txt` (`cs:resources:frontends`)
+- `data/pages/en/resources/frontends.txt` (`en:resources:frontends`)
+
+The `Frontends Reuse Check` workflow regenerates both pages from the pinned commit and fails if they differ from
+the committed copies. Edit the pin or the script, not the generated pages.
 
 ## T2 representative content repairs (16 November 2026)
 

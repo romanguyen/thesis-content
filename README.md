@@ -63,10 +63,10 @@ python3 scripts/reuse_frontends.py --self-test
 
 The script stops without writing anything when the table has other columns than expected, a row it cannot convert
 safely, or a link outside `https://docs.metacentrum.cz`. Each page carries the CC BY 4.0 attribution: source file,
-revision, authors, licence and the changes made. Outputs (not public wiki pages yet):
+revision, authors, licence and the changes made. Outputs (wiki pages, linked from the sidebar under Resources):
 
-- `scripts/generated/frontends.cs.txt`
-- `scripts/generated/frontends.en.txt`
+- `data/pages/cs/resources/frontends.txt` (`cs:resources:frontends`)
+- `data/pages/en/resources/frontends.txt` (`en:resources:frontends`)
 
 The `Frontends Reuse Check` workflow regenerates both pages from the pinned commit and fails if they differ from
 the committed copies. Edit the pin or the script, not the generated pages.

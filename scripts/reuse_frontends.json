@@ -3,7 +3,7 @@
   "upstream_commit": "0a95a4d8501ffa03175ee867b204f2105d7c8160",
   "source_path": "content/docs/include/frontends.md",
   "outputs": {
-    "cs": "scripts/generated/frontends.cs.txt",
-    "en": "scripts/generated/frontends.en.txt"
+    "cs": "data/pages/cs/resources/frontends.txt",
+    "en": "data/pages/en/resources/frontends.txt"
   }
 }

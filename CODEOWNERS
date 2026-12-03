@@ -15,4 +15,5 @@
 # Reused upstream table: adapter, pinned revision and generated pages.
 /scripts/reuse_frontends.py @romanguyen
 /scripts/reuse_frontends.json @romanguyen
-/scripts/generated/frontends.*.txt @romanguyen
+/data/pages/cs/resources/frontends.txt @romanguyen
+/data/pages/en/resources/frontends.txt @romanguyen

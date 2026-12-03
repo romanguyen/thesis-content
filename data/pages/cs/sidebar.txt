@@ -22,6 +22,7 @@
   * [[cs:resources:start|Vybavení]]
     * [[cs:resources:network|Síť]]
     * [[cs:resources:hardware:start|Hardware]]
+    * [[cs:resources:frontends|Přístupové servery]]
   * [[cs:devel:start|Výzkum a vývoj]]
     * [[cs:devel:cloud:start|Cloud]]
     * [[cs:devel:pbsmon:start|PBSmon]]

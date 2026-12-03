@@ -48,6 +48,29 @@ the public hardware page is `resources:hardware:start`):
 
 The `Hardware Sync Check` workflow regenerates both files and fails if they differ from the committed copies.
 
+## Reused upstream table (frontends)
+
+`scripts/reuse_frontends.py` turns the frontends table of the MetaCentrum user documentation
+(`content/docs/include/frontends.md` in `CESNET/metacentrum-user-docs`, CC BY 4.0) into a Czech and an English
+DokuWiki page. It reads the table at the commit pinned in `scripts/reuse_frontends.json`, so the pages change only
+when a pull request changes that pin.
+
+```bash
+git clone --filter=blob:none --no-checkout https://github.com/CESNET/metacentrum-user-docs /tmp/metacentrum-user-docs
+python3 scripts/reuse_frontends.py --upstream /tmp/metacentrum-user-docs
+python3 scripts/reuse_frontends.py --self-test
+```
+
+The script stops without writing anything when the table has other columns than expected, a row it cannot convert
+safely, or a link outside `https://docs.metacentrum.cz`. Each page carries the CC BY 4.0 attribution: source file,
+revision, authors, licence and the changes made. Outputs (wiki pages, linked from the sidebar under Resources):
+
+- `data/pages/cs/resources/frontends.txt` (`cs:resources:frontends`)
+- `data/pages/en/resources/frontends.txt` (`en:resources:frontends`)
+
+The `Frontends Reuse Check` workflow regenerates both pages from the pinned commit and fails if they differ from
+the committed copies. Edit the pin or the script, not the generated pages.
+
 ## T2 representative content repairs (16 November 2026)
 
 Application/template changes and browser drivers remain in sibling `dokuwiki`; the bounded result and source identities are recorded in `../thesis-writing/T2_INTERFACE_AND_CONTENT.md`.

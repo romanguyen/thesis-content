@@ -22,6 +22,7 @@
   * [[en:resources:start|Resources]]
     * [[en:resources:network|Network]]
     * [[en:resources:hardware:start|Hardware]]
+    * [[en:resources:frontends|Frontends]]
   * [[en:devel:start|R and D]]
     * [[en:devel:cloud:start|Cloud]]
     * [[en:devel:pbsmon:start|PBSmon]]

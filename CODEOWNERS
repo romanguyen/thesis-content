@@ -11,3 +11,9 @@
 /data/media/hardware/** @romanguyen
 /scripts/git_hardware_sync.php @romanguyen
 /scripts/hardware_clusters.json @romanguyen
+
+# Reused upstream table: adapter, pinned revision and generated pages.
+/scripts/reuse_frontends.py @romanguyen
+/scripts/reuse_frontends.json @romanguyen
+/data/pages/cs/resources/frontends.txt @romanguyen
+/data/pages/en/resources/frontends.txt @romanguyen

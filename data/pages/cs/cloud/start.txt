@@ -22,9 +22,9 @@ MetaCloud nabízí virtuální výpočetní prostředí přístupné prostředni
 
 nebo
 
-  * Napište nám na** cloud@metacentrum.cz**. Váš email bude zaznamenán v našem interním tiketovacím systému.
+  * Napište nám na **cloud@metacentrum.cz**. Váš email bude zaznamenán v našem interním tiketovacím systému.
 
-** HW zdroje**
+ **HW zdroje**
 
 [[https://www.metacentrum.cz/cs/cloud/pbsmon_cloud|Aktuální přehled a využití HW zdrojů.]]
 

@@ -2,7 +2,7 @@
 
 ===== Personal TCS certificate =====
 
-Personal TCS certificates are used for** email encryption**. CESNET provides these certificates as part of [[http://www.geant.org/Services/Trust_identity_and_security/Pages/TCS.aspx|Trusted Certificate Service]] project.
+Personal TCS certificates are used for **email encryption**. CESNET provides these certificates as part of [[http://www.geant.org/Services/Trust_identity_and_security/Pages/TCS.aspx|Trusted Certificate Service]] project.
 
 Personal TCS certificates are available for users from organizations included in Czech Academic Identity Federation //[[http://eduid.cz/en/index|eduID.cz]]// via federated web portal.
 
@@ -12,7 +12,7 @@ Here you can find manuals
 
 ===== CESNET CA4 personal grid certsificate =====
 
-[[https://pki.cesnet.cz/en/ch-personal-ca4.html|CESNET CA 4]] issues personal certificates** for authentication**, digital signature and data encryption.
+[[https://pki.cesnet.cz/en/ch-personal-ca4.html|CESNET CA 4]] issues personal certificates **for authentication**, digital signature and data encryption.
 
 Personal certificates are issued with a maximum validity of 13 months.
 

@@ -28,7 +28,7 @@ Pro některé notifikace ale nejsou změny v aplikačních tabulkách dostačuj�
 Cílem notifikací je podle jejich typu buďto uživatel, nebo administrátor objektu, jehož stav je notifikován, eventuelně skupina uživatelů/administrátorů. Jestliže existuje více administrátorů, jimž má být notifikovaná informace předána, stanoví se jako cíl notifikace
 skupina emailových adres, sdružená adresa (později URL pro RT systém).
 
-//** Poznámka**//: Pokud některý ze členů METACentra pociťuje potřebu být informován o nějaké notifikované události směřované k administrátorům, stačí požádat některého ze správců systému, aby byl přidán do množiny administrátorů pro daný objekt.
+//**Poznámka**//: Pokud některý ze členů METACentra pociťuje potřebu být informován o nějaké notifikované události směřované k administrátorům, stačí požádat některého ze správců systému, aby byl přidán do množiny administrátorů pro daný objekt.
 
 === Spouštění notifikací ===
 Spouštění notifikací zajišťuje notifikační démon, který v pravidelných intervalech zjišťuje, zda jsou naplánovány nějaké aktuální notifikace ke spuštění. Pokud ano, odstartuje tento démon pro každý typ notifikace specifický notifikační skript. Dokud neobdrží informaci o jeho ukončení, neodstartuje notifikační skript stejného typu. Tím je vyloučeno, aby se dvě různé instance téhož notifikačního skriptu obracely ke stejným datům.

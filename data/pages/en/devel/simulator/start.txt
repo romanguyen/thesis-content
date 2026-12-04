@@ -4,7 +4,7 @@
 Newly proposed scheduling algorithms must be heavily tested and evaluated before they are applied in the real systems. Due to many reasons, such as the cost of resources, the reliability, the varying background load or the dynamic behavior of components, experimental evaluation cannot be mostly performed in the real systems. To obtain reliable results, many simulations with various setups must be performed using the same and controllable conditions that simulate different real life scenarios. This is often unreachable in the real Grid.
 For this purpose many simulators have been developed. If properly designed, such simulators are very useful since different setups and different data sets can be used to evaluate existing or proposed solutions. While for some purposes an ad-hoc simulator is sufficient, there are also general Grid and cluster simulators allowing to simulate various scenarios and problems.
 
-** Alea Job Scheduling Simulator** is an advanced job scheduling simulator which we have been developing since 2007.
+ **Alea Job Scheduling Simulator** is an advanced job scheduling simulator which we have been developing since 2007.
 
 ===== Overview =====
 Alea job scheduling simulator is an extension to the widely used GridSim simulation toolkit ([[http://www.buyya.com/gridsim/]]). It represents "ready to use" centralized scheduling system allowing to apply and compare various scheduling algorithms similar to those used in the production scheduling systems such as PBS Pro, TORQUE, LSF or CCS. The solution consists of the scheduler entity and other supporting classes which extend the original basic functionality of the GridSim. The main benefit of our solution is that the Alea allows immediate testing by inclusion of several popular and widely used scheduling algorithms such as FCFS, Earliest Deadline First, Shortest Job First, EASY Backfilling, Conservative Backfilling, Flexible Backfilling, etc. Beside the queue-based algorithms, it also enables the use of algorithms that construct the schedule (scheduling plan). Over the time, many core improvements have been done concerning the design, the scalability and the functionality. Also, several new scheduling algorithms and objective functions were included as well as the support of additional job and machine characteristics.
@@ -67,10 +67,10 @@ The correctness of the simulator was checked by analyzing the implementations of
 More details can be found via the references in the next section.
 
 ===== Publications =====
-  * KLUSÁČEK, Dalibor a Šimon TÓTH a Gabriela PODOLNÍKOVÁ. Complex Job Scheduling Simulations with Alea 4. In** Ninth EAI International Conference on Simulation Tools and Techniques**, Prague, 2016.
-  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Alea 2 - Job Scheduling Simulator. In** 3rd International Conference on Simulation Tools and Techniques**. Institute for Computer Sciences, Social-Informatics and Telecommunications Engineering (ICST), Brussels, 2010.
-  * KLUSÁČEK, Dalibor a Luděk MATYSKA a Hana RUDOVÁ. Alea - Grid Scheduling Simulation Environment. In** Parallel Processing and Applied Mathematics**. Springer, Lecture Notes in Computer Science 4967, pages 1029-1038, 2008.
-  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Data Representation of Large Job Schedules. In** MEMICS 2011, Revised Selected Papers**. Springer, Lecture Notes in Computer Science 7119, pages 103-113, 2011.
-  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Grid Scheduling through the Incremental Schedule-based Approach.** Computational Intelligence**, Wiley-Blackwell Publishing, Inc, 27(1), pages. 4-22, 2011.
+  * KLUSÁČEK, Dalibor a Šimon TÓTH a Gabriela PODOLNÍKOVÁ. Complex Job Scheduling Simulations with Alea 4. In **Ninth EAI International Conference on Simulation Tools and Techniques**, Prague, 2016.
+  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Alea 2 - Job Scheduling Simulator. In **3rd International Conference on Simulation Tools and Techniques**. Institute for Computer Sciences, Social-Informatics and Telecommunications Engineering (ICST), Brussels, 2010.
+  * KLUSÁČEK, Dalibor a Luděk MATYSKA a Hana RUDOVÁ. Alea - Grid Scheduling Simulation Environment. In **Parallel Processing and Applied Mathematics**. Springer, Lecture Notes in Computer Science 4967, pages 1029-1038, 2008.
+  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Data Representation of Large Job Schedules. In **MEMICS 2011, Revised Selected Papers**. Springer, Lecture Notes in Computer Science 7119, pages 103-113, 2011.
+  * KLUSÁČEK, Dalibor a Hana RUDOVÁ. Efficient Grid Scheduling through the Incremental Schedule-based Approach. **Computational Intelligence**, Wiley-Blackwell Publishing, Inc, 27(1), pages. 4-22, 2011.
   * Alea - GridSim based Job Scheduling Simulator. Webpage: [[https://github.com/aleasimulator/alea]]
   * KLUSÁČEK, Dalibor. ALEA 3 GridSim based Grid Scheduling Simulator. Webpage: [[http://www.fi.muni.cz/~xklusac/alea/]]

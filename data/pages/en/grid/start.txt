@@ -2,7 +2,7 @@
 
 CESNET represents the National Grid Initiative (NGI) of the Czech Republic. The National Grid Infrastructure is operated by MetaCentrum, CESNET department responsible for coordinationg and managing grid activities in the Czech Republic on behalf of the Czech NGI.
 
-MetaCentrum operates and manages** distributed computing infrastructure** consisting of computing and storage resources owned by CESNET as well as those of co-operative academic centers within the Czech Republic. MetaCentrum is responsible for building the National Grid and its integration to related international activities, especially in the European Union. It is actively involved in many international Grid projects such as EGI, InSpire, EUAsiaGRID, CHAIN.
+MetaCentrum operates and manages **distributed computing infrastructure** consisting of computing and storage resources owned by CESNET as well as those of co-operative academic centers within the Czech Republic. MetaCentrum is responsible for building the National Grid and its integration to related international activities, especially in the European Union. It is actively involved in many international Grid projects such as EGI, InSpire, EUAsiaGRID, CHAIN.
 
 ==== Benefits ====
   * Owners of the computational resources have priority or exclusive access to theirs facilities. At the same time they are getting significant higher computing power for research.
@@ -13,7 +13,7 @@ Cloud computing is a great tool for advanced users with specific requirements. V
 
 Take a look to [[https://wiki.metacentrum.cz/wiki/MetaCloud_testbed_-_workflow_example|Workflow examples]].
 
-** Success stories**
+ **Success stories**
 
 === Peachnote ===
 The [[http://www.peachnote.com|Peachnote.com]] uses virtual machines in cloud to process digitalized scores found in several large libraries, recognize them and create corpus of scores for further experiments.
@@ -22,7 +22,7 @@ The [[http://www.peachnote.com|Peachnote.com]] uses virtual machines in cloud to
 The [[http://www.muni.cz/research/projects/23884/web/?lang=en|KYPO - Cyber Exercise & Research Platform]] project aims to create an unique environment for research and development of new methods to protect critical infrastructure against cyber attacks. A developed virtualized environment will be used for simulation of complex cybernetic attacks against critical infrastructure and analyze their behavior and impact on the infrastructure. The KYPO will serve for research and development of new security tools and methods. In addition, it will be used for educating members of security teams.
 
 ==== Instructions for a Resource Centre ====
-If you are a site representative and you are interested in joining the NGI infrastructure, please send an e-mail to**** [[support@metacentrum.cz|support@metacentrum .cz]]. You will be assisted in the process of becoming part of a grid operational unit (NGI), and in the following steps from site registration and to certification.
+If you are a site representative and you are interested in joining the NGI infrastructure, please send an e-mail to [[support@metacentrum.cz|support@metacentrum .cz]]. You will be assisted in the process of becoming part of a grid operational unit (NGI), and in the following steps from site registration and to certification.
 
 ==== What is EGI? ====
 Video presentation: [[http://www.youtube.com/europeangrid|EGI and e-Infrastructures in Europe]] (source [[http://www.egi.eu/]])

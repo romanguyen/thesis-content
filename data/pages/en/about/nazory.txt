@@ -161,99 +161,99 @@ Thank you to everyone thanks to whom I can work on the projects mentioned, and w
 **Petr Fišer**, Katedra číslicového návrhu, FIT ČVUT My sincere thanks to MetaCentrum for making the experiments possible; without it, the research would take disproportionately long and it would not be possible to obtain statistically reliable data. Many thanks to the user support staff for their helpfulness and very valuable advice.
 
 ==== Year 2013/2014 ====
-** Lubomír Krčmář**, FEL ČVUT
+ **Lubomír Krčmář**, FEL ČVUT
 
 Without you, Metacentrum, I could not do research in natural language processing. Thank you!
 
-** Kateřina Bartošková**, Ústav teoretické fyziky a astrofyziky, PřF MU
+ **Kateřina Bartošková**, Ústav teoretické fyziky a astrofyziky, PřF MU
 
 I would like to thank the members of the Metacentrum administrator team for their support and their user-friendly approach.
 
-** Vojtěch Spiwok**, Ústav biochemie a mikrobiologie, VŠCHT
+ **Vojtěch Spiwok**, Ústav biochemie a mikrobiologie, VŠCHT
 
 We thank Metacentrum, CERIT-SC and Cesnet for the resources provided, for solving all problems immediately and for their patience with us.
 
-** Pavel Pokorný**, Ústav matematiky, VŠCHT
+ **Pavel Pokorný**, Ústav matematiky, VŠCHT
 
 I thank all Metacentrum staff for the important and useful work with which they help users of state-of-the-art computing technology.
 
-** Martin Plutinský**, Lékařská fakulta, UK
+ **Martin Plutinský**, Lékařská fakulta, UK
 
 Likewise, I want to thank the MetaCentrum staff for maintaining and taking care of the computing environment.
 
-** Lukáš Pala**, Ústav geoniky AV ČR
+ **Lukáš Pala**, Ústav geoniky AV ČR
 
 I would like to thank Metacentrum for its great approach and for the regular information about planned maintenance or expansion. Computing is very pleasant.
 
-** Břetislav Šopík**, CEITEC
+ **Břetislav Šopík**, CEITEC
 
 I am completely satisfied with the services provided by MetaCentrum, both in terms of the equipment offered and in terms of the service and administration of the whole system.
 
-** Vojtěch Létal**, Agent Technology Center, Katedra Počítačů ČVUT
+ **Vojtěch Létal**, Agent Technology Center, Katedra Počítačů ČVUT
 
 In general, the support from MetaCentrum is great, and I cannot imagine not using your resources when writing my master's thesis in the future.
 
-** Jan Jirsák**, Katedra chemie PřF UJEP
+ **Jan Jirsák**, Katedra chemie PřF UJEP
 
 I thank especially the Metacentrum tech support for truly express and qualified problem solving. I also appreciate the speed with which Metacentrum is growing, both in hardware and in software. Keep it up!
 
-** Josef Melcr**, Fyzikální ústav, MFF UK & teoretická skupina prof. Pavla Jungwirtha, UOChB AVČR
+ **Josef Melcr**, Fyzikální ústav, MFF UK & teoretická skupina prof. Pavla Jungwirtha, UOChB AVČR
 
 Above all, thank you for the opportunity to use such extensive resources. I greatly appreciate the variability in allocating computing resources, which makes it possible for me to compute jobs with such a high level of parallelisation at all. Being able to mount the /storage/.. disks on my local machine makes my work much easier.
 
-** Vojtěch Vonásek**, FEL ČVUT
+ **Vojtěch Vonásek**, FEL ČVUT
 
 Messages to Metacentrum: thanks thanks thanks! Submitting jobs is easy and the technical support is perfect. So far, neither I nor my colleagues have had a problem that could not be solved.
 
-** Petr Škoda**, MFF Karlova univerzita
+ **Petr Škoda**, MFF Karlova univerzita
 
 I would like to thank Metacentrum for the computing resources provided, which made it possible to achieve the goals above in a short time. Positive appreciation certainly also goes to the helpful and professional user support.
 
-** Rafael Doležal**, Centrum biomedicínského výzkumu při Fakultní nemocnici v Hradci Králové
+ **Rafael Doležal**, Centrum biomedicínského výzkumu při Fakultní nemocnici v Hradci Králové
 
 I am very satisfied with how MetaCentrum works. I greatly value the possibility of running computations in this organisation and thank you very much for it!
 
-** Tomáš Jeníček**, CTU ČVUT
+ **Tomáš Jeníček**, CTU ČVUT
 
 I appreciate this initiative, which several times allowed me to compute a large number of jobs in a short time when I needed to, so that I could explore many more optimisation methods than I would have been able to with a personal computer.
 
-** Lubomír Piálek**, Katedra zoologie Jihočeská univerzita
+ **Lubomír Piálek**, Katedra zoologie Jihočeská univerzita
 
 I would like to thank Pavel Fibich (PřF JU) for all kinds of help with installing and optimising programs, and MetaCentrum/CERIT for the possibility of running computations here.
 
-** Jiří Šturala**, Ústav organické chemie, VŠCHT Praha
+ **Jiří Šturala**, Ústav organické chemie, VŠCHT Praha
 
 I greatly appreciate the willingness and speed with which the people from Metacentrum handle my problems and comments, even though I am aware that it is often my own fault or ignorance.
 
-** Filip Šebesta**, Karlova univerzita
+ **Filip Šebesta**, Karlova univerzita
 
 Here I would also like to thank MetaCentrum for solving all outages very quickly.
 
-** Ondřej Pelikán**, FIT VUT Brno
+ **Ondřej Pelikán**, FIT VUT Brno
 
 I have used the support here several times and was surprised by the patience and speed with which problems are solved. I would like to thank you very much for that. Because when I am mentally at the end of my rope with a project, at least the support makes me happy :-). Overall, once I found my way around the directory structure, it is a pleasure to run computations here. Thank you for everything.
 
-** Jan Valenta**, Ústav struktury a mechaniky hornin AV ČR
+ **Jan Valenta**, Ústav struktury a mechaniky hornin AV ČR
 
 I thank the Metacentrum staff for the trouble-free operation of the whole infrastructure.
 
-** Xiu Wang**, KFMCh PřF UK
+ **Xiu Wang**, KFMCh PřF UK
 
 I also would like to thank all the staffs of Meta Centrum for their good work and help.
 
-** Dominique Geffroy**, CEITEC
+ **Dominique Geffroy**, CEITEC
 
 I am very happy with the level of service, and think this is a highly valuable tool, which is a necessary complement to the computing resources provided by my host department.
 
-** Natallia Kulik**, Ústav systémové biologie a ekologie AV ČR
+ **Natallia Kulik**, Ústav systémové biologie a ekologie AV ČR
 
 Special thank I would like to address for Pavel Fibich from České Budějovice. He recompiled Gaussian and Gromacs to make possible QM/MM calculation and also strongly supported me during preparation of run files for QM/MM. Thank you very much.
 
-** Vitaliy Viktorovich Chagovets**, Katedra analytické chemie, Univerzita Pardubice
+ **Vitaliy Viktorovich Chagovets**, Katedra analytické chemie, Univerzita Pardubice
 
 Thank you very much for the service and support and for the possibility to work with good equipment
 
-** Miloš Kozák**, KIV ZČU
+ **Miloš Kozák**, KIV ZČU
 
 I currently compute my Cplex jobs elsewhere, but I am asking with the future in mind, since I find the controls of MetaCcentrum probably the best of those I have access to:
 
@@ -264,7 +264,7 @@ I currently compute my Cplex jobs elsewhere, but I am asking with the future in 
 so it is the one I like using most. Thanks, Kozák :D
 
 ==== Year 2012 ====
-** Ing. M.S.M.E. Jiřím Jeništa, CSc.**, Ústav fyziky plazmatu AV ČR, v.v.i.
+ **Ing. M.S.M.E. Jiřím Jeništa, CSc.**, Ústav fyziky plazmatu AV ČR, v.v.i.
 
 It is great how quickly you have recently been upgrading hardware and software in MetaCentrum. I also welcome making the CERIT-SC computers available to MetaCentrum users.
 
@@ -275,12 +275,12 @@ To give you an idea, below are a few excerpts from annual reports submitted by M
 
 Thank you for the opportunity to use MetaCentrum resources, for the continuous improvement of HW and SW, and for all the help with solving occasional problems. This year we used the pilot operation of parallel computations with CUDA acceleration on the konos1-10 machines. Thanks to the combination of 12 CPUs and 2 CUDA-enabled graphics cards, some types of MD computations became very significantly (5 to 6 times) faster. Given the growing number of applications supporting CUDA and the expected significant performance increase of the new generation of graphics cards with the Kepler core (28 nm), this kind of computation acceleration seems very promising in the coming years as well.
 
-** Josef Melcr, MFF UK**
+ **Josef Melcr, MFF UK**
 
 I greatly value the computing resources and storage provided, which make my work considerably easier.
 
 ==== Year 2009 ====
-The newest opinion sent by** RNDr. Michal Batko, Ph.D.**, member of MUFIN team
+The newest opinion sent by **RNDr. Michal Batko, Ph.D.**, member of MUFIN team
 
 MetaCentrum enables us test and run search engines above larger amount of data than is possible in ordinary PCs. Moreover through the technical support we do not need to solve problems with hardware functioning and with maintenance of operating systems, so we can fully concentrate on the our research and development.
 
@@ -289,13 +289,13 @@ Also we trust, that our cooperation has contribution also for MetaCentrum. Apart
 ==== Year 2008 ====
 Here you can find several excerpts from 2008 annual MetaCentrum user reports describing advantages of MetaCentrum utilization for solving of computationally and data demanding tasks.
 
-** User "gruber" (Martin Grůber)**:
+ **User "gruber" (Martin Grůber)**:
 I used MetaCentrum for computations concerning speech synthesis, that is extremely computationaly demanding. My perfomed calculations are much faster thanks to MetaCentrum and they can be running in paralell. I plan to utilize this services in the same way.
 
-** User "hanz" (Jan Čapek)**:
+ **User "hanz" (Jan Čapek)**:
 Sometimes it can be very useful if I am not forced to repeat my computational jobs lasting about week at my local PC, but I can use MetaCentrum resources for this tasks.
 
-** User "krticka" (Jiří Krtička)**:
+ **User "krticka" (Jiří Krtička)**:
 I use access to data storage in MetaCentrum to store data for my calculations and for backup my important files.
 
 **User "psutka" (Josef Psutka)**:
@@ -304,13 +304,13 @@ I am extremely satisfied with MetaCentrum services.
 **User "moravka" (Štefan Morávka)**:
 The most significant added value of MetaCentrum can be seen in sharing of computational capacity. On one side this enables better machines utilization (rentability of investment increases). On the other hand this creates higher availability (i.e. for users requering one bout computational performance and not purchasing powerful hardware on their own).
 
-** User "majerle" (Mitja Majerle)**:
+ **User "majerle" (Mitja Majerle)**:
 META CENTRUM enabled me to test several different computing platforms for the speed of MCNPX and FLUKA calculations. Based on these tests, our institute decided to invest money in buying the cluster of 64 Intel E5420 processors. At the installation of the operating system and tools for parallel computing I inspired myself at the META CENTRUM and with few exceptions (NFS instead of AFS, TORQUE instead of PBSPro) we have a similar, smaller, but very well working cluster.
 
-** User "msob" (Mojmír Šob)**:
+ **User "msob" (Mojmír Šob)**:
 Year 2008 was for us extremely fruitful from the publication point of view - we have several articles in scientific journals, mainly in international highly appreciated journals with high impact factor. All of us are pleased that we have the possibility to utilize MetaCentrum computers and we are looking forward to our further collaboration!
 
-** Some user feedbacks form survey made in June 2008 (survey was anonymous, we do not show here names of users)**
+ **Some user feedbacks form survey made in June 2008 (survey was anonymous, we do not show here names of users)**
 
 Although I use MetaCentrum services just rarely (I have possibility of counting in the different place), I found MetaCentrum very well managed, reliable and functional. Good work, keep doing.
 

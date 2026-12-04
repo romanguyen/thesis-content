@@ -10,6 +10,4 @@ MetaCentru se podařilo splnit tyto cíle:
   * garantovat vysokorychlostní připojení na páteř počítačové sítě
   * podporovat vývoj a používání paralelních a distribuovaných programů a paralelizovaného programového vybavení
 
-****
-
   * [[https://www.cesnet.cz/sdruzeni/dokumenty/|Roční zprávy a další dokumenty CESNETu]]

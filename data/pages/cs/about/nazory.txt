@@ -343,100 +343,99 @@ Děkuji všem, díky kterým mohu na uvedených projektech pracovat a srdečně 
 **Petr Fišer**, Katedra číslicového návrhu, FIT ČVUT Srdečně děkuji MetaCentru za umožnění experimentů, bez něj by výzkum trval neúměrně dlouho a nebylo by možné získat statisticky věrohodná data. Velice děkuji pracovníkům uživatelské podpory za vstřícnost a velice cenné rady.
 
 ==== Rok 2013/2014 ====
-//
-//** Lubomír Krčmář**, FEL ČVUT
+**Lubomír Krčmář**, FEL ČVUT
 
 Bez Vás, Metacentra, bych nemohl dělat výzkum v oblasti zpracování přirozeného jazyka. Děkuji!
 
-** Kateřina Bartošková**, Ústav teoretické fyziky a astrofyziky, PřF MU
+ **Kateřina Bartošková**, Ústav teoretické fyziky a astrofyziky, PřF MU
 
 Chtěla bych poděkovat členům administrátorského týmu Metacentra za podporu a vstřícnost k uživateli.
 
-** Vojtěch Spiwok**, Ústav biochemie a mikrobiologie, VŠCHT
+ **Vojtěch Spiwok**, Ústav biochemie a mikrobiologie, VŠCHT
 
 Děkujeme Metacentru, CERIT-SC a Cesnetu za poskytnuté prostředky, za okamžité řešení všech problémů a za trpělivost s námi.
 
-** Pavel Pokorný**, Ústav matematiky, VŠCHT
+ **Pavel Pokorný**, Ústav matematiky, VŠCHT
 
 Děkuji všem pracovníkům Metacentra za důležitou a užitečnou práci, kterou pomáhají uživatelům špičkové výpočetní techniky.
 
-** Martin Plutinský**, Lékařská fakulta, UK
+ **Martin Plutinský**, Lékařská fakulta, UK
 
 Rovnako chcem poďakovať pracovníkom MetaCentra za udržovanie a starostlivosť o výpočtové prostredie.
 
-** Lukáš Pala**, Ústav geoniky AV ČR
+ **Lukáš Pala**, Ústav geoniky AV ČR
 
 Chtěl bych poděkovat Metacentru za skvělý přístup i pravidelnou informovanost ohledně plánovaných údržb, nebo rozšiřování. Počítání je velmi příjemné.
 
-** Břetislav Šopík**, CEITEC
+ **Břetislav Šopík**, CEITEC
 
 Se službami poskytovanými MetaCentrem jsem naprosto spokojen, ať už po stránce nabízených zařízení tak i po stránce servisu a správy celého systému.
 
-** Vojtěch Létal**, Agent Technology Center, Katedra Počítačů ČVUT
+ **Vojtěch Létal**, Agent Technology Center, Katedra Počítačů ČVUT
 
 Obecně je podpora ze strany MetaCentra skvělá a nedokáži si představit, že bych v budoucnu při psaní své diplomové práce nevyužil vašich zdroů.
 
-** Jan Jirsák**, Katedra chemie PřF UJEP
+ **Jan Jirsák**, Katedra chemie PřF UJEP
 
 Děkuji zejména tech supportu Metacentra za opravdu expresní a kvalifikované řešení problémů. Rovněž oceňuji rychlost, s jakou se Metacentrum rozrůstá, a to jak hardwarově, tak softwarově. Jen tak dál!
 
-** Josef Melcr**, Fyzikální ústav, MFF UK & teoretická skupina prof. Pavla Jungwirtha, UOChB AVČR
+ **Josef Melcr**, Fyzikální ústav, MFF UK & teoretická skupina prof. Pavla Jungwirtha, UOChB AVČR
 
 Především děkuji za možnost využít takto rozsáhlé zdroje. Velmi oceňuji variabilitu v zabírání výpočetních prostředků, které mi vůbec umožňují počítat úlohy s tak vysokou úrovní paralelizace. Velmi mi usnadňuje práci možnost připojovat si disky /storage/.. do svého lokálního stroje.
 
-** Vojtěch Vonásek**, FEL ČVUT
+ **Vojtěch Vonásek**, FEL ČVUT
 
 Vzkazy Metacentru: díky díky díky! Zadávání úloh je jednoduché a technická podpora perfektní. Zatím jsem (ani moji kolegové) neměli problém, který by nešel vyřešit.
 
-** Petr Škoda**, MFF Karlova univerzita
+ **Petr Škoda**, MFF Karlova univerzita
 
 Rád bych poděkoval Metacentru za poskytnuté výpočetní prostředky, jenž umožnili realizovat výše uvedené cíle v krátké časové době. Pozitivní ohodnocení zcela jistě také patří vstřícné a profesionální uživatelské podpoře.
 
-** Rafael Doležal**, Centrum biomedicínského výzkumu při Fakultní nemocnici v Hradci Králové
+ **Rafael Doležal**, Centrum biomedicínského výzkumu při Fakultní nemocnici v Hradci Králové
 
 S fungováním MetaCentra jsem velmi spokojen. Velmi si vážím možnosti provádět výpočty v této organizaci a moc za to děkuji!
 
-** Tomáš Jeníček**, CTU ČVUT
+ **Tomáš Jeníček**, CTU ČVUT
 
 Oceňuji tuto iniciativu, která mi několikrát umožnila nárazově spočítat velké množství úloh za krátký čas, což mi umožnilo prozkoumat mnohem více metod pro optimalizaci, než kolik bych byl schopen za použití osobního počítače.
 
-** Lubomír Piálek**, Katedra zoologie Jihočeská univerzita
+ **Lubomír Piálek**, Katedra zoologie Jihočeská univerzita
 
 Rád bych poděkoval Pavlu Fibichovi (PřF JU) za všemožnou pomoc s instalací a optimalizací programů a MetaCentru/CERIT za možnost provádět zde výpočty.
 
-** Jiří Šturala**, Ústav organické chemie, VŠCHT Praha
+ **Jiří Šturala**, Ústav organické chemie, VŠCHT Praha
 
 Velice si vážím ochoty a rychlosti, s kterou lidé z Metacentra vyřizují mé problémy a připomínky, i když jsem si vědom, že často je to moje chyba, nebo nevědomost.
 
-** Filip Šebesta**, Karlova univerzita
+ **Filip Šebesta**, Karlova univerzita
 
 Zde bych chtěl také poděkovat MetaCentru za velmi rychlé řešení všech výpadků.
 
-** Ondřej Pelikán**, FIT VUT Brno
+ **Ondřej Pelikán**, FIT VUT Brno
 
 Několikrát jsem využil i zdejší podporu a překvapila mě trpělivost a rychlost se kterou se problémy řeší. Za to bych chtěl velmi poděkovat. Protože když už jsem psychycky v koncích s projektem, alespoň mi ta podpora udělá radost :-). Celkově když jsem se zorientoval v adresářové struktuře, tak je radost zde provádět výpočty. Děkuji za vše.
 
-** Jan Valenta**, Ústav struktury a mechaniky hornin AV ČR
+ **Jan Valenta**, Ústav struktury a mechaniky hornin AV ČR
 
 Děkuji pracovníkům Metacentra za bezproblémový chod celé infrastruktury.
 
-** Xiu Wang**, KFMCh PřF UK
+ **Xiu Wang**, KFMCh PřF UK
 
 I also would like to thank all the staffs of Meta Centrum for their good work and help.
 
-** Dominique Geffroy**, CEITEC
+ **Dominique Geffroy**, CEITEC
 
 I am very happy with the level of service, and think this is a highly valuable tool, which is a necessary complement to the computing resources provided by my host department.
 
-** Natallia Kulik**, Ústav systémové biologie a ekologie AV ČR
+ **Natallia Kulik**, Ústav systémové biologie a ekologie AV ČR
 
 Special thank I would like to address for Pavel Fibich from České Budějovice. He recompiled Gaussian and Gromacs to make possible QM/MM calculation and also strongly supported me during preparation of run files for QM/MM. Thank you very much.
 
-** Vitaliy Viktorovich Chagovets**, Katedra analytické chemie, Univerzita Pardubice
+ **Vitaliy Viktorovich Chagovets**, Katedra analytické chemie, Univerzita Pardubice
 
 Thank you very much for the service and support and for the possibility to work with good equipment
 
-** Miloš Kozák**, KIV ZČU
+ **Miloš Kozák**, KIV ZČU
 
 Já v současné době Cplex úlohy počítám jinde, nicméně se ptám s ohledem do budoucna, jelikož shledávám ovládání MetaCcentra asi nejlepší z toho kam mám přístup:
 
@@ -447,7 +446,7 @@ Já v současné době Cplex úlohy počítám jinde, nicméně se ptám s ohled
 takže jej používám nejradši. Dík Kozák :D
 
 ==== Rok 2012 ====
-** Ing. M.S.M.E. Jiřím Jeništa, CSc.**, Ústav fyziky plazmatu AV ČR, v.v.i.
+ **Ing. M.S.M.E. Jiřím Jeništa, CSc.**, Ústav fyziky plazmatu AV ČR, v.v.i.
 
 Je skvělé, jak rychle v poslední době provádíte upgrade hardware i software v MetaCentru. Také vítám zpřístupnění počítačů CERIT-SC uživatelům MetaCentra.
 
@@ -458,23 +457,23 @@ Dále uvádíme pro Vaši představu pár výňatků z výročních zpráv podan
 
 Děkuji za možnost využívat zdroje MetaCentra, za neustálé vylepšování HW i SW vybavení a také za veškerou pomoc při řešení občasných problémů. V letošním roce jsme využili možnost pilotního provozu paralelních výpočtů s využitím CUDA akcelerace na strojích konos1-10. Díky využití kombinace 12-ti CPU a 2 graf. karet s podporou CUDA, došlo k velmi výraznému (5 až 6-i násobnému) nárůstu rychlosti u některých typů MD výpočtů. Vzhledem k rostoucímu počtu aplikací podporujících CUDA a očekávanému významnému nárůstu výkonu u nové generace graf. karet s jádrem Kepler (28 nm) se tento druh akcelerace výpočtů zdá být velice perspektivní i v dalších letech.
 
-** Josef Melcr, MFF UK**
+ **Josef Melcr, MFF UK**
 
 Velice si vážím poskytnutých výpočetních zdrojů a úložiště, které mi značně usnadňuje práci.
 
-** RNDr. Michal Batko, Ph.D.**, člen projektu MUFIN
+ **RNDr. Michal Batko, Ph.D.**, člen projektu MUFIN
 
 MetaCentrum nám umožnilo otestovat a provozovat vyhledávácí systémy nad řádově většími objemy dat než je možné na běžných počítačích. Navíc jsme díky technické podpoře MC byli odstíněni od většiny problémů spojených s provozování hardware a s údržbou operačních systémů a mohli jsme se tak plně soustředit na vlastní výzkum a vývoj.
 
 Věříme však, že naše spolupráce byla přínosem i pro MetaCentrum. Kromě propagace MetaCentra (odkaz z demonstračních stránek s cca 100 unikátními přístupy denně, poděkování v řadě publikovaných článků) jsme pomáhali testovat některé z nových vlastností strojů MC jako je běh aplikací nad virtualizovaným HW nebo dlouhodobé přerušení a obnovení běhu.
 
-** Uživatel "gruber" (Martin Grůber)**:
+ **Uživatel "gruber" (Martin Grůber)**:
 Služeb Metacentra jsem využíval pro potřeby syntézy řeči, která je velmi náročná na výpočetní systém. Díky Metacentru jsou provedené výpočty rychlejší a lze jich provádět několik najednou. I v příštím roce budu využívat těchto služeb stejným způsobem.
 
-** Uživatel "hanz" (Jan Čapek)**:
+ **Uživatel "hanz" (Jan Čapek)**:
 Občas mi výrazně pomůže, když nemusím několik výpočtů trvajících třeba týden opakovaně počítat na stolním PC, ale mohu v tomto smyslu využít zdrojů METACentra.
 
-** Uživatel "krticka" (Jiří Krtička)**:
+ **Uživatel "krticka" (Jiří Krtička)**:
 V rámci MetaCentra používám přístup na datové úložiště, které využívám pro ukládání dat ze svých výpočtů a pro zálohování důležitých souborů.
 
 **Uživatel "psutka" (Josef Psutka)**:
@@ -483,15 +482,15 @@ Se službami META centra jsem velmi spokojen.
 **Uživatel "moravka" (Štefan Morávka)**:
 Hlavní přínos projektu METACentra spatřuji ve sdílení výpočetní kapacity. Tím jsou stroje jednak využité (rentabilita investice vzroste) a jednak dostupné (např. pro uživatele potřebující výpočetní výkon nárazově a výkonný HW by si jinak nekoupili).
 
-** Uživatel "majerle" (Mitja Majerle)**:
+ **Uživatel "majerle" (Mitja Majerle)**:
 META CENTRUM enabled me to test several different computing platforms for the speed of MCNPX and FLUKA calculations. Based on these tests, our institute decided to invest money in buying the cluster of 64 Intel E5420 processors. At the installation of the operating system and tools for parallel computing I inspired myself at the META CENTRUM and with few exceptions (NFS instead of AFS, TORQUE instead of PBSPro) we have a similar, smaller, but very well working cluster.
 
 Česká verze: MetaCentrum mi umožňuje testovat několik rozdílných výpočetních platforem k zrychlení MCNPX a FLUKA výpočtů. Na základě těchto testů se náš institut rozhodl investovat peníze do koupě clusteru skládající se z 64 procesorů Intel E5420, Při instalaci operačního systému a nástrojů pro paralelní počítání jsem se inspiroval zařízením MetaCentra (pouze s několika výjimkami - NFS místo AFS, TOrQue místo PBSPro), takže máme podobný, sice menší ale velmi dobře pracující cluster.
 
-** Uživatel "msob" (Mojmír Šob)**:
+ **Uživatel "msob" (Mojmír Šob)**:
 Rok 2008 pro nás byl publikačně velice plodný - máme řadu časopiseckých publikací, vesměs v uznávaných mezinárodních časopisech s vysokým impaktním faktorem. Velice nás všechny těší, že můžeme využívat počítače na Vašem Metacentru, a těšíme se na další spolupráci!
 
-** Některé uživatelské ohlasy z ankety, provedené v červnu 2008 (kvůli zachování anonymity ankety neuvádíme jména uživatelů)**
+ **Některé uživatelské ohlasy z ankety, provedené v červnu 2008 (kvůli zachování anonymity ankety neuvádíme jména uživatelů)**
 
 Přesto, že MetaCentrum používám jen příležitostně, neboť mám možnost počítat i jinde, přijde mi velmi dobře spravované a vysoce funkční a spolehlivé. Dobrá práce, jen tak dál.
 

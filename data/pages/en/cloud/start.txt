@@ -23,7 +23,7 @@ MetaCloud interface allows you to obtain and configure virtual machines from var
 
 OR
 
-  * Ask us on** cloud@metacentrum.cz** All the correspondence received in that e-mail addresses is recorded in RT (Request Tracker – request tracker) system, which creates a ticket and assigns an Id number to it.
+  * Ask us on **cloud@metacentrum.cz** All the correspondence received in that e-mail addresses is recorded in RT (Request Tracker – request tracker) system, which creates a ticket and assigns an Id number to it.
 
 ==== MetaCloud hardware resources: ====
 [[https://www.metacentrum.cz/cs/cloud/pbsmon_cloud|View current sizing and usage of MetaCloud resources.]]

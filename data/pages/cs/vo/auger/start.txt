@@ -3,4 +3,4 @@
 Virtuální organizace auger je přístupná pouze členům mezinárodního experimentu [[http://www.auger.org|Pierre Auger Observatory]]. Oficiálním jazykem projektu je angličtina, proto veškerou dokumentaci najdete na [[en:vo:auger:start|anglické verzi]] těchto stránek.
 
 //Návrhy a připomínky posílejte na Jiri.Chudoba at NOSPAMcern.ch//
-** Vytvořeno [[http://www-hep2.fzu.cz/~chudoba/|Jiří Chudoba]].**
+ **Vytvořeno [[http://www-hep2.fzu.cz/~chudoba/|Jiří Chudoba]].**

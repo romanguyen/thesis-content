@@ -7,14 +7,14 @@ MetaCentrum is actively participating in many international projects.
 ~~PROJECT:ELIXIR-EXCELERATE — Fast-track ELIXIR implementation and drive early user exploitation across the life-sciences~~
 ~~PERIOD:2015-09-01 – 2019-09-01~~
 ~~GOAL~~
-** ELIXIR-EXCELERATE** - [[http://cordis.europa.eu/project/rcn/198519_en.html|ELIXIR-EXCELERATE: Fast-track ELIXIR implementation and drive early user exploitation across the life-sciences.]] The life sciences are undergoing a transformation. Modern experimental tools study the molecules, reactions, and organisation of life in unprecedented detail. The precipitous drop in costs for high-throughput biology has enabled European research laboratories to produce an ever-increasing amount of data. Life scientists are rapidly generating the most complex and heterogeneous datasets that science can currently imagine, with unprecedented volumes of biological data to manage.
+ **ELIXIR-EXCELERATE** - [[http://cordis.europa.eu/project/rcn/198519_en.html|ELIXIR-EXCELERATE: Fast-track ELIXIR implementation and drive early user exploitation across the life-sciences.]] The life sciences are undergoing a transformation. Modern experimental tools study the molecules, reactions, and organisation of life in unprecedented detail. The precipitous drop in costs for high-throughput biology has enabled European research laboratories to produce an ever-increasing amount of data. Life scientists are rapidly generating the most complex and heterogeneous datasets that science can currently imagine, with unprecedented volumes of biological data to manage.
 Data will only generate long-term value if it is Findable, Accessible, Interoperable and Re-usable (FAIR). This requires a scalable infrastructure that connects local, national and European efforts and provides standards, tools and training for data stewardship.
 Formally established as a legal entity in January 2014, ELIXIR - the European life science Infrastructure for Biological Information - is a distributed organisation comprising national bioinformatics research infrastructures and the European Bioinformatics Institute (EMBL-EBI). This coordinated infrastructure includes data standards, exchange, interoperability, storage, security and training.
 Recognising the importance of a data foundation for European life sciences, the ESFRI and European Council named ELIXIR as one of Europe’s priority Research Infrastructures. In response ELIXIR have developed ELIXIR-EXCELERATE. The project will fast-track ELIXIR’s early implementation phase by i) coordinate and enhance existing resources into a world-leading data service for academia and industry, ii) grow bioinformatics capacity and competence across Europe, and iii) complete the management processes needed for a large distributed infrastructure.
 ELIXIR-EXCELERATE will deliver a step-change in the life sciences. It will enable cost-effective and sustainable management and re-use of data for millions of users across the globe and improve the competitiveness of European life science industries through accessible data and robust standards and tools.
 ~~ENDGOAL~~
 ~~TASKS~~
-** Development and integration activities in Compute Platform workpackage, with aim of AAI in clouds.**
+ **Development and integration activities in Compute Platform workpackage, with aim of AAI in clouds.**
 
 ~~ENDTASKS~~
 ~~LINKS:http://cordis.europa.eu/project/rcn/198519_en.html|~~
@@ -71,12 +71,12 @@ In Cloud computing, both the public and private sectors are already offering Clo
 
 ~~ENDGOAL~~
 ~~TASKS~~
-** Work package 3 Software Management and Pilot Services** (WP3, SA) (WP deputy leader: CESNET) will support service activities, that in INDIGO are mainly oriented to guarantee a high quality software management, and a successful deployment of pilot services. We participate in:
+ **Work package 3 Software Management and Pilot Services** (WP3, SA) (WP deputy leader: CESNET) will support service activities, that in INDIGO are mainly oriented to guarantee a high quality software management, and a successful deployment of pilot services. We participate in:
 
   * T3.2 Software release and maintenance
   * T3.3 Pilot services
 
-** Work package 4 Resource Virtualization** (WP4, JRA) focuses on virtualizing local compute, storage and networking resources (IaaS) and on providing those resources in a standardized, reliable and performing way to remote customers or to higher level federated services, building virtualized site independent platforms. With higher-level services we mainly, but not exclusively, refer to the platform services provided by WP5. We participate in:
+ **Work package 4 Resource Virtualization** (WP4, JRA) focuses on virtualizing local compute, storage and networking resources (IaaS) and on providing those resources in a standardized, reliable and performing way to remote customers or to higher level federated services, building virtualized site independent platforms. With higher-level services we mainly, but not exclusively, refer to the platform services provided by WP5. We participate in:
 
 T4.3 Network Virtualization (CESNET is the leader) - Milestones for the networking area:
   * M4.18: Prototype implementation for local virtual networks
@@ -84,7 +84,7 @@ T4.3 Network Virtualization (CESNET is the leader) - Milestones for the networki
   * M4.20: Providing results of first SDN orchestration evaluation
   * M4.21: Proposals and pilot versions of tools for using SDN across sites
 
-** Work package 5 PaaS Platform Development** (WP5, JRA). Design and implementation of a PaaS layer allowing scientific communities to exploit, in a powerful and high-level way, several heterogeneous computing and data e-infrastructure such as: IaaS Cloud, Helix Nebula, EGI Grid, EGI Federated Cloud, PRACE, HPC, EUDAT, etc. It will be possible to process large amounts of data and to exploit the efficient storage and preservation technologies and infrastructure already available in the European e-infrastructure, with the appropriate mechanisms to ensure security and privacy. We participate in:
+ **Work package 5 PaaS Platform Development** (WP5, JRA). Design and implementation of a PaaS layer allowing scientific communities to exploit, in a powerful and high-level way, several heterogeneous computing and data e-infrastructure such as: IaaS Cloud, Helix Nebula, EGI Grid, EGI Federated Cloud, PRACE, HPC, EUDAT, etc. It will be possible to process large amounts of data and to exploit the efficient storage and preservation technologies and infrastructure already available in the European e-infrastructure, with the appropriate mechanisms to ensure security and privacy. We participate in:
 
   * T5.2 Security and Authorization (Lead Partner: INFN; deputy: CESNET)
 
@@ -122,7 +122,7 @@ The EGI InSPIRE project continues the transition to a sustainable pan-European e
 ~~ENDGOAL~~
 ~~TASKS~~
 MetaCentrum represents the Czech national grid environment and provides all the services necessary for the seamless integration of national resources and local end users into the pan-European grid infrastructure.
-** MetaCentrum goal**:
+ **MetaCentrum goal**:
 
 The primary goal of MetaCentrum is to provide all the required services, such as grid operations, monitoring and a helpdesk system, at the national level, thus enabling the Czech grid environment to join the EGI ecosystem and, in parallel, enabling Czech researchers to become users of the European EGI infrastructure.
 
@@ -139,7 +139,7 @@ The EMI project is a partnership of the three major middleware providers in Euro
 ~~ENDGOAL~~
 ~~TASKS~~
 MetaCentrum's tasks are primarily related to the development of specific parts of the UMD middleware, as well as to work on interoperability between the major middleware providers in Europe.
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 MetaCentrum's goal in the EMI project is to contribute to the development of specific components of the planned UMD middleware distribution by providing expertise in developing and maintaining the code of specific services (such as the logging and bookkeeping service and others).
 
@@ -155,7 +155,7 @@ The goal of the CHAIN project is to coordinate current grid efforts and their re
 ~~ENDGOAL~~
 ~~TASKS~~
 MetaCentrum's task in the CHAIN project is to use the expertise gained from its active work on the EUAsiaGrid project and to transfer the locally acquired knowledge into building a worldwide, interconnected grid environment.
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 MetaCentrum's main goal in the CHAIN project is to take part in defining the processes and rules required to establish a uniform, worldwide, sustainable grid infrastructure.
 
@@ -172,7 +172,7 @@ A continuation of the CHAIN project: coordination of current grid efforts and th
 ~~TASKS~~
 MetaCentrum task is mainly to explore the usability of Identity federations and other AA approaches in developing regions and to help using these technologies. Other task is support inter-operations and encourage the administrative part of them by SLAs recommendation.
 
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 The main goal for MetaCentrum will be to support inter-operation of Grids and other Distributed Computer Infrastructures by broadening the authentication processes. MetaCentrum will also continue its previous task from CHAIN on definition of processes and rules required for building a uniform worlwide grid sustainable infrastructure.
 
@@ -188,7 +188,7 @@ The main goals of the project are: to strengthen the impact of e-infrastructures
 ~~ENDGOAL~~
 ~~TASKS~~
 Dissemination, seminars.
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 MetaCentrum is active in pursuing the general goals of the project locally.
 
@@ -204,7 +204,7 @@ The goals of the project can be divided into several areas: first, to raise awar
 ~~ENDGOAL~~
 ~~TASKS~~
 Through CESNET, MetaCentrum takes part in the project by leading activity WP3 (Application Support), and it will actively contribute to the work of activity WP2 (Requirement Capture) and activity WP5 (Training) with its broad knowledge of grid middleware, deployment of solutions in production and porting of applications.
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 MetaCentrum takes part in promoting grid techniques in the Asian region. In detail, MetaCentrum is responsible for leading activity WP3, the computational chemistry area, coordinating the other areas, transferring EGEE know-how and helping to identify and establish new groups and virtual organisations. In activity WP5, MetaCentrum (CESNET) will contribute to running the training infrastructure (t-infrastructure) and will actively take part in training activities among the project partners and other key institutions in the Asia-Pacific region.
 
@@ -223,7 +223,7 @@ NA4 (Application Identification and Support)
 ~~ENDGOAL~~
 ~~TASKS~~
 JRA1 (Middleware Re-engineering and Integration)
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 MetaCentrum's capacities in this project are devoted, first, to collaboration on the development, integration, testing and validation of middleware, above all the further development of the logging service and related middleware components (including security requirements), and further mainly to activities related to grid monitoring and user support. An equally important part of the project is MetaCentrum's share in identifying new applications and especially in training new users, including spreading information about the possibilities and uses of GRIDs to the wider public.
 
@@ -254,7 +254,7 @@ The European Grid Initiative (EGI) Design Study represents an effort to establis
 ~~ENDGOAL~~
 ~~TASKS~~
 MetaCentrum is active in two areas: activity WP2, devoted to identifying, collecting and consolidating user requirements for a sustainable grid infrastructure through individual case studies of Grid use, and activity WP3 – defining the key functions of a sustainable grid environment.
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 Taking part in defining how the grid environment can be sustained in the long term.
 
@@ -270,7 +270,7 @@ Ithanet is a network of research centres (in the Mediterranean area) dealing wit
 ~~ENDGOAL~~
 ~~TASKS~~
 The tasks of the CESNET (MetaCentrum) team concerned mainly the creation, deployment, maintenance and support of the collaborative platform, leading activity WP2, training users in Grids and searching for new applications for Grids.
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 Building a videoconferencing environment with support for highly secured environments (through firewalls and NATs), developing a model of VPN use for these applications, and further experience in cooperation with the medical community.
 
@@ -302,7 +302,7 @@ WP6 (Testbed and Demonstrators)
 ~~ENDGOAL~~
 ~~TASKS~~
 WP7 (Network Monitoring)
-** MetaCentrum goal:**
+ **MetaCentrum goal:**
 
 Development of the Workload Management System (WMS). The WMS is used for the user's interaction with the GRID environment. The goal of the WMS is distributed scheduling and management of computing resources in the GRID environment. It allows GRID users to submit jobs and run them on the computing resources that best match the job's requirements. The WMS optimises the use of computing resources and makes it possible to get information about the state of a job and to download the computed results. MetaCentrum was responsible for developing the logging and accounting service.
 
@@ -323,7 +323,7 @@ The goal of the CoreGRID Network of Excellence (NoE) is to strengthen and advanc
 ~~ENDGOAL~~
 ~~TASKS~~
 WP5 (Grid Information and Monitoring Services)
-** MetaCentrum goals regarding MU:**
+ **MetaCentrum goals regarding MU:**
 
 As the leading team of work group WP5, MetaCentrum's activity (within MU) focuses on research in grid monitoring services. The primary research goal is to study and provide a general information and monitoring service for the lower layers of Grid management, as required by the Next Generation GRID project.
 
@@ -337,7 +337,7 @@ As the leading team of work group WP5, MetaCentrum's activity (within MU) focuse
 
 ==== Accepted / completed projects of the CESNET development fund ====
 [[http://fondrozvoje.cesnet.cz/vyhlaseni.aspx|Information about the CESNET development fund]]
-| ** Year** | ** Title** | ** Solver** |
+|  **Year** |  **Title** |  **Solver** |
 | 2007 | IPv6 infrastructure at MU (MUv6) | doc. RNDr. Luděk Matyska, CSc |
 | 2007 | Integrating the videoconferencing system into everyday practice at ZČU | Ing. Vladimír Nový |
 | 2007 | Common Access Toolkit for Federations | Mgr. Daniel Kouřil |

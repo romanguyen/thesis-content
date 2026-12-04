@@ -22,5 +22,5 @@ Our Torque fork is making heavy use of the Kerberos authentication. Users automa
 To maintain the maximum level of service quality, Torque is also closely tied with the Nagios monitoring system which is using our Torque extensions to monitor and verify Torque state without interfering with normal operations ([[en:devel:torque:administration|monitoring and testing]]).
 
 ===== Publications =====
-  * Šimon Tóth. TORQUE Batch System in the Czech National Grid: 5 Year Retrospective. In Marian Bubak, Michał Turała, Kazimierz Wiatr. In** Cracow Grid Workshop 2014**. Karków, Poland: Academic Computer Centre CYFRONET AGH, 2014.
-  * TÓTH, Šimon a Miroslav RUDA. Practical Experiences with Torque Meta-Scheduling in The Czech National Grid. In** Computer Science**, vol. 13(2), Krakow, Poland: AGH University of Science and Technology Press, 2012.
+  * Šimon Tóth. TORQUE Batch System in the Czech National Grid: 5 Year Retrospective. In Marian Bubak, Michał Turała, Kazimierz Wiatr. In **Cracow Grid Workshop 2014**. Karków, Poland: Academic Computer Centre CYFRONET AGH, 2014.
+  * TÓTH, Šimon a Miroslav RUDA. Practical Experiences with Torque Meta-Scheduling in The Czech National Grid. In **Computer Science**, vol. 13(2), Krakow, Poland: AGH University of Science and Technology Press, 2012.

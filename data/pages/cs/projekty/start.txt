@@ -129,7 +129,7 @@ Projekt EGI InSPIRE pokračuje v přechodu k trvale udržitelné panevropské e-
 ~~ENDGOAL~~
 ~~TASKS~~
 MetaCentrum reprezentuje české národní gridové prostředí a poskytuje všechny nezbytně nutné služby umožňující souvislou integraci národních zdrojů a lokálních koncových uživatelů do panevropské gridové infrastruktury.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 Primárním cílem MetaCentra je poskytovat všechny požadované služby jako jsou gridové operace, monitorování a helpdesk systém na národní úrovni umožňující tak začlenění českého gridového prostředí do EGI ekosystému a paralelně s tím i možnost pro české vědecké pracovníky stát se uživateli evropské EGI infrastruktury.
 
@@ -146,7 +146,7 @@ Projekt EMI je spojenectvím tří hlavních poskytovatelů middlewaruv Evropě,
 ~~ENDGOAL~~
 ~~TASKS~~
 Úkoly MetaCentra jsou primárně spojeny s vývojem specifických částí UMD middlewaru stejně jako s prací v oblasti interoperability mezi hlavními poskytovateli middlewaru v Evropě.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 Cílem MetaCentra v EMI projektu je příspěvek k vývoji specifických komponent plánované distribuce middlewaru UMD poskytnutím expertízy při vývoji a udržování kódu specifických služeb (jako např. služba logging and bookkeeping a další).
 
@@ -162,7 +162,7 @@ Cílem projektu CHAIN je koordinace současného gridového úsilí a jejich vý
 ~~ENDGOAL~~
 ~~TASKS~~
 Úkolem MetaCentra v projektu CHAIN je využít expertízu získanou zkušeností z aktivního řešení projektu EUAsiaGrid a přenést lokálně získané znalosti do vybudování světového, vzájemně propojeného gridového prostředí.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 Hlavním cílem MetaCentra v projektu CHAIN je podílet se na definici procesů a pravidel vyžadovaných pro ustavení jednotné, celosvětové, gridové trvale udržitelné infrastruktury.
 
@@ -179,7 +179,7 @@ CHAIN-REDS navazuje na projekt CHAIN a rozvíjí jeho model spolupráce evropsk�
 ~~TASKS~~
 MetaCentrum zkoumá využitelnost federací identit a dalších způsobů autentizace a autorizace v rozvíjejících se regionech a pomáhá s jejich zaváděním. Podporuje také vzájemné propojení infrastruktur a doporučuje pravidla pro jejich administrativní spolupráci včetně dohod o úrovni služeb (SLA).
 
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 Hlavním cílem MetaCentra je rozšířit autentizační postupy umožňující spolupráci gridů a dalších distribuovaných výpočetních infrastruktur. Navazuje přitom na svou práci v projektu CHAIN při definování procesů a pravidel pro jednotnou, celosvětovou a dlouhodobě udržitelnou gridovou infrastrukturu.
 
@@ -195,7 +195,7 @@ Hlavní cíle projektu jsou: Posilovat vliv e-infrastruktury ve vědeckém výzk
 ~~ENDGOAL~~
 ~~TASKS~~
 Diseminace, semináře.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 MetaCentrum je aktivní v lokálním řešení obecných cílů projektu.
 
@@ -211,7 +211,7 @@ Cíle projektu lze rozdělit po několika oblastí: zaprvé šířit povědomí 
 ~~ENDGOAL~~
 ~~TASKS~~
 MetaCentrum se skrze CESNET účastní v projektu vedení aktivity WP3 (Application Support) a bude aktivně přizpívat k práci aktivity WP2 (Requirement Capture) a aktivity WP5 (Training) pomocí širokých znalostí v oblasti gridového middleware, nasazení řešení v provozu a portace aplikací.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 MetaCentrum se účastní propagace gridových technik v asijském regionu. Detailně je MetaCentrum zodpovědné za vedení aktivity WP3, oblast výpočetní chemie, koordinaci dalších oblastí, přenos EGEE know-how a pomoc při identifikaci a ustavení nových skupin a virtuálních organizací. V aktivitě WP5 bude MetaCentrum (CESNET) přispívat k chodu tréninkové infrastruktury (t-infrastructure) a bude se aktivně účastnit tréninkových aktivit mezi partnery v projektu a dalšími klíčovými institucemi v asijsko-pacifickém regionu.
 
@@ -230,8 +230,8 @@ NA4 (identifikace a podpora aplikací)
 ~~ENDGOAL~~
 ~~TASKS~~
 JRA1 (přepracování a integrace middlewaru)
-** Cíle**
-** MetaCentra**:
+ **Cíle**
+ **MetaCentra**:
 
 Kapacity MetaCentra v tomto projektu jsou věnovány jednak spolupráci na vývoji, integraci, testování a validaci middleware, především pak dalším rozvoji logovací služby a souvisejících součástí middleware (včetně bezpečnostních požadavků), dále především na aktivitách spojených s monitorování gridu a poskytováním uživatelské podpory. Neméně důležitou součástí projektu je podíl MetaCentra na identifikaci nových aplikací a zejména tréninku nových uživatelů včetně šíření informací o možnostech a využití GRIDů do povědomí širší veřejnosti.
 
@@ -248,7 +248,7 @@ Cílem projektu je návrh, vývoj a pilotní implementace MediGridu - prostřed�
 ~~ENDGOAL~~
 ~~TASKS~~
 Vývoj metod a nástrojů pro využití sítě Grid v biomedicíně.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 Návrh a pilotní implementace gridového systému propojujícího moduly, agenty a další nástroje s odborným obsahem a nabízejícího uživatelské rozhraní s jasně definovanou sémantikou a možností interaktivní spolupráce uživatelů v oblasti zdravotnictví.
 
@@ -264,7 +264,7 @@ European Grid Initiative (EGI) Design Study reprezentuje snahu o ustavení trval
 ~~ENDGOAL~~
 ~~TASKS~~
 MetaCentrum je aktivní ve dvou oblastech: aktivita WP2 věnovaná identifikaci, sběru a konsolidaci uživatelských požadavků na trvale udržitelnou gridovou infrastrukturu pomocí individuálních případových studií použití Gridu a aktivita WP3 activity - definování klíčových funkcí trvale udržitelného gridového prostředí.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 Účast na definování způsobu jak lze gridové prostředí udržet z dlouhodobé perspektivy.
 
@@ -280,7 +280,7 @@ Ithanet je síť výzkumných center (v oblasti Středozemí) zabývajících se
 ~~ENDGOAL~~
 ~~TASKS~~
 Úkoly týmu CESNETu (MetaCentra) se týkaly především vytvoření, nasazení, údržby a podpory kolaborativní platformy, vedení aktivity WP2, vzdělávání uživatelů v oblasti Gridů a hledání nových aplikací pro Gridy.
-** Cíle MetaCentra**:
+ **Cíle MetaCentra**:
 
 Vybudování videokonferenčního prostředí s podporou pro silně zabezpečená prostředí (přes firewally a NATy), rozvoj modelu použití VPN pro tyto aplikace, další zkušenosti při spolupráci s lékařskou komunitou.
 
@@ -296,8 +296,8 @@ Cílem projektu GridLab je produkce aplikačně orientovaných gridových služe
 ~~ENDGOAL~~
 ~~TASKS~~
 WP5 (správa testovacího gridového prostředí GridLab)
-** Cíle**
-** MetaCentra**:
+ **Cíle**
+ **MetaCentra**:
 
 V rámci projektu GridLab se MetaCentrum účastní všech aktivit nutných pro výstavbu a chod rozsáhlých gridových testů poskytujících prototyp budoucích produkčních gridů. GridLabový testbed je dostupný pro všechny další pracovní skupiny k vývoji, testování, hodnocení a využití nových komponent.
 
@@ -315,8 +315,8 @@ WP6 (testovací prostředí a demonstrace)
 ~~ENDGOAL~~
 ~~TASKS~~
 WP7 (monitorování sítě)
-** Cíle**
-** MetaCentra**:
+ **Cíle**
+ **MetaCentra**:
 
 Vývoj Workload Management System (WMS). WMS je používán pro interakci uživatele s prostředím GRIDu. Cílem WMS je distribuované plánování a management výpočetních zdrojů v GRIDovém prostředí. Umožňuje uživatelům GRIDu zasílat úlohy a spouštět je na těch výpočetních zdrojích, které nejlépe odpovídají požadavkům úlohy. WMS optimalizuje využití výpočetních zdrojů a umožňuje získat informace o stavu dané úlohy a stažení spočtených výsledků. MetaCentrum bylo zodpovědné za vývoj logovací a účtovací služby.
 
@@ -337,7 +337,7 @@ Cílem projektu CoreGRID Síť Excelence (NoE) je posílení a rozvinutí vědec
 ~~ENDGOAL~~
 ~~TASKS~~
 WP5 (gridové informační a monitorovací služby)
-** Cíle MetaCentra v rámci MU**:
+ **Cíle MetaCentra v rámci MU**:
 
 Jako vedoucí tým pracovní skupiny WP5 se činnost MetaCentra (v rámci MU) soustřeďuje na výzkum v oblasti gridových monitorovacích služeb. Primárním výzkumným cílem je studium a poskytování obecné informační a monitorovací služby pro nižší vrstvy správy Gridu, tak jak je vyžadován projektem Next Generation GRID.
 
@@ -351,7 +351,7 @@ Jako vedoucí tým pracovní skupiny WP5 se činnost MetaCentra (v rámci MU) so
 
 ==== Přijaté / dokončené projekty fondu rozvoje CESNETu ====
 [[http://fondrozvoje.cesnet.cz/vyhlaseni.aspx|Informace o fondu rozvoje CESNETu]]
-| ** Rok** | ** Název** | ** Řešitel** |
+|  **Rok** |  **Název** |  **Řešitel** |
 | 2007 | IPv6 infrastruktura na MU (MUv6) | doc. RNDr. Luděk Matyska, CSc |
 | 2007 | Integrace videokonferenčního systému do běžné praxe ZČU | Ing. Vladimír Nový |
 | 2007 | Common Access Toolkit for Federations | Mgr. Daniel Kouřil |

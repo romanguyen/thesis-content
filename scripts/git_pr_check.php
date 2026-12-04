@@ -146,7 +146,9 @@ Profiles:
   dokuwiki-monorepo Validate text policy + wiki syntax sanity for `data/pages/*.txt`
 
 Wiki syntax checks (both profiles, `data/pages/*.txt`):
-  errors    unbalanced [[ ]] / {{ }}; [[mailto:...]] links; internal links to a page missing from `data/pages`
+  errors    unbalanced [[ ]] / {{ }}; [[mailto:...]] links; internal links to a page missing from `data/pages`;
+            bold that DokuWiki 2026-07-14 "Mort" does not read: a space just inside `**`, an empty `****`,
+            bold across a blank line
   warnings  list lines starting with "* " or "- " without the two leading spaces (exit status unchanged)
 
 TXT;
@@ -282,7 +284,10 @@ function checkWikiSyntaxSanity($absolutePath, $relativePath)
 }
 
 /**
- * Checks that need DokuWiki's own reading of a page (rules ported from DokuWiki 2025-05-14b):
+ * Checks that need DokuWiki's own reading of a page (rules ported from DokuWiki 2025-05-14b; the bold rule
+ * from 2026-07-14 "Mort", inc/Parsing/ParserMode/Strong.php):
+ * - error: bold that Mort shows as literal asterisks: `** text**`, `**text **`, `****`, or a closing `**`
+ *   after a blank line (2025-05-14b paired any two `**` in order, so such pages looked right there);
  * - error: [[mailto:x@y|text]] (DokuWiki makes the whole target the address: href="mailto:mailto:x@y");
  * - error: an internal link to a page that is missing from data/pages;
  * - warning: a list line ("* " or "- ") without the two leading spaces, which DokuWiki shows as running text.
@@ -302,6 +307,11 @@ function checkWikiMarkup($absolutePath, $relativePath, $pagesDir, $profile)
 
     foreach ($scan['listLines'] as $line) {
         $result['warnings'][] = "list item without two leading spaces (shown as running text): {$relativePath}:{$line}";
+    }
+
+    foreach ($scan['boldIssues'] as [$line, $reason]) {
+        $result['violations'][] = "bold markup shown as literal ** since DokuWiki 2026-07-14: {$relativePath}:{$line}: "
+            . "{$reason}; write **text** with no space just inside the asterisks";
     }
 
     foreach ($scan['links'] as $link) {
@@ -331,9 +341,10 @@ function checkWikiMarkup($absolutePath, $relativePath, $pagesDir, $profile)
 }
 
 /**
- * Links as DokuWiki's lexer finds them (flags "msS": a link may span lines) and unindented list lines.
+ * Links as DokuWiki's lexer finds them (flags "msS": a link may span lines), unindented list lines and bold
+ * markup that DokuWiki 2026-07-14 no longer reads as bold.
  *
- * @return array{links: list<array{inner: string, line: int}>, listLines: list<int>}
+ * @return array{links: list<array{inner: string, line: int}>, listLines: list<int>, boldIssues: list<array{0: int, 1: string}>}
  */
 function scanWikiMarkup($text)
 {
@@ -389,7 +400,52 @@ function scanWikiMarkup($text)
         $listLines[] = $index + 1;
     }
 
-    return ['links' => $links, 'listLines' => $listLines];
+    return ['links' => $links, 'listLines' => $listLines, 'boldIssues' => scanBoldMarkup($text, $skipped, $lines, $lineStarts)];
+}
+
+/**
+ * Pairs `**` in order, as DokuWiki 2025-05-14b did, and reports the pairs that 2026-07-14 "Mort" rejects: its
+ * opener must be followed and its closer preceded by a non-space character, the pair must not be empty, and it
+ * must close within the paragraph. Blocks DokuWiki does not parse, media tokens and preformatted lines are skipped.
+ *
+ * @return list<array{0: int, 1: string}> line of the opening `**` and the reason
+ */
+function scanBoldMarkup($text, $skipped, $lines, $lineStarts)
+{
+    $masked = $text;
+    foreach ($skipped as [$from, $to]) {
+        $masked = substr_replace($masked, str_repeat(' ', $to - $from), $from, $to - $from);
+    }
+    $masked = preg_replace_callback('/\{\{(?:[^\}]|(?:\}[^\}]))+\}\}/s', static fn($m) => str_repeat(' ', strlen($m[0])), $masked);
+    foreach ($lines as $index => $line) {
+        if (isPreformattedWikiLine($line)) {
+            $masked = substr_replace($masked, str_repeat(' ', strlen($line)), $lineStarts[$index], strlen($line));
+        }
+    }
+
+    $tokens = [];
+    preg_match_all('/\*{2,}/', $masked, $runs, PREG_OFFSET_CAPTURE);
+    foreach ($runs[0] as [$run, $position]) {
+        if (strlen($run) % 2 === 1) continue; // `***` is Markdown-style emphasis, not handled here
+        for ($i = 0; $i < strlen($run); $i += 2) $tokens[] = $position + $i;
+    }
+
+    $issues = [];
+    for ($i = 0; $i + 1 < count($tokens); $i += 2) {
+        [$open, $close] = [$tokens[$i], $tokens[$i + 1]];
+        $line = substr_count($text, "\n", 0, $open) + 1;
+        $inner = substr($masked, $open + 2, $close - $open - 2);
+        if ($inner === '' || trim($inner) === '') {
+            $issues[] = [$line, 'empty bold `****`'];
+        } elseif (ctype_space($inner[0])) {
+            $issues[] = [$line, 'space after the opening **'];
+        } elseif (ctype_space($inner[strlen($inner) - 1])) {
+            $issues[] = [$line, 'space before the closing **'];
+        } elseif (preg_match('/\n[ \t]*\n/', $inner)) {
+            $issues[] = [$line, 'bold continues after a blank line'];
+        }
+    }
+    return $issues;
 }
 
 /** Two spaces or a tab start a preformatted line, unless a list marker follows them. */

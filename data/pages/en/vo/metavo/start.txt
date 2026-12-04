@@ -1,6 +1,6 @@
 ====== MetaVO ======
 
-[[http://metavo.metacentrum.cz/|MetaCentrum]] VO is a regional catch-all virtual organization of the Czech National Grid Organization MetaCentrum NGI and it is intended only for employees and students of research or academic organisations in the Czech Republic and for research purposes only. Users registered in MetaCentrum get access to the computing and storage capacity and a wide range of application software.
+[[https://metavo.metacentrum.cz/en/index.html|MetaCentrum]] VO is a regional catch-all virtual organization of the Czech National Grid Organization MetaCentrum NGI and it is intended only for employees and students of research or academic organisations in the Czech Republic and for research purposes only. Users registered in MetaCentrum get access to the computing and storage capacity and a wide range of application software.
 
 MetaCentrum provides following services:
 
@@ -36,7 +36,7 @@ More information about Hadoop can be found [[https://www.metacentrum.cz/en/Servi
 ===== Get Account =====
 Basic MetaCenter registration is common for grid resources, MetaCentrum Cloud, and Hadoop services.
 
-[[https://metavo.metacentrum.cz/cs/application/index.html|Registration form]]
+[[https://metavo.metacentrum.cz/en/application/index.html|Registration form]]
 
 ===== Usage rules =====
 MetaCentrum membership is free for researchers and students of academic institutions in the Czech Republic. We only require agreement with usage rules, acknowlegement in user's publications, and annual report of achieved results.

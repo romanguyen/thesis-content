@@ -16,7 +16,7 @@ Simultaneously MetaCentrum activity deals with necessary** research and developm
 For more information about MetaCentrum activities please visit [[https://www.metacentrum.cz/en/results/reports.html|annual reports]] of the research project.
 
 ==== Infrastructure NGI ====
-  * [[http://metavo.metacentrum.cz/|MetaCentrum VO]] (virtuální organizace MetaCentrum) - operates and manages computing capacities in current MetaCentrum infrastructure (AV, JČU, MU, MZLU, UK, VUT, ZČU).
+  * [[https://metavo.metacentrum.cz/en/index.html|MetaCentrum VO]] (virtuální organizace MetaCentrum) - operates and manages computing capacities in current MetaCentrum infrastructure (AV, JČU, MU, MZLU, UK, VUT, ZČU).
   * Other resources (FZÚ AV, CESNET) are grid connected to EGI through [[en:vo:auger:start|AUGER]], [[http://egee.cesnet.cz/cs/voce/|VOCE]] virtual organisations, …
   * Czech NGI coordinate access and interconnection of new formed computing infrastructure projects (např. IT4Innovations, CERIT-SC, ...).
 

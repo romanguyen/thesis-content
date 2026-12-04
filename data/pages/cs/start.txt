@@ -9,7 +9,7 @@ MetaCentrum** koordinuje**** pořizování nákladného**** programového a apli
   * [[cs:grid:start|Výhody zapojení do NGI]]
   * [[cs:grid:certificate:start|Žádost o certifikát]]
   * [[https://docs.metacentrum.cz|Návody a nastavení]]
-  * [[http://metavo.metacentrum.cz/|Provozní stránky MetaVO]]
+  * [[https://metavo.metacentrum.cz/|Provozní stránky MetaVO]]
   * [[cs:cloud:start|MetaCloud]]
   * [[cs:resources:hardware:start|Seznam HW vybavení]]
 

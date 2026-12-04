@@ -9,7 +9,7 @@ MetaCentrum** supports the research projects** in many research disciplines, to 
   * [[en:grid:start|Advantages of the NGI]]
   * [[en:grid:certificate:start|I need a certificate]]
   * [[https://docs.metacentrum.cz|Documentation and help]]
-  * [[http://metavo.metacentrum.cz/|MetaVO web page]]
+  * [[https://metavo.metacentrum.cz/en/index.html|MetaVO web page]]
   * [[en:cloud:start|MetaCloud]]
   * [[en:resources:hardware:start|List of HW]]
 

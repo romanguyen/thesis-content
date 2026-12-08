@@ -12,8 +12,10 @@
 /scripts/git_hardware_sync.php @romanguyen
 /scripts/hardware_clusters.json @romanguyen
 
-# Reused upstream table: adapter, pinned revision and generated pages.
-/scripts/reuse_frontends.py @romanguyen
-/scripts/reuse_frontends.json @romanguyen
-/data/pages/cs/resources/frontends.txt @romanguyen
-/data/pages/en/resources/frontends.txt @romanguyen
+# Reused upstream tables: converter, its configuration and the generated pages.
+/scripts/reuse_tables.py @romanguyen
+/scripts/reuse_tables.json @romanguyen
+/data/pages/*/resources/frontends.txt @romanguyen
+/data/pages/*/resources/storages.txt @romanguyen
+/data/pages/*/resources/storages-ssh.txt @romanguyen
+/data/pages/*/resources/gpu-clusters.txt @romanguyen

@@ -1,9 +1,0 @@
-{
-  "upstream_repo": "https://github.com/CESNET/metacentrum-user-docs",
-  "upstream_branch": "main",
-  "source_path": "content/docs/include/frontends.md",
-  "outputs": {
-    "cs": "data/pages/cs/resources/frontends.txt",
-    "en": "data/pages/en/resources/frontends.txt"
-  }
-}

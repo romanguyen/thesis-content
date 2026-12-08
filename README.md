@@ -57,18 +57,20 @@ The `Hardware Sync Check` workflow regenerates both files and fails if they diff
 
 `scripts/reuse_frontends.py` turns the frontends table of the MetaCentrum user documentation
 (`content/docs/include/frontends.md` in `CESNET/metacentrum-user-docs`, CC BY 4.0) into a Czech and an English
-DokuWiki page. It reads the table at the commit pinned in `scripts/reuse_frontends.json`, so the pages change only
-when a pull request changes that pin.
+DokuWiki page. Each run takes the newest commit of the upstream `main` branch that changed the table and rewrites
+the pages only when their text changes; commits that do not touch the table leave them as they are. Run it by hand,
+then publish any change through a pull request, where the changed rows can be reviewed.
 
 ```bash
-git clone --filter=blob:none --no-checkout https://github.com/CESNET/metacentrum-user-docs /tmp/metacentrum-user-docs
-python3 scripts/reuse_frontends.py --upstream /tmp/metacentrum-user-docs
+python3 scripts/reuse_frontends.py               # temporary clone of the upstream repository
+python3 scripts/reuse_frontends.py --upstream DIR  # or an existing clone, used as it is
 python3 scripts/reuse_frontends.py --self-test
 ```
 
 The script stops without writing anything when the table has other columns than expected, a row it cannot convert
 safely, or a link outside `https://docs.metacentrum.cz`. Each page carries the CC BY 4.0 attribution: source file,
-revision, authors, licence and the changes made. Outputs (wiki pages, linked from the sidebar under Resources):
+revision, authors, licence and the changes made. Do not edit the pages by hand: the next run replaces them.
+Outputs (wiki pages, linked from the sidebar under Resources):
 
 - `data/pages/cs/resources/frontends.txt` (`cs:resources:frontends`)
 - `data/pages/en/resources/frontends.txt` (`en:resources:frontends`)

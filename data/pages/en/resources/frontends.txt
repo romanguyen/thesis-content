@@ -1,6 +1,6 @@
 ====== Frontends ======
 
-This table is adapted from [[https://github.com/CESNET/metacentrum-user-docs/blob/0a95a4d8501ffa03175ee867b204f2105d7c8160/content/docs/include/frontends.md|content/docs/include/frontends.md]] in CESNET/metacentrum-user-docs, revision 0a95a4d8501ffa03175ee867b204f2105d7c8160, by the CESNET/metacentrum-user-docs contributors, licensed under [[https://creativecommons.org/licenses/by/4.0/|CC BY 4.0]]. Changes: converted from Markdown to DokuWiki syntax. The original is provided as is, without warranties.
+This table is adapted from [[https://github.com/CESNET/metacentrum-user-docs/blob/dac74fb1bcf45328f3d87f3faca0f13985b9c58a/content/docs/include/frontends.md|content/docs/include/frontends.md]] in CESNET/metacentrum-user-docs, revision dac74fb1bcf45328f3d87f3faca0f13985b9c58a, by the CESNET/metacentrum-user-docs contributors, licensed under [[https://creativecommons.org/licenses/by/4.0/|CC BY 4.0]]. Changes: converted from Markdown to DokuWiki syntax. The original is provided as is, without warranties.
 
 ^ Frontend address ^ Aliased as ^ Native home ^ OS ^ Physically located in ^ Note ^
 | %%charon.nti.tul.cz%% | %%charon.metacentrum.cz%% | %%/storage/liberec3-tul%% | %%Debian 12%% | %%Liberec%% |  |

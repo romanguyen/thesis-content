@@ -1,0 +1,148 @@
+{
+  "upstream_repo": "https://github.com/CESNET/metacentrum-user-docs",
+  "upstream_branch": "main",
+  "link_hosts": [
+    "docs.metacentrum.cz"
+  ],
+  "pages": [
+    {
+      "source_path": "content/docs/include/frontends.md",
+      "title": {
+        "en": "Frontends",
+        "cs": "Přístupové servery (frontendy)"
+      },
+      "outputs": {
+        "cs": "data/pages/cs/resources/frontends.txt",
+        "en": "data/pages/en/resources/frontends.txt"
+      },
+      "tables": [
+        {
+          "header": [
+            "Frontend address",
+            "Aliased as",
+            "Native home",
+            "OS",
+            "Physically located in",
+            "Note"
+          ],
+          "headings_cs": [
+            "Adresa serveru",
+            "Aliasy",
+            "Domovský adresář",
+            "OS",
+            "Fyzické umístění",
+            "Poznámka"
+          ],
+          "key": "[a-z0-9.-]+\\.[a-z]{2,}"
+        }
+      ]
+    },
+    {
+      "source_path": "content/docs/include/storages.md",
+      "title": {
+        "en": "Storages",
+        "cs": "Datová úložiště"
+      },
+      "outputs": {
+        "cs": "data/pages/cs/resources/storages.txt",
+        "en": "data/pages/en/resources/storages.txt"
+      },
+      "tables": [
+        {
+          "title": {
+            "en": "Storages",
+            "cs": "Úložiště"
+          },
+          "header": [
+            "Server",
+            "Directory",
+            "Backup Class",
+            "Note"
+          ],
+          "headings_cs": [
+            "Server",
+            "Adresář",
+            "Třída zálohování",
+            "Poznámka"
+          ],
+          "key": "[a-z0-9.-]+\\.[a-z]{2,}"
+        },
+        {
+          "title": {
+            "en": "Backup classes",
+            "cs": "Třídy zálohování"
+          },
+          "header": [
+            "Backup Class",
+            "Description"
+          ],
+          "headings_cs": [
+            "Třída zálohování",
+            "Popis"
+          ],
+          "key": "[0-9]+"
+        }
+      ]
+    },
+    {
+      "source_path": "content/docs/include/storages-ssh.md",
+      "title": {
+        "en": "SSH access to storages",
+        "cs": "Přístup k úložištím přes SSH"
+      },
+      "outputs": {
+        "cs": "data/pages/cs/resources/storages-ssh.txt",
+        "en": "data/pages/en/resources/storages-ssh.txt"
+      },
+      "tables": [
+        {
+          "header": [
+            "Storage",
+            "Server Name",
+            "Path to User Homes",
+            "Example: How to Copy from This Storage to Local PC"
+          ],
+          "headings_cs": [
+            "Úložiště",
+            "Server",
+            "Cesta k domovským adresářům",
+            "Příklad: kopírování z úložiště do vlastního počítače"
+          ],
+          "key": "/storage/[a-z0-9-]+/?"
+        }
+      ]
+    },
+    {
+      "source_path": "content/docs/include/gpu-clusters.md",
+      "title": {
+        "en": "GPU clusters",
+        "cs": "Clustery s GPU"
+      },
+      "outputs": {
+        "cs": "data/pages/cs/resources/gpu-clusters.txt",
+        "en": "data/pages/en/resources/gpu-clusters.txt"
+      },
+      "tables": [
+        {
+          "header": [
+            "Cluster",
+            "Nodes",
+            "GPUs per node",
+            "Compute capability",
+            "Mem [GB]",
+            "CuDNN"
+          ],
+          "headings_cs": [
+            "Cluster",
+            "Uzly",
+            "GPU na uzel",
+            "Compute capability",
+            "Paměť [GB]",
+            "CuDNN"
+          ],
+          "key": "[A-Za-z0-9.-]+\\.[a-z]{2,}"
+        }
+      ]
+    }
+  ]
+}

@@ -53,25 +53,35 @@ the public hardware page is `resources:hardware:start`):
 
 The `Hardware Sync Check` workflow regenerates both files and fails if they differ from the committed copies.
 
-## Reused upstream table (frontends)
+## Reused upstream tables
 
-`scripts/reuse_frontends.py` turns the frontends table of the MetaCentrum user documentation
-(`content/docs/include/frontends.md` in `CESNET/metacentrum-user-docs`, CC BY 4.0) into a Czech and an English
-DokuWiki page. It reads the table at the commit pinned in `scripts/reuse_frontends.json`, so the pages change only
-when a pull request changes that pin.
+`scripts/reuse_tables.py` turns tables from the include files of the MetaCentrum user documentation
+(`content/docs/include/` in `CESNET/metacentrum-user-docs`, CC BY 4.0) into Czech and English DokuWiki pages.
+`scripts/reuse_tables.json` lists, for each include file, the tables it must contain (exact header, Czech column
+headings, pattern for the first column) and the two pages to write. A further table needs a new entry, not new code.
+
+Each run takes, for every file, the newest commit of the upstream `main` branch that changed it and rewrites the
+file's pages only when their text changes; commits that do not touch a file leave its pages as they are. Run it by
+hand, then publish any change through a pull request, where the changed rows can be reviewed.
 
 ```bash
-git clone --filter=blob:none --no-checkout https://github.com/CESNET/metacentrum-user-docs /tmp/metacentrum-user-docs
-python3 scripts/reuse_frontends.py --upstream /tmp/metacentrum-user-docs
-python3 scripts/reuse_frontends.py --self-test
+python3 scripts/reuse_tables.py               # temporary clone of the upstream repository
+python3 scripts/reuse_tables.py --upstream DIR  # or an existing clone, used as it is
+python3 scripts/reuse_tables.py --self-test
 ```
 
-The script stops without writing anything when the table has other columns than expected, a row it cannot convert
-safely, or a link outside `https://docs.metacentrum.cz`. Each page carries the CC BY 4.0 attribution: source file,
-revision, authors, licence and the changes made. Outputs (wiki pages, linked from the sidebar under Resources):
+A file is refused, and its pages stay as they are, when its tables differ from the configuration, a row has another
+number of cells, it contains Markdown the script does not convert (cells may hold plain text, links and inline code),
+or it links outside `https://docs.metacentrum.cz`. Cell text is written as literal text (`%%...%%`), inline code as
+monospace literal text. `decom-storages.md` is not configured: it is refused, because one line holds two records. Each page carries the CC BY 4.0 attribution: source file,
+revision, authors, licence and the changes made. Do not edit the pages by hand: the next run replaces them.
 
-- `data/pages/cs/resources/frontends.txt` (`cs:resources:frontends`)
-- `data/pages/en/resources/frontends.txt` (`en:resources:frontends`)
+| Include file | Pages (linked from the sidebar under Resources) |
+| --- | --- |
+| `frontends.md` | `cs:resources:frontends`, `en:resources:frontends` |
+| `storages.md` (two tables) | `cs:resources:storages`, `en:resources:storages` |
+| `storages-ssh.md` | `cs:resources:storages-ssh`, `en:resources:storages-ssh` |
+| `gpu-clusters.md` | `cs:resources:gpu-clusters`, `en:resources:gpu-clusters` |
 
 The `Frontends Reuse Check` workflow regenerates both pages from the pinned commit and fails if they differ from
 the committed copies. Edit the pin or the script, not the generated pages.

@@ -1,6 +1,6 @@
 ====== Přístupové servery (frontendy) ======
 
-Tabulka je převzata ze souboru [[https://github.com/CESNET/metacentrum-user-docs/blob/0a95a4d8501ffa03175ee867b204f2105d7c8160/content/docs/include/frontends.md|content/docs/include/frontends.md]] v repozitáři CESNET/metacentrum-user-docs, revize 0a95a4d8501ffa03175ee867b204f2105d7c8160; autoři: přispěvatelé CESNET/metacentrum-user-docs; licence [[https://creativecommons.org/licenses/by/4.0/deed.cs|CC BY 4.0]]. Změny: převedeno z Markdownu do syntaxe DokuWiki, nadpisy sloupců přeloženy do češtiny, poznámky ponechány v angličtině. Původní obsah je poskytován tak, jak je, bez záruk.
+Stránka je převzata ze souboru [[https://github.com/CESNET/metacentrum-user-docs/blob/dac74fb1bcf45328f3d87f3faca0f13985b9c58a/content/docs/include/frontends.md|content/docs/include/frontends.md]] v repozitáři CESNET/metacentrum-user-docs, revize dac74fb1bcf45328f3d87f3faca0f13985b9c58a; autoři: přispěvatelé CESNET/metacentrum-user-docs; licence [[https://creativecommons.org/licenses/by/4.0/deed.cs|CC BY 4.0]]. Změny: převedeno z Markdownu do syntaxe DokuWiki, nadpisy přeloženy do češtiny, obsah tabulek ponechán v angličtině. Původní obsah je poskytován tak, jak je, bez záruk.
 
 ^ Adresa serveru ^ Aliasy ^ Domovský adresář ^ OS ^ Fyzické umístění ^ Poznámka ^
 | %%charon.nti.tul.cz%% | %%charon.metacentrum.cz%% | %%/storage/liberec3-tul%% | %%Debian 12%% | %%Liberec%% |  |

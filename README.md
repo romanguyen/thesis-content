@@ -60,14 +60,14 @@ The `Hardware Sync Check` workflow regenerates both files and fails if they diff
 `scripts/reuse_tables.json` lists, for each include file, the tables it must contain (exact header, Czech column
 headings, pattern for the first column) and the two pages to write. A further table needs a new entry, not new code.
 
-Each run takes, for every file, the newest commit of the upstream `main` branch that changed it and rewrites the
-file's pages only when their text changes; commits that do not touch a file leave its pages as they are. Run it by
-hand, then publish any change through a pull request, where the changed rows can be reviewed.
+Each run takes, for every file, the newest commit of the upstream `main` branch that changed it and writes the file's
+pages. The pages name that commit, so they change only when the table did; `git status` shows nothing otherwise. Run
+it by hand, then publish any change through a pull request, where the changed rows can be reviewed.
 
 ```bash
-python3 scripts/reuse_tables.py               # temporary clone of the upstream repository
+python3 scripts/reuse_tables.py                 # temporary clone of the upstream repository
 python3 scripts/reuse_tables.py --upstream DIR  # or an existing clone, used as it is
-python3 scripts/reuse_tables.py --self-test
+python3 scripts/tests/test_reuse_tables.py      # tests, no network needed
 ```
 
 A file is refused, and its pages stay as they are, when its tables differ from the configuration, a row has another

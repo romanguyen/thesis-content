@@ -2,7 +2,7 @@
 
 //Ivana Křenková, 2 September 2026//
 
-The CESNET 2026 Conference will take place on **September 30 and October 1,** 2026, at the Diplomat Hotel in Prague, with its second day dedicated to the full-day **[[https://metavo.metacentrum.cz/cs/seminars/Seminar2026/index.html|MetaCentrum High-Performance Computing Seminar 2026]]**. The event will introduce the scientific community to current trends and tools within the national e-infrastructure for distributed computing, data management and processing, and the deployment of AI models.
+The CESNET 2026 Conference will take place on **September 30 and October 1,** 2026, at the Diplomat Hotel in Prague, with its second day dedicated to the full-day **[[https://metavo.metacentrum.cz/en/seminars/Seminar2026/index.html|MetaCentrum High-Performance Computing Seminar 2026]]**. The event will introduce the scientific community to current trends and tools within the national e-infrastructure for distributed computing, data management and processing, and the deployment of AI models.
 
 //**The conference will be held in Czech.**//\\
 //The seminar is organized by MetaCentrum (CESNET and CERIT-SC) in collaboration with CESNET Data Storage.//
@@ -19,6 +19,6 @@ The methodology of scientific computing is rapidly evolving. In addition to trad
     * Cybersecurity
     * Research + Multimedia and more
 
-→ **[[https://metavo.metacentrum.cz/cs/seminars/Seminar2026/index.html|Detailed program and the registration form link]]**
+→ **[[https://metavo.metacentrum.cz/en/seminars/Seminar2026/index.html|Detailed program and the registration form link]]**
 
 //Source: [[https://metavo.metacentrum.cz/en/news/novinka_2026_0021.html|MetaVO news]], retrieved 26 November 2026.//

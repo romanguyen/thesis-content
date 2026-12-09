@@ -41,7 +41,7 @@ Previous webinars in the series:
 
 Practical examples from these sessions are available at [[https://github.com/CESNET/metacentrum-webinars|https://github.com/CESNET/metacentrum-webinars]].
 
-→ [[https://metavo.metacentrum.cz/cs/seminars/index.html|Visit our events page]] for links to past events and training materials.
+→ [[https://metavo.metacentrum.cz/en/seminars/index.html|Visit our events page]] for links to past events and training materials.
 
 We look forward to seeing you!\\
 The MetaCentrum Team

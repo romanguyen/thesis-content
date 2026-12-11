@@ -23,9 +23,11 @@ git push origin feat/update-page
 `scripts/git_pr_check.php` (the required `validate-content-repo` check runs it with `--mode=all`) fails on paths outside
 the allowlist, CRLF, trailing whitespace, a missing final newline, unbalanced `[[ ]]` or `{{ }}`, e-mail links written as
 `[[mailto:x@y|text]]` (DokuWiki renders them as `mailto:mailto:x@y`; write `[[x@y|text]]` or `<x@y>`) and internal
-links to a page missing from `data/pages`. Link targets are resolved with DokuWiki's ID rules (relative links, `ns:` start
+links to a page missing from `data/pages`, and bold that DokuWiki 2026-07-14 shows as literal asterisks (a space just
+inside `**`, an empty `****`, bold across a blank line). Link targets are resolved with DokuWiki's ID rules (relative links, `ns:` start
 pages, anchors); links to DokuWiki's bundled `wiki:` and `playground:` pages are not checked. List lines that start with
-`* ` or `- ` without the two leading spaces only produce a warning. Checker regressions: `php scripts/tests/git_pr_check.php`.
+`* ` or `- ` without the two leading spaces only produce a warning. Checker regressions: `php scripts/tests/git_pr_check.php`
+(the same check job also runs them and `scripts/tests/test_reuse_tables.py`).
 
 ## How content reaches the demo server
 
@@ -83,8 +85,9 @@ revision, authors, licence and the changes made. Do not edit the pages by hand: 
 | `storages-ssh.md` | `cs:resources:storages-ssh`, `en:resources:storages-ssh` |
 | `gpu-clusters.md` | `cs:resources:gpu-clusters`, `en:resources:gpu-clusters` |
 
-The `Frontends Reuse Check` workflow regenerates both pages from the pinned commit and fails if they differ from
-the committed copies. Edit the pin or the script, not the generated pages.
+No CI check regenerates these pages: the script has no pinned upstream commit, so a CI run would compare a pull
+request with whatever upstream looks like at that moment. Regenerate with `reuse_tables.py` and review the diff in the
+pull request. Edit the configuration or the script, not the generated pages.
 
 ## T2 representative content repairs (16 November 2026)
 

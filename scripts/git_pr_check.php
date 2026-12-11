@@ -1,5 +1,6 @@
 #!/usr/bin/env php
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
 $options = parseOptions($argv);
 
@@ -27,7 +28,12 @@ if (!in_array($profile, ['content-repo', 'dokuwiki-monorepo'], true)) {
 }
 
 $includeUntracked = !empty($options['include-untracked']);
-$files = $mode === 'all' ? listAllFiles($repoRoot) : getChangedFiles($repoRoot, $includeUntracked);
+try {
+    $files = $mode === 'all' ? listAllFiles($repoRoot) : getChangedFiles($repoRoot, $includeUntracked);
+} catch (RuntimeException $error) {
+    fwrite(STDERR, 'git PR check failed: ' . $error->getMessage() . "\n");
+    exit(1);
+}
 if ($files === []) exit(0);
 
 $violations = [];
@@ -158,15 +164,18 @@ TXT;
 
 function getChangedFiles($repoRoot, $includeUntracked = false)
 {
-    $unstaged = runGitLines('git diff --name-only', $repoRoot);
-    $staged = runGitLines('git diff --name-only --cached', $repoRoot);
-    $untracked = runGitLines('git ls-files --others --exclude-standard', $repoRoot);
-
-    $all = array_values(array_unique(array_merge($unstaged, $staged)));
+    $commands = [
+        ['git', 'diff', '--name-only', '-z'],
+        ['git', 'diff', '--name-only', '--cached', '-z'],
+    ];
     if ($includeUntracked) {
-        $all = array_values(array_unique(array_merge($all, $untracked)));
+        $commands[] = ['git', 'ls-files', '--others', '--exclude-standard', '-z'];
     }
-
+    $all = [];
+    foreach ($commands as $command) {
+        $all = array_merge($all, runGitPaths($command, $repoRoot));
+    }
+    $all = array_values(array_unique($all));
     sort($all);
     return $all;
 }
@@ -190,7 +199,11 @@ function listAllFiles($repoRoot)
     return $files;
 }
 
-function runGitLines($command, $cwd)
+/**
+ * NUL-delimited paths from one Git command (exact names, no C-quoting). A failing Git command is an error, never
+ * an empty change set, so a wrong --repo-root or a broken repository cannot pass the check.
+ */
+function runGitPaths(array $command, string $cwd): array
 {
     $descriptors = [
         0 => ['pipe', 'r'],
@@ -199,17 +212,20 @@ function runGitLines($command, $cwd)
     ];
 
     $process = proc_open($command, $descriptors, $pipes, $cwd);
-    if (!is_resource($process)) return [];
+    if (!is_resource($process)) throw new RuntimeException('Unable to inspect Git changes.');
 
     fclose($pipes[0]);
     $stdout = stream_get_contents($pipes[1]);
+    $stderr = stream_get_contents($pipes[2]);
     fclose($pipes[1]);
     fclose($pipes[2]);
-    proc_close($process);
-
-    $lines = preg_split('/\r?\n/', trim($stdout));
-    if ($lines === false || $lines === ['']) return [];
-    return $lines;
+    $exitCode = proc_close($process);
+    if ($exitCode !== 0) {
+        throw new RuntimeException('Git change detection failed (' . implode(' ', $command) . '): ' . trim((string) $stderr));
+    }
+    if ($stdout === false || $stderr === false) throw new RuntimeException('Unable to read Git change detection output.');
+    // Do not trim: whitespace, quotes and newlines may be part of an exact path.
+    return array_values(array_filter(explode("\0", $stdout), static fn ($path) => $path !== ''));
 }
 
 function isAllowedPath($path, $allowedPrefixes, $allowedExact)

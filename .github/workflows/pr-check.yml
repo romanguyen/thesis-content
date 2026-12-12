@@ -23,7 +23,7 @@ jobs:
           php-version: "8.2"
 
       - name: Run content repo validation
-        run: php scripts/git_pr_check.php --repo-root=. --mode=all --profile=content-repo
+        run: php scripts/git_pr_check.php --repo-root=. --mode=all
 
       - name: Checker regressions
         run: php scripts/tests/git_pr_check.php

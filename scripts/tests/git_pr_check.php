@@ -80,7 +80,6 @@ function pr_page(string $tree, string $page, string $contents): string
 try {
     mkdir($sandbox . '/toolkit/scripts', 0700, true);
     if (!copy($root . '/scripts/git_pr_check.php', $sandbox . '/toolkit/scripts/git_pr_check.php')) throw new RuntimeException('Unable to copy checker fixture.');
-    $profiles = ['content-repo', 'dokuwiki-monorepo'];
 
     // Existing behaviour: selection, text policy, bracket balance, CLI.
     $repository = $sandbox . '/repository';
@@ -88,9 +87,7 @@ try {
     pr_require_command(['git', 'init', '--quiet'], $repository);
     pr_page($repository, 'en/start', "====== Fixture ======\nValid text\n");
     pr_commit($repository);
-    foreach ($profiles as $profile) {
-        pr_check(pr_run($repository, ['--profile=' . $profile])[0] === 0, "{$profile}: empty change set passes");
-    }
+    pr_check(pr_run($repository)[0] === 0, 'Empty change set passes');
     pr_check(pr_run($sandbox . '/missing')[0] !== 0, 'Missing --repo-root fails');
     pr_check(pr_run($sandbox . '/missing', ['--help'])[0] === 0, 'Help does not require an existing repository');
     pr_page($repository, 'en/start', "Invalid text  \n");
@@ -103,6 +100,12 @@ try {
     pr_check(pr_run($repository)[0] === 0, 'Untracked pages remain opt-in');
     pr_check(pr_run($repository, ['--include-untracked'])[0] !== 0, 'Opted-in untracked page is checked by the new rules');
     unlink($repository . '/data/pages/en/new.txt');
+    pr_file($repository . '/PROVENANCE.md', "# Notes\n");
+    pr_file($repository . '/NOTES.md', "# Notes\n");
+    [$code, $output] = pr_run($repository, ['--include-untracked']);
+    pr_check($code !== 0 && str_contains($output, 'path outside allowlist: NOTES.md') && !str_contains($output, 'PROVENANCE.md'), 'Root allowlist: PROVENANCE.md passes, other root files do not');
+    unlink($repository . '/PROVENANCE.md');
+    unlink($repository . '/NOTES.md');
 
     // Git selection fails closed and reads exact (NUL-delimited) names.
     $plain = $sandbox . '/not-a-repository';
@@ -164,13 +167,11 @@ try {
         '  [[mailto:preformatted@example.org]]',
         '',
     ]));
-    foreach ($profiles as $profile) {
-        [$code, $output] = pr_run($mail, ['--mode=all', '--profile=' . $profile]);
-        pr_check($code !== 0, "{$profile}: [[mailto:]] fails the check");
-        pr_check(str_contains($output, "e-mail link written as [[mailto:...]]: {$page}:1: use [[x@y|text]] or <x@y>"), "{$profile}: mailto error names file, line and the replacement syntax");
-        pr_check(str_contains($output, "{$page}:2:"), "{$profile}: mailto check is case-insensitive and ignores spaces");
-        pr_check(substr_count($output, 'e-mail link written as') === 2, "{$profile}: e-mail syntax, code, nowiki, %%, file and preformatted text are not refused");
-    }
+    [$code, $output] = pr_run($mail, ['--mode=all']);
+    pr_check($code !== 0, '[[mailto:]] fails the check');
+    pr_check(str_contains($output, "e-mail link written as [[mailto:...]]: {$page}:1: use [[x@y|text]] or <x@y>"), 'Mailto error names file, line and the replacement syntax');
+    pr_check(str_contains($output, "{$page}:2:"), 'Mailto check is case-insensitive and ignores spaces');
+    pr_check(substr_count($output, 'e-mail link written as') === 2, 'E-mail syntax, code, nowiki, %%, file and preformatted text are not refused');
     pr_page($mail, 'en/contact', "Write to [[support@example.org|support]] or <info@example.org>.\n");
     pr_check(pr_run($mail, ['--mode=all'])[0] === 0, 'Corrected e-mail links pass');
 
@@ -263,8 +264,7 @@ try {
 
     // DokuWiki's bundled wiki:/playground: pages are absent from the content repository only.
     pr_page($links, 'en/bundled', "[[wiki:syntax]]\n");
-    pr_check(pr_run($links, ['--mode=all', '--profile=content-repo'])[0] === 0, 'content-repo: links to wiki: pages are not checked');
-    pr_check(str_contains(pr_run($links, ['--mode=all', '--profile=dokuwiki-monorepo'])[1], 'resolves to wiki:syntax'), 'dokuwiki-monorepo: links to wiki: pages are checked');
+    pr_check(pr_run($links, ['--mode=all'])[0] === 0, 'Links to wiki: pages are not checked');
     unlink($links . '/data/pages/en/bundled.txt');
 
     // Changed mode checks the links of changed pages against the working tree.

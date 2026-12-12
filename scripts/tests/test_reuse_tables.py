@@ -86,6 +86,11 @@ def main():
         (root / 'en.txt').write_text('edited by hand\n')
         generate(clone, cfg2, root)
         assert (root / 'en.txt').read_text() == page_text, 'hand edit not replaced'
+        # A configuration without the Czech title is refused before either page of the pair is touched.
+        cs_text = (root / 'cs.txt').read_text()
+        lines, refused = generate(clone, dict(cfg, pages=[dict(page, title={'en': 'Hosts'})]), root)
+        assert refused and "missing configuration entry 'cs'" in lines[0], lines
+        assert (root / 'cs.txt').read_text() == cs_text and (root / 'en.txt').read_text() == page_text
     print('reuse_tables tests passed')
 
 

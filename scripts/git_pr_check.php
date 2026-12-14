@@ -1,5 +1,6 @@
 #!/usr/bin/env php
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
 $options = parseOptions($argv);
 
@@ -20,14 +21,13 @@ if (!in_array($mode, ['changed', 'all'], true)) {
     exit(1);
 }
 
-$profile = $options['profile'] ?? 'content-repo';
-if (!in_array($profile, ['content-repo', 'dokuwiki-monorepo'], true)) {
-    fwrite(STDERR, "git PR check failed: --profile must be 'content-repo' or 'dokuwiki-monorepo'\n");
+$includeUntracked = !empty($options['include-untracked']);
+try {
+    $files = $mode === 'all' ? listAllFiles($repoRoot) : getChangedFiles($repoRoot, $includeUntracked);
+} catch (RuntimeException $error) {
+    fwrite(STDERR, 'git PR check failed: ' . $error->getMessage() . "\n");
     exit(1);
 }
-
-$includeUntracked = !empty($options['include-untracked']);
-$files = $mode === 'all' ? listAllFiles($repoRoot) : getChangedFiles($repoRoot, $includeUntracked);
 if ($files === []) exit(0);
 
 $violations = [];
@@ -43,6 +43,7 @@ $allowedPrefixes = [
 $allowedExact = [
     '.gitignore',
     'README.md',
+    'PROVENANCE.md',
     'CODEOWNERS',
 ];
 
@@ -62,17 +63,15 @@ $deniedPrefixes = [
 foreach ($files as $path) {
     if (strpos($path, '.git/') === 0) continue;
 
-    if ($profile === 'content-repo') {
-        if (!isAllowedPath($path, $allowedPrefixes, $allowedExact)) {
-            $violations[] = "path outside allowlist: {$path}";
-            continue;
-        }
+    if (!isAllowedPath($path, $allowedPrefixes, $allowedExact)) {
+        $violations[] = "path outside allowlist: {$path}";
+        continue;
+    }
 
-        foreach ($deniedPrefixes as $prefix) {
-            if (strpos($path, $prefix) === 0) {
-                $violations[] = "path inside denylist: {$path}";
-                continue 2;
-            }
+    foreach ($deniedPrefixes as $prefix) {
+        if (strpos($path, $prefix) === 0) {
+            $violations[] = "path inside denylist: {$path}";
+            continue 2;
         }
     }
 
@@ -86,13 +85,13 @@ foreach ($files as $path) {
         }
     }
 
-    if (isWikiPage($path, $profile)) {
+    if (isWikiPage($path)) {
         $syntaxViolations = checkWikiSyntaxSanity($absolutePath, $path);
         foreach ($syntaxViolations as $violation) {
             $violations[] = $violation;
         }
 
-        $markup = checkWikiMarkup($absolutePath, $path, $repoRoot . '/data/pages', $profile);
+        $markup = checkWikiMarkup($absolutePath, $path, $repoRoot . '/data/pages');
         foreach ($markup['violations'] as $violation) {
             $violations[] = $violation;
         }
@@ -139,13 +138,11 @@ function printUsage()
 {
     $usage = <<<TXT
 Usage:
-  php scripts/git_pr_check.php [--repo-root=/path] [--mode=changed|all] [--profile=content-repo|dokuwiki-monorepo] [--include-untracked]
+  php scripts/git_pr_check.php [--repo-root=/path] [--mode=changed|all] [--include-untracked]
 
-Profiles:
-  content-repo      Validate allowlist/denylist + text policy + wiki syntax sanity for `data/pages/*.txt`
-  dokuwiki-monorepo Validate text policy + wiki syntax sanity for `data/pages/*.txt`
+Checks the path allowlist/denylist and the text policy of every selected file.
 
-Wiki syntax checks (both profiles, `data/pages/*.txt`):
+Wiki syntax checks (`data/pages/*.txt`):
   errors    unbalanced [[ ]] / {{ }}; [[mailto:...]] links; internal links to a page missing from `data/pages`;
             bold that DokuWiki 2026-07-14 "Mort" does not read: a space just inside `**`, an empty `****`,
             bold across a blank line
@@ -158,15 +155,18 @@ TXT;
 
 function getChangedFiles($repoRoot, $includeUntracked = false)
 {
-    $unstaged = runGitLines('git diff --name-only', $repoRoot);
-    $staged = runGitLines('git diff --name-only --cached', $repoRoot);
-    $untracked = runGitLines('git ls-files --others --exclude-standard', $repoRoot);
-
-    $all = array_values(array_unique(array_merge($unstaged, $staged)));
+    $commands = [
+        ['git', 'diff', '--name-only', '-z'],
+        ['git', 'diff', '--name-only', '--cached', '-z'],
+    ];
     if ($includeUntracked) {
-        $all = array_values(array_unique(array_merge($all, $untracked)));
+        $commands[] = ['git', 'ls-files', '--others', '--exclude-standard', '-z'];
     }
-
+    $all = [];
+    foreach ($commands as $command) {
+        $all = array_merge($all, runGitPaths($command, $repoRoot));
+    }
+    $all = array_values(array_unique($all));
     sort($all);
     return $all;
 }
@@ -190,7 +190,11 @@ function listAllFiles($repoRoot)
     return $files;
 }
 
-function runGitLines($command, $cwd)
+/**
+ * NUL-delimited paths from one Git command (exact names, no C-quoting). A failing Git command is an error, never
+ * an empty change set, so a wrong --repo-root or a broken repository cannot pass the check.
+ */
+function runGitPaths(array $command, string $cwd): array
 {
     $descriptors = [
         0 => ['pipe', 'r'],
@@ -199,17 +203,20 @@ function runGitLines($command, $cwd)
     ];
 
     $process = proc_open($command, $descriptors, $pipes, $cwd);
-    if (!is_resource($process)) return [];
+    if (!is_resource($process)) throw new RuntimeException('Unable to inspect Git changes.');
 
     fclose($pipes[0]);
     $stdout = stream_get_contents($pipes[1]);
+    $stderr = stream_get_contents($pipes[2]);
     fclose($pipes[1]);
     fclose($pipes[2]);
-    proc_close($process);
-
-    $lines = preg_split('/\r?\n/', trim($stdout));
-    if ($lines === false || $lines === ['']) return [];
-    return $lines;
+    $exitCode = proc_close($process);
+    if ($exitCode !== 0) {
+        throw new RuntimeException('Git change detection failed (' . implode(' ', $command) . '): ' . trim((string) $stderr));
+    }
+    if ($stdout === false || $stderr === false) throw new RuntimeException('Unable to read Git change detection output.');
+    // Do not trim: whitespace, quotes and newlines may be part of an exact path.
+    return array_values(array_filter(explode("\0", $stdout), static fn ($path) => $path !== ''));
 }
 
 function isAllowedPath($path, $allowedPrefixes, $allowedExact)
@@ -250,15 +257,9 @@ function checkTextPolicy($absolutePath, $relativePath)
     return $violations;
 }
 
-function isWikiPage($path, $profile)
+function isWikiPage($path)
 {
-    if (strtolower(pathinfo($path, PATHINFO_EXTENSION)) !== 'txt') return false;
-
-    if ($profile === 'content-repo') {
-        return strpos($path, 'data/pages/') === 0;
-    }
-
-    return strpos($path, 'data/pages/') === 0;
+    return strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'txt' && strpos($path, 'data/pages/') === 0;
 }
 
 function checkWikiSyntaxSanity($absolutePath, $relativePath)
@@ -296,7 +297,7 @@ function checkWikiSyntaxSanity($absolutePath, $relativePath)
  *
  * @return array{violations: list<string>, warnings: list<string>}
  */
-function checkWikiMarkup($absolutePath, $relativePath, $pagesDir, $profile)
+function checkWikiMarkup($absolutePath, $relativePath, $pagesDir)
 {
     $result = ['violations' => [], 'warnings' => []];
     $text = @file_get_contents($absolutePath);
@@ -328,7 +329,7 @@ function checkWikiMarkup($absolutePath, $relativePath, $pagesDir, $profile)
         $resolved = resolveWikiPageId($target, $pageId, $pagesDir);
         if ($resolved['exists']) continue;
         // DokuWiki's bundled wiki:/playground: pages are not tracked in the content repository.
-        if ($profile === 'content-repo' && preg_match('/^(wiki|playground)(:|$)/', $resolved['id'])) continue;
+        if (preg_match('/^(wiki|playground)(:|$)/', $resolved['id'])) continue;
         if (!$resolved['exact']) {
             $result['warnings'][] = "internal link not verified (non-ASCII page ID): {$where}: [[{$target}]]";
             continue;

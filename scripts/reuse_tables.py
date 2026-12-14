@@ -164,15 +164,18 @@ def generate(clone, cfg, root=ROOT):
         try:
             commit, text = read_latest(clone, page['source_path'])
             tables = parse(text, page, cfg['link_hosts'])
-        except ValueError as error:
-            lines.append(f'{name}: refused ({error}); its pages were left as they are')
+            # Both languages are rendered before either file is opened, so a refusal never leaves half a pair.
+            texts = {lang: render(page, tables, lang, cfg, commit) for lang in LANGS}
+            paths = {lang: root / page['outputs'][lang] for lang in LANGS}
+        except (ValueError, KeyError) as error:
+            reason = f'missing configuration entry {error}' if isinstance(error, KeyError) else error
+            lines.append(f'{name}: refused ({reason}); its pages were left as they are')
             refused = True
             continue
         for lang in LANGS:
-            path = root / page['outputs'][lang]
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with open(path, 'w', encoding='utf-8', newline='\n') as handle:
-                handle.write(render(page, tables, lang, cfg, commit))
+            paths[lang].parent.mkdir(parents=True, exist_ok=True)
+            with open(paths[lang], 'w', encoding='utf-8', newline='\n') as handle:
+                handle.write(texts[lang])
         lines.append(f'{name}: {sum(len(rows) for rows in tables)} rows from {commit[:7]}')
     return lines, refused
 

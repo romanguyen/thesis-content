@@ -32,10 +32,10 @@ function pr_check(bool $condition, string $label): void
     }
 }
 
-function pr_command(array $args, string $cwd): array
+function pr_command(array $args, string $cwd, array $overrides = []): array
 {
     global $environment;
-    $process = proc_open($args, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $cwd, $environment);
+    $process = proc_open($args, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $cwd, array_merge($environment, $overrides));
     if (!is_resource($process)) throw new RuntimeException('Unable to start PR checker fixture command.');
     fclose($pipes[0]);
     $stdout = stream_get_contents($pipes[1]);
@@ -57,10 +57,10 @@ function pr_file(string $path, string $contents): void
     file_put_contents($path, $contents);
 }
 
-function pr_run(string $repository, array $args = []): array
+function pr_run(string $repository, array $args = [], array $overrides = []): array
 {
     global $sandbox;
-    return pr_command([PHP_BINARY, $sandbox . '/toolkit/scripts/git_pr_check.php', '--repo-root=' . $repository, ...$args], $sandbox);
+    return pr_command([PHP_BINARY, $sandbox . '/toolkit/scripts/git_pr_check.php', '--repo-root=' . $repository, ...$args], $sandbox, $overrides);
 }
 
 function pr_commit(string $repository): void
@@ -80,7 +80,6 @@ function pr_page(string $tree, string $page, string $contents): string
 try {
     mkdir($sandbox . '/toolkit/scripts', 0700, true);
     if (!copy($root . '/scripts/git_pr_check.php', $sandbox . '/toolkit/scripts/git_pr_check.php')) throw new RuntimeException('Unable to copy checker fixture.');
-    $profiles = ['content-repo', 'dokuwiki-monorepo'];
 
     // Existing behaviour: selection, text policy, bracket balance, CLI.
     $repository = $sandbox . '/repository';
@@ -88,9 +87,7 @@ try {
     pr_require_command(['git', 'init', '--quiet'], $repository);
     pr_page($repository, 'en/start', "====== Fixture ======\nValid text\n");
     pr_commit($repository);
-    foreach ($profiles as $profile) {
-        pr_check(pr_run($repository, ['--profile=' . $profile])[0] === 0, "{$profile}: empty change set passes");
-    }
+    pr_check(pr_run($repository)[0] === 0, 'Empty change set passes');
     pr_check(pr_run($sandbox . '/missing')[0] !== 0, 'Missing --repo-root fails');
     pr_check(pr_run($sandbox . '/missing', ['--help'])[0] === 0, 'Help does not require an existing repository');
     pr_page($repository, 'en/start', "Invalid text  \n");
@@ -103,6 +100,59 @@ try {
     pr_check(pr_run($repository)[0] === 0, 'Untracked pages remain opt-in');
     pr_check(pr_run($repository, ['--include-untracked'])[0] !== 0, 'Opted-in untracked page is checked by the new rules');
     unlink($repository . '/data/pages/en/new.txt');
+    pr_file($repository . '/PROVENANCE.md', "# Notes\n");
+    pr_file($repository . '/NOTES.md', "# Notes\n");
+    [$code, $output] = pr_run($repository, ['--include-untracked']);
+    pr_check($code !== 0 && str_contains($output, 'path outside allowlist: NOTES.md') && !str_contains($output, 'PROVENANCE.md'), 'Root allowlist: PROVENANCE.md passes, other root files do not');
+    unlink($repository . '/PROVENANCE.md');
+    unlink($repository . '/NOTES.md');
+
+    // Git selection fails closed and reads exact (NUL-delimited) names.
+    $plain = $sandbox . '/not-a-repository';
+    pr_page($plain, 'en/start', "Text  \n");
+    [$code, $output] = pr_run($plain);
+    pr_check($code !== 0 && str_contains($output, 'Git change detection failed'), 'Changed mode outside a Git repository fails instead of passing');
+    pr_page($repository, 'en/řádek', "Text\n");
+    pr_commit($repository);
+    pr_page($repository, 'en/řádek', "Text  \n");
+    [$code, $output] = pr_run($repository);
+    pr_check($code !== 0 && str_contains($output, 'trailing whitespace found: data/pages/en/řádek.txt') && !str_contains($output, 'outside allowlist'), 'A non-ASCII file name is checked under its real name: ' . trim($output));
+    pr_page($repository, 'en/řádek', "Text\n");
+    pr_file($sandbox . '/fake-bin/git', "#!/bin/sh\nprintf 'data/pages/en/start.txt\\0'\nexit 23\n");
+    chmod($sandbox . '/fake-bin/git', 0700);
+    [$code, $output] = pr_run($repository, [], ['PATH' => $sandbox . '/fake-bin' . PATH_SEPARATOR . ($environment['PATH'] ?? '')]);
+    pr_check($code !== 0 && str_contains($output, 'Git change detection failed'), 'A Git command that fails after printing a path fails the check');
+
+    // Bold that DokuWiki 2026-07-14 "Mort" shows as literal asterisks: errors with file, line and reason.
+    $bold = $sandbox . '/bold';
+    $page = pr_page($bold, 'en/bold', implode("\n", [
+        '** space after opening**',
+        '**space before closing **',
+        'empty **** bold',
+        '**starts here',
+        '',
+        'and continues after a blank line**',
+        '',
+    ]));
+    [$code, $output] = pr_run($bold, ['--mode=all']);
+    pr_check($code !== 0, 'Mort bold errors fail the check');
+    foreach ([[1, 'space after the opening **'], [2, 'space before the closing **'], [3, 'empty bold `****`'], [4, 'bold continues after a blank line']] as [$line, $reason]) {
+        pr_check(str_contains($output, "bold markup shown as literal ** since DokuWiki 2026-07-14: {$page}:{$line}: {$reason}"), "Mort bold error reported: line {$line}, {$reason}");
+    }
+    pr_check(substr_count($output, 'bold markup shown as literal') === 4, 'Exactly the four bad bold pairs are reported');
+    pr_page($bold, 'en/bold', implode("\n", [
+        '**a** and **b** on one line',
+        '<code>** not bold **</code> %%** not bold **%% {{en:image.png|** caption **}}',
+        '  preformatted ** line ** text',
+        '***x*** stays Markdown-style emphasis',
+        '',
+    ]));
+    [$code, $output] = pr_run($bold, ['--mode=all']);
+    pr_check(!str_contains($output, 'bold markup shown as literal'), 'Valid bold, code, %%, media, preformatted lines and *** are not reported: ' . trim($output));
+    // Pairs are formed in order across the page: one stray ** shifts every later pair (documented, not fixed).
+    pr_page($bold, 'en/bold', "a stray ** here\n**ok** text\n");
+    [$code, $output] = pr_run($bold, ['--mode=all']);
+    pr_check(str_contains($output, "{$page}:1: space after the opening **"), 'A stray ** pairs with the next opening ** (known limitation)');
 
     // [[mailto:...]] is refused; [[x@y|text]] and <x@y> pass; text DokuWiki does not parse is ignored.
     $mail = $sandbox . '/mail';
@@ -117,13 +167,11 @@ try {
         '  [[mailto:preformatted@example.org]]',
         '',
     ]));
-    foreach ($profiles as $profile) {
-        [$code, $output] = pr_run($mail, ['--mode=all', '--profile=' . $profile]);
-        pr_check($code !== 0, "{$profile}: [[mailto:]] fails the check");
-        pr_check(str_contains($output, "e-mail link written as [[mailto:...]]: {$page}:1: use [[x@y|text]] or <x@y>"), "{$profile}: mailto error names file, line and the replacement syntax");
-        pr_check(str_contains($output, "{$page}:2:"), "{$profile}: mailto check is case-insensitive and ignores spaces");
-        pr_check(substr_count($output, 'e-mail link written as') === 2, "{$profile}: e-mail syntax, code, nowiki, %%, file and preformatted text are not refused");
-    }
+    [$code, $output] = pr_run($mail, ['--mode=all']);
+    pr_check($code !== 0, '[[mailto:]] fails the check');
+    pr_check(str_contains($output, "e-mail link written as [[mailto:...]]: {$page}:1: use [[x@y|text]] or <x@y>"), 'Mailto error names file, line and the replacement syntax');
+    pr_check(str_contains($output, "{$page}:2:"), 'Mailto check is case-insensitive and ignores spaces');
+    pr_check(substr_count($output, 'e-mail link written as') === 2, 'E-mail syntax, code, nowiki, %%, file and preformatted text are not refused');
     pr_page($mail, 'en/contact', "Write to [[support@example.org|support]] or <info@example.org>.\n");
     pr_check(pr_run($mail, ['--mode=all'])[0] === 0, 'Corrected e-mail links pass');
 
@@ -216,8 +264,7 @@ try {
 
     // DokuWiki's bundled wiki:/playground: pages are absent from the content repository only.
     pr_page($links, 'en/bundled', "[[wiki:syntax]]\n");
-    pr_check(pr_run($links, ['--mode=all', '--profile=content-repo'])[0] === 0, 'content-repo: links to wiki: pages are not checked');
-    pr_check(str_contains(pr_run($links, ['--mode=all', '--profile=dokuwiki-monorepo'])[1], 'resolves to wiki:syntax'), 'dokuwiki-monorepo: links to wiki: pages are checked');
+    pr_check(pr_run($links, ['--mode=all'])[0] === 0, 'Links to wiki: pages are not checked');
     unlink($links . '/data/pages/en/bundled.txt');
 
     // Changed mode checks the links of changed pages against the working tree.

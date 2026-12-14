@@ -1,9 +1,9 @@
 ====== Projects ======
 
-MetaCentrum is actively participating in many international projects.
+A selection of past international and partner projects involving MetaCentrum.
 
 ===== Projects in which is MetaCentrum participating via CESNET =====
-==== Current or approved projects ====
+==== Projects started in 2010–2015 ====
 ~~PROJECT:ELIXIR-EXCELERATE — Fast-track ELIXIR implementation and drive early user exploitation across the life-sciences~~
 ~~PERIOD:2015-09-01 – 2019-09-01~~
 ~~GOAL~~
@@ -130,88 +130,7 @@ The primary goal of MetaCentrum is to provide all the required services, such as
 ~~LINKS:http://www.egi.eu/|~~
 ~~ENDPROJECT~~
 
-==== Completed projects ====
-~~PROJECT:EMI — European Middleware Initiative~~
-~~PERIOD:May 2010 – April 2013~~
-~~GOAL~~
-The EMI project is a partnership of the three major middleware providers in Europe, namely ARC, gLite and Unicore, and other consortia. The goal of the EMI project is to deliver a consolidated set of middleware components suitable for deployment in EGI, PRACE and other distributed computing infrastructures, to extend the interoperability between grids and other computing infrastructures, and to establish a sustainable model for maintaining and developing middleware that meets the requirements of user communities.
-
-~~ENDGOAL~~
-~~TASKS~~
-MetaCentrum's tasks are primarily related to the development of specific parts of the UMD middleware, as well as to work on interoperability between the major middleware providers in Europe.
- **MetaCentrum goal:**
-
-MetaCentrum's goal in the EMI project is to contribute to the development of specific components of the planned UMD middleware distribution by providing expertise in developing and maintaining the code of specific services (such as the logging and bookkeeping service and others).
-
-~~ENDTASKS~~
-~~LINKS:http://www.eu-emi.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:CHAIN — Coordination and Harmonisation of Advanced e-INfrastructures~~
-~~PERIOD:December 2010 – November 2012~~
-~~GOAL~~
-The goal of the CHAIN project is to coordinate current grid efforts and their results with the vision of a harmonised and optimised interaction model for e-infrastructures, and specifically for grid interfaces, between Europe and the rest of the world. The project will define a coherent operational and organisational model in which a number of European countries/regions will act – in collaboration with the EGI project – as bridges/gateways to other regions and continents.
-
-~~ENDGOAL~~
-~~TASKS~~
-MetaCentrum's task in the CHAIN project is to use the expertise gained from its active work on the EUAsiaGrid project and to transfer the locally acquired knowledge into building a worldwide, interconnected grid environment.
- **MetaCentrum goal:**
-
-MetaCentrum's main goal in the CHAIN project is to take part in defining the processes and rules required to establish a uniform, worldwide, sustainable grid infrastructure.
-
-~~ENDTASKS~~
-~~LINKS:http://www.chain-project.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:CHAIN-REDS — Coordination and Harmonisation of Advanced e-Infrastructures for Research and Education Data Sharing~~
-~~PERIOD:December 2012 – June 2015~~
-~~GOAL~~
-A continuation of the CHAIN project: coordination of current grid efforts and their results with the vision of a harmonised and optimised interaction model for e-infrastructures, and specifically for grid interfaces, between Europe and the rest of the world, following the model defined by the CHAIN project. The project aims to support and disseminate the best practices currently adopted in Europe and other continents, and promote and facilitate interoperability among different regional eInfrastructures. CHAIN-REDS gathers the main stakeholders of regional eInfrastructures, collectively engaged in studying and defining a path towards a global eInfrastructure ecosystem that will allow VRCs, research groups and even single researchers to access and efficiently use worldwide distributed resources (i.e. computing, storage, data, services, tools, applications). The core objective of CHAIN-REDS project is to promote, coordinate and support the effort of a critical mass of non-European eInfrastructures for Research and Education to collaborate with Europe addressing interoperability and interoperation of Grids and other Distributed Computing Infrastructures.
-
-~~ENDGOAL~~
-~~TASKS~~
-MetaCentrum task is mainly to explore the usability of Identity federations and other AA approaches in developing regions and to help using these technologies. Other task is support inter-operations and encourage the administrative part of them by SLAs recommendation.
-
- **MetaCentrum goal:**
-
-The main goal for MetaCentrum will be to support inter-operation of Grids and other Distributed Computer Infrastructures by broadening the authentication processes. MetaCentrum will also continue its previous task from CHAIN on definition of processes and rules required for building a uniform worlwide grid sustainable infrastructure.
-
-~~ENDTASKS~~
-~~LINKS:http://www.chain-project.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:EPIKH — Exchange Programme to advance e-Infrastructure Know-How~~
-~~PERIOD:March 2009 – March 2013~~
-~~GOAL~~
-The main goals of the project are: to strengthen the impact of e-infrastructures on scientific research by defining and carrying out support programmes at training events such as Grid Schools and High-performance computing courses; to broaden participation in e-Science activities and collaboration, both geographically and across disciplines.
-
-~~ENDGOAL~~
-~~TASKS~~
-Dissemination, seminars.
- **MetaCentrum goal:**
-
-MetaCentrum is active in pursuing the general goals of the project locally.
-
-~~ENDTASKS~~
-~~LINKS:http://www.epikh.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:EUAsiaGrid~~
-~~PERIOD:April 2008 – June 2010~~
-~~GOAL~~
-The goals of the project can be divided into several areas: first, to raise awareness of the EGEE infrastructure, middleware and services in Asian countries through specific dissemination activities such as workshops, conferences and live demonstrations; second, to collect the requirements of local users, especially in terms of the required resources, grid services, application software and training needs.
-
-~~ENDGOAL~~
-~~TASKS~~
-Through CESNET, MetaCentrum takes part in the project by leading activity WP3 (Application Support), and it will actively contribute to the work of activity WP2 (Requirement Capture) and activity WP5 (Training) with its broad knowledge of grid middleware, deployment of solutions in production and porting of applications.
- **MetaCentrum goal:**
-
-MetaCentrum takes part in promoting grid techniques in the Asian region. In detail, MetaCentrum is responsible for leading activity WP3, the computational chemistry area, coordinating the other areas, transferring EGEE know-how and helping to identify and establish new groups and virtual organisations. In activity WP5, MetaCentrum (CESNET) will contribute to running the training infrastructure (t-infrastructure) and will actively take part in training activities among the project partners and other key institutions in the Asia-Pacific region.
-
-~~ENDTASKS~~
-~~LINKS:http://www.euasiagrid.org/|http://egee.cesnet.cz/cs/info/results.html#eua~~
-~~ENDPROJECT~~
-
+==== Earlier projects ====
 ~~PROJECT:EGEE — Enabling Grids for E-sciencE~~
 ~~PERIOD:April 2004 – April 2006 (EGEE I), May 2006 – April 2008 (EGEE II), May 2008 – April 2010 (EGEE III)~~
 ~~GOAL~~
@@ -230,66 +149,6 @@ MetaCentrum's capacities in this project are devoted, first, to collaboration on
 ~~ENDTASKS~~
 [[http://egee-intranet.web.cern.ch/egee-intranet/gateway.html|More information]], [[https://www.metacentrum.cz/cs/about/egeesite|http://egee.cesnet.cz]]
 ~~LINKS:|http://egee.cesnet.cz/cs/info/results.html#egee~~
-~~ENDPROJECT~~
-
-~~PROJECT:MediGrid~~
-~~PERIOD:January 2005 – December 2009~~
-~~GOAL~~
-The goal of the project is the design, development and pilot implementation of MediGrid – an environment and modular system of applications for distributed processing of data and computing tasks in healthcare (in both medical research and practice). The basic unifying technology will be the Grid, which will allow plugging in individual specialised modules for data sharing (including modules for real-time data sharing and teleconsultations), modules for data collection and analysis, and modules for exchanging professional information. The system will include a biomedical ontology module that will ensure easy access to the application modules and their cooperation.
-
-~~ENDGOAL~~
-~~TASKS~~
-Development of methods and tools for using the Grid in biomedicine.
-Design and pilot implementation of a grid system connecting modules, agents and other tools with specialised content and offering a user interface with clearly defined semantics and the possibility of interactive collaboration of users in healthcare.
-
-~~ENDTASKS~~
-~~LINKS:https://www.metacentrum.cz/cs/about/medigridsite|~~
-~~ENDPROJECT~~
-
-~~PROJECT:EGI DS — European Grid Initiative Design Study~~
-~~PERIOD:September 2007 – December 2009~~
-~~GOAL~~
-The European Grid Initiative (EGI) Design Study represents an effort to establish a sustainable grid infrastructure in Europe. Based on the needs and requirements of the research community, the EGI DS project is expected to enable a further qualitative leap in research infrastructures supporting scientific research in the European Research Area (ERA). The basic building blocks of the European Grid Initiative (EGI) are the National Grid Initiatives (NGIs), which operate the grid infrastructures in each country. EGI will interconnect the existing NGIs and will actively support the establishment of new NGIs. The goal of the EGI Design Study (EGI_DS) is to evaluate the coordination effort, identify the processes and mechanisms for establishing EGI, define the structure of the corresponding institution and initiate the establishment of the EGI organisation. The EGI Design Study project is funded by the EU Seventh Framework Programme.
-
-~~ENDGOAL~~
-~~TASKS~~
-MetaCentrum is active in two areas: activity WP2, devoted to identifying, collecting and consolidating user requirements for a sustainable grid infrastructure through individual case studies of Grid use, and activity WP3 – defining the key functions of a sustainable grid environment.
- **MetaCentrum goal:**
-
-Taking part in defining how the grid environment can be sustained in the long term.
-
-~~ENDTASKS~~
-~~LINKS:http://web.eu-egi.eu/|http://egee.cesnet.cz/cs/info/results.html#egi~~
-~~ENDPROJECT~~
-
-~~PROJECT:Ithanet~~
-~~PERIOD:April 2006 – April 2008~~
-~~GOAL~~
-Ithanet is a network of research centres (in the Mediterranean area) dealing with molecular and clinical research on thalassaemia and related haemoglobinopathies. The Ithanet consortium consists of most of the large European research centres working on this topic, including cooperating institutions from the non-European part of the Mediterranean and from the Black Sea countries.
-
-~~ENDGOAL~~
-~~TASKS~~
-The tasks of the CESNET (MetaCentrum) team concerned mainly the creation, deployment, maintenance and support of the collaborative platform, leading activity WP2, training users in Grids and searching for new applications for Grids.
- **MetaCentrum goal:**
-
-Building a videoconferencing environment with support for highly secured environments (through firewalls and NATs), developing a model of VPN use for these applications, and further experience in cooperation with the medical community.
-
-~~ENDTASKS~~
-~~LINKS:http://www.ithanet.eu|~~
-~~ENDPROJECT~~
-
-~~PROJECT:GRIDLAB — A Grid Application Toolkit and Testbed~~
-~~PERIOD:January 2002 – April 2005~~
-~~GOAL~~
-The goal of the GridLab project is to produce application-oriented grid services and tools enabling dynamic resource brokering, monitoring, data management, and security, information and adaptive services. The services are available through the Grid Application Toolkit (GAT). GAT gives applications access to various GridLab services, resources, specific libraries and tools in such a way that the end user, and especially the application developer, can write and run applications on the GRID without needing detailed knowledge of the environment.
-
-~~ENDGOAL~~
-~~TASKS~~
-WP5 (GridLab Testbed Management)
-Within the GridLab project, MetaCentrum takes part in all activities needed to build and run large-scale grid testbeds providing a prototype of future production grids. The GridLab testbed is available to all other work groups for developing, testing, evaluating and using new components.
-
-~~ENDTASKS~~
-~~LINKS:http://www.gridlab.org|~~
 ~~ENDPROJECT~~
 
 ~~PROJECT:DATAGRID — Research and Technological Development for an International Data Grid~~

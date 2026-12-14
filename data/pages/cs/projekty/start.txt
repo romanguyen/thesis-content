@@ -1,18 +1,9 @@
 ====== Projekty ======
 
-MetaCentrum se v rámci rozvoje gridových technologií účastnilo a v současné době aktivně účastní řady mezinárodních projektů.
+Výběr dřívějších mezinárodních a partnerských projektů, na nichž se podílelo MetaCentrum.
 
 ===== Projekty, v nichž je MetaCentrum zapojeno prostřednictvím CESNETu =====
-==== Současné nebo schválené projekty ====
-~~PROJECT:EOSC-hub — Integrating and managing services for the European Open Science Cloud~~
-~~PERIOD:2018-01-01 – 2020-12-31~~
-~~GOAL~~
-Konsorcium stovky partnerů z více než 50 zemí rozvíjí EOSC-hub jako integrační a řídicí platformu budoucího Evropského cloudu pro otevřenou vědu. Projekt propojuje poskytovatele z federace EGI, EUDAT CDI, INDIGO-DataCloud a dalších evropských výzkumných infrastruktur ve společném katalogu výzkumných dat, služeb a softwaru. Výzkumníkům tím usnadňuje přístup ke službám napříč obory i zeměmi. Sdružením obecných a oborově zaměřených infrastruktur pod společnou provozní vrstvu snižuje roztříštěnost evropských IT nástrojů a podporuje důvěryhodné služby pro spolupráci ve výzkumu.
-
-~~ENDGOAL~~
-~~LINKS:http://eosc-hub.eu/|~~
-~~ENDPROJECT~~
-
+==== Projekty zahájené v letech 2010–2015 ====
 ~~PROJECT:ELIXIR-EXCELERATE — Fast-track ELIXIR implementation and drive early user exploitation across the life-sciences~~
 ~~PERIOD:2015-09-01 – 2019-09-01~~
 ~~GOAL~~
@@ -137,88 +128,7 @@ Primárním cílem MetaCentra je poskytovat všechny požadované služby jako j
 ~~LINKS:http://www.egi.eu/|~~
 ~~ENDPROJECT~~
 
-==== Dokončené projekty ====
-~~PROJECT:EMI — European Middleware Initiative~~
-~~PERIOD:květen 2010 – duben 2013~~
-~~GOAL~~
-Projekt EMI je spojenectvím tří hlavních poskytovatelů middlewaruv Evropě, konkrétně ARC, gLite, Unicore a dalších konsorcií. Cílem projektu EMI je dodávka konsolidovné sady komponent middlewaru vhodných pro nasazení v EGI, PRACE a dalších distribuovaných výpočetních infrastrukturách, rozšíření interoperability mezi gridy a jinými výpočetními infrastrukturami a ustavení trvale udržitelného modelu pro údržbu a vývoj middlewaru splňujícího požadavky uživatelských komunit.
-
-~~ENDGOAL~~
-~~TASKS~~
-Úkoly MetaCentra jsou primárně spojeny s vývojem specifických částí UMD middlewaru stejně jako s prací v oblasti interoperability mezi hlavními poskytovateli middlewaru v Evropě.
- **Cíle MetaCentra**:
-
-Cílem MetaCentra v EMI projektu je příspěvek k vývoji specifických komponent plánované distribuce middlewaru UMD poskytnutím expertízy při vývoji a udržování kódu specifických služeb (jako např. služba logging and bookkeeping a další).
-
-~~ENDTASKS~~
-~~LINKS:http://www.eu-emi.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:CHAIN — Coordination and Harmonisation of Advanced e-INfrastructures~~
-~~PERIOD:prosinec 2010 – listopad 2012~~
-~~GOAL~~
-Cílem projektu CHAIN je koordinace současného gridového úsilí a jejich výsledků s vizí harmonického a optimalizovaného interakčního modelu e-infrastruktury a specificky gridových rozhraní mezi Evropou a zbytkem světa. Projekt bude definovat koherentní operační a organizační model, v němž řada evropských zemí-regionů bude působit - ve spolupráci s projektem EGI - jako mosty/brány k dalším regionům a kontinentům.
-
-~~ENDGOAL~~
-~~TASKS~~
-Úkolem MetaCentra v projektu CHAIN je využít expertízu získanou zkušeností z aktivního řešení projektu EUAsiaGrid a přenést lokálně získané znalosti do vybudování světového, vzájemně propojeného gridového prostředí.
- **Cíle MetaCentra**:
-
-Hlavním cílem MetaCentra v projektu CHAIN je podílet se na definici procesů a pravidel vyžadovaných pro ustavení jednotné, celosvětové, gridové trvale udržitelné infrastruktury.
-
-~~ENDTASKS~~
-~~LINKS:http://www.chain-project.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:CHAIN-REDS — Coordination and Harmonisation of Advanced e-Infrastructures for Research and Education Data Sharing~~
-~~PERIOD:prosinec 2012 – červen 2015~~
-~~GOAL~~
-CHAIN-REDS navazuje na projekt CHAIN a rozvíjí jeho model spolupráce evropských a mimoevropských e-infrastruktur. Šíří osvědčené postupy, usnadňuje interoperabilitu regionálních infrastruktur a propojuje jejich hlavní aktéry. Cílem je celosvětový ekosystém, v němž virtuální výzkumné komunity, týmy i jednotlivci mohou využívat distribuované výpočetní zdroje, úložiště, data, služby a aplikace. Projekt podporuje koordinaci mimoevropských výzkumných a vzdělávacích infrastruktur s Evropou a spolupráci gridů i dalších distribuovaných výpočetních platforem.
-
-~~ENDGOAL~~
-~~TASKS~~
-MetaCentrum zkoumá využitelnost federací identit a dalších způsobů autentizace a autorizace v rozvíjejících se regionech a pomáhá s jejich zaváděním. Podporuje také vzájemné propojení infrastruktur a doporučuje pravidla pro jejich administrativní spolupráci včetně dohod o úrovni služeb (SLA).
-
- **Cíle MetaCentra**:
-
-Hlavním cílem MetaCentra je rozšířit autentizační postupy umožňující spolupráci gridů a dalších distribuovaných výpočetních infrastruktur. Navazuje přitom na svou práci v projektu CHAIN při definování procesů a pravidel pro jednotnou, celosvětovou a dlouhodobě udržitelnou gridovou infrastrukturu.
-
-~~ENDTASKS~~
-~~LINKS:http://www.chain-project.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:EPIKH — Exchange Programme to advance e-Infrastructure Know-How~~
-~~PERIOD:březen 2009 – březen 2013~~
-~~GOAL~~
-Hlavní cíle projektu jsou: Posilovat vliv e-infrastruktury ve vědeckém výzkumu definováním a uskutečňováním podpůrných programů na vzdělávacích akcích, jako jsou Gridové školy a kurzy High-performance computing. Rozšiřovat zapojení v aktivitách e-Science a spolupráci jak geograficky, tak mezi jednotlivými obory.
-
-~~ENDGOAL~~
-~~TASKS~~
-Diseminace, semináře.
- **Cíle MetaCentra**:
-
-MetaCentrum je aktivní v lokálním řešení obecných cílů projektu.
-
-~~ENDTASKS~~
-~~LINKS:http://www.epikh.eu/|~~
-~~ENDPROJECT~~
-
-~~PROJECT:EUAsiaGrid~~
-~~PERIOD:duben 2008 – červen 2010~~
-~~GOAL~~
-Cíle projektu lze rozdělit po několika oblastí: zaprvé šířit povědomí o infrastruktuře, middlewaru a službách EGEE v asijských zemích pomocí specifických diseminačních aktivit jako jsou workshopy, konference a živé demonstrace, zadruhé sebrat požadavky lokálních uživatelů zejména z pohledu požadovaných zdrojů, gridových služeb, aplikačního softwaru a tréninkových potřeb.
-
-~~ENDGOAL~~
-~~TASKS~~
-MetaCentrum se skrze CESNET účastní v projektu vedení aktivity WP3 (Application Support) a bude aktivně přizpívat k práci aktivity WP2 (Requirement Capture) a aktivity WP5 (Training) pomocí širokých znalostí v oblasti gridového middleware, nasazení řešení v provozu a portace aplikací.
- **Cíle MetaCentra**:
-
-MetaCentrum se účastní propagace gridových technik v asijském regionu. Detailně je MetaCentrum zodpovědné za vedení aktivity WP3, oblast výpočetní chemie, koordinaci dalších oblastí, přenos EGEE know-how a pomoc při identifikaci a ustavení nových skupin a virtuálních organizací. V aktivitě WP5 bude MetaCentrum (CESNET) přispívat k chodu tréninkové infrastruktury (t-infrastructure) a bude se aktivně účastnit tréninkových aktivit mezi partnery v projektu a dalšími klíčovými institucemi v asijsko-pacifickém regionu.
-
-~~ENDTASKS~~
-~~LINKS:http://www.euasiagrid.org/|http://egee.cesnet.cz/cs/info/results.html#eua~~
-~~ENDPROJECT~~
-
+==== Dřívější projekty ====
 ~~PROJECT:EGEE — Enabling Grids for E-sciencE~~
 ~~PERIOD:duben 2004 – duben 2006 (EGEE I), květen 2006 – duben 2008 (EGEE II), květen 2008 – duben 2010 (EGEE III)~~
 ~~GOAL~~
@@ -238,71 +148,6 @@ Kapacity MetaCentra v tomto projektu jsou věnovány jednak spolupráci na vývo
 ~~ENDTASKS~~
 [[http://egee-intranet.web.cern.ch/egee-intranet/gateway.html|Další informace]], [[https://www.metacentrum.cz/cs/about/egeesite|http://egee.cesnet.cz]]
 ~~LINKS:|http://egee.cesnet.cz/cs/info/results.html#egee~~
-~~ENDPROJECT~~
-
-~~PROJECT:MediGrid~~
-~~PERIOD:leden 2005 – prosinec 2009~~
-~~GOAL~~
-Cílem projektu je návrh, vývoj a pilotní implementace MediGridu - prostředí a modulárního systému aplikací pro distribuované zpracování datových a výpočetních úloh ve zdravotnictví (ve zdravotnickém výzkumu i praxi). Základní sjednocující technologií bude síť Grid, která bude umožňovat vkládání jednotlivých odborných modulů pro sdílení dat (včetně modulů s možností sdílení dat v reálném čase a telekonzultací), modulů pro sběr a analýzu dat a modulů pro výměnu odborných informací. Součástí systému bude modul biomedicínské ontologie, který bude zajišťovat snadný přístup k aplikačním modulům a jejich spolupráci.
-
-~~ENDGOAL~~
-~~TASKS~~
-Vývoj metod a nástrojů pro využití sítě Grid v biomedicíně.
- **Cíle MetaCentra**:
-
-Návrh a pilotní implementace gridového systému propojujícího moduly, agenty a další nástroje s odborným obsahem a nabízejícího uživatelské rozhraní s jasně definovanou sémantikou a možností interaktivní spolupráce uživatelů v oblasti zdravotnictví.
-
-~~ENDTASKS~~
-~~LINKS:https://www.metacentrum.cz/cs/about/medigridsite|~~
-~~ENDPROJECT~~
-
-~~PROJECT:EGI DS — European Grid Initiative Design Study~~
-~~PERIOD:září 2007 – prosinec 2009~~
-~~GOAL~~
-European Grid Initiative (EGI) Design Study reprezentuje snahu o ustavení trvale držitelné gridové infrastruktury v Evropě. Na základech potřeb a požadavků výzkumné komunity se očekává, že projekt EGI DS umožní další kvalitativní skok v oblasti výzkumných infrastruktur podporujících vědecký výzkum v European Research Area (ERA). Základním stavebním kamenem European Grid Initiative (EGI) jsou National Grid Initiatives (NGI), které zajišťují provoz gridových infrastruktur v každé zemi. EGI propojí existující NGI a bude aktivně podporovat ustavení nových NGI. Cílem EGI Design Study (EGI_DS) je ohodnotit koordinační úsilí, identifikovat procesy a mechanismy pro ustavení EGI, definovat strukturu odpovídající instituce a iniciovat ustavení EGI organizace. Projekt EGI Design Study je financován sedmým rámcovým programem EU.
-
-~~ENDGOAL~~
-~~TASKS~~
-MetaCentrum je aktivní ve dvou oblastech: aktivita WP2 věnovaná identifikaci, sběru a konsolidaci uživatelských požadavků na trvale udržitelnou gridovou infrastrukturu pomocí individuálních případových studií použití Gridu a aktivita WP3 activity - definování klíčových funkcí trvale udržitelného gridového prostředí.
- **Cíle MetaCentra**:
-
-Účast na definování způsobu jak lze gridové prostředí udržet z dlouhodobé perspektivy.
-
-~~ENDTASKS~~
-~~LINKS:http://web.eu-egi.eu/|http://egee.cesnet.cz/cs/info/results.html#egi~~
-~~ENDPROJECT~~
-
-~~PROJECT:Ithanet~~
-~~PERIOD:duben 2006 – duben 2008~~
-~~GOAL~~
-Ithanet je síť výzkumných center (v oblasti Středozemí) zabývajících se molekulárním a klinickým výzkumem thalassaemie a souvisejících haemoglobinopatologií. Konsorcium Ithanet je složeno z většiny velkých evropských výzkumných center zabývajících se touto problematikou včetně spolupracujících institucí z neevropské části Středozemí a zemí kolem Černého moře.
-
-~~ENDGOAL~~
-~~TASKS~~
-Úkoly týmu CESNETu (MetaCentra) se týkaly především vytvoření, nasazení, údržby a podpory kolaborativní platformy, vedení aktivity WP2, vzdělávání uživatelů v oblasti Gridů a hledání nových aplikací pro Gridy.
- **Cíle MetaCentra**:
-
-Vybudování videokonferenčního prostředí s podporou pro silně zabezpečená prostředí (přes firewally a NATy), rozvoj modelu použití VPN pro tyto aplikace, další zkušenosti při spolupráci s lékařskou komunitou.
-
-~~ENDTASKS~~
-~~LINKS:http://www.ithanet.eu|~~
-~~ENDPROJECT~~
-
-~~PROJECT:GRIDLAB — A Grid Application Toolkit and Testbed~~
-~~PERIOD:leden 2002 – duben 2005~~
-~~GOAL~~
-Cílem projektu GridLab je produkce aplikačně orientovaných gridových služeb a nástrojů umožňujících dynamické zprostředkování zdrojů, monitoring, management dat, bezpečnostní, informační a adaptivní služby. Služby jsou dostupné pomocí použití Grid Application Toolkit (GAT). GAT poskytuje aplikacím přístup k různým GridLabovým službám, zdrojům, specifickým knihovnám a nástrojům takovým způsobem, že koncový uživatel a zejména aplikační vývojář může psát a spouštět aplikace na GRIDu bez potřeby detailní znalosti prostředí.
-
-~~ENDGOAL~~
-~~TASKS~~
-WP5 (správa testovacího gridového prostředí GridLab)
- **Cíle**
- **MetaCentra**:
-
-V rámci projektu GridLab se MetaCentrum účastní všech aktivit nutných pro výstavbu a chod rozsáhlých gridových testů poskytujících prototyp budoucích produkčních gridů. GridLabový testbed je dostupný pro všechny další pracovní skupiny k vývoji, testování, hodnocení a využití nových komponent.
-
-~~ENDTASKS~~
-~~LINKS:http://www.gridlab.org|~~
 ~~ENDPROJECT~~
 
 ~~PROJECT:DATAGRID — Research and Technological Development for an International Data Grid~~

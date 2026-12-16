@@ -74,6 +74,10 @@ foreach ($files as $path) {
     }
 
     $absolutePath = $repoRoot . '/' . $path;
+    if (is_link($absolutePath)) {
+        $violations[] = "symbolic link: {$path}";
+        continue;
+    }
     if (!is_file($absolutePath)) {
         continue;
     }
@@ -176,7 +180,7 @@ function listAllFiles($repoRoot)
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($repoRoot, FilesystemIterator::SKIP_DOTS));
 
     foreach ($iterator as $fileInfo) {
-        if (!$fileInfo->isFile()) {
+        if (!$fileInfo->isFile() && !$fileInfo->isLink()) {
             continue;
         }
 

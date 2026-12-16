@@ -437,6 +437,26 @@ try {
         'Changed mode: a changed page linking to a deleted page fails'
     );
 
+    // Symbolic links: the server clone would follow them to files outside the content.
+    $symlinks = $sandbox . '/symlinks';
+    mkdir($symlinks, 0700);
+    pr_require_command(['git', 'init', '--quiet'], $symlinks);
+    pr_page($symlinks, 'en/start', "====== Fixture ======\nValid text\n");
+    pr_commit($symlinks);
+    symlink($sandbox . '/toolkit/scripts/git_pr_check.php', $symlinks . '/data/pages/en/leak.txt');
+    [$code, $output] = pr_run($symlinks, ['--include-untracked']);
+    pr_check(
+        $code !== 0 && str_contains($output, 'symbolic link: data/pages/en/leak.txt'),
+        'Changed mode: a symbolic link fails'
+    );
+    unlink($symlinks . '/data/pages/en/leak.txt');
+    symlink($sandbox . '/toolkit', $symlinks . '/data/pages/en/dir');
+    [$code, $output] = pr_run($symlinks, ['--mode=all']);
+    pr_check(
+        $code !== 0 && str_contains($output, 'symbolic link: data/pages/en/dir'),
+        'All mode: a symbolic link to a directory fails'
+    );
+
     if ($failures !== []) {
         fwrite(STDERR, 'PR checker regressions failed: ' . count($failures) . " of {$checks} assertions.\n");
     } else {

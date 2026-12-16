@@ -1,6 +1,6 @@
 ====== Kontakty ======
 
-**Importovaný kontaktní přehled:** adresy, dopravní pokyny a mapové podklady jsou archivní; před návštěvou je ověřte u [[meta@cesnet.cz|uživatelské podpory MetaCentra]]. Mapy nejsou živou navigací.
+**Archivní kontaktní stránka:** adresy a pokyny nemusí být aktuální; před návštěvou je ověřte u [[meta@cesnet.cz|uživatelské podpory MetaCentra]].
 
 Dotazy týkající se výpočtů a ukládání dat v MetaCentru VO směřujte do [[http://metavo.metacentrum.cz/cs/about/contacts.html|RT]] systému uživatelské podpory MetaCentra VO [[meta@cesnet.cz|meta@cesnet.cz]]. [[cs:vo:start|Registrace a přihláška]] do některé z virtuálních organizací.
 

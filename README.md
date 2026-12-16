@@ -8,7 +8,7 @@ is the sibling `dokuwiki` repository; place both folders side by side, as descri
 
 - tracked pages: `data/pages/**`
 - tracked media: `data/media/**`
-- excluded demo/default content: `data/pages/wiki/**`, `data/pages/playground/**`, `data/media/wiki/**`
+- DokuWiki's bundled `wiki:` and `playground:` pages are not part of this repository
 
 ## Requirements
 

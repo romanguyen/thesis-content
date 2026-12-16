@@ -1,8 +1,7 @@
 ====== Hardware ======
 
-**Statický snímek prototypu, nikoli aktuální dostupnost.** Datum pozorování ani původ dat zde nejsou doloženy. Aktuální informace hledejte v [[https://my.metacentrum.cz/|portálu zdrojů MetaCentra]].
+**Snímek dřívějšího přehledu hardwaru MetaVO, nikoli aktuální dostupnost.** Aktuální informace hledejte v [[https://my.metacentrum.cz/|portálu zdrojů MetaCentra]].
 
-Tato stránka kopíruje původní MetaVO rozdělení: nejprve inventář, potom technický profil.
 Použijte akci **Detail** v tabulce clusterů pro otevření plného profilu v postranním draweru.
 
 ===== Přehled institucí =====
@@ -81,11 +80,11 @@ Použijte akci **Detail** v tabulce clusterů pro otevření plného profilu v p
 
 ===== Související odkazy =====
 
-  * [[https://my.metacentrum.cz/|Portál zdrojů MetaCentra (náhrada původního cíle inventáře MetaVO)]]
+  * [[https://my.metacentrum.cz/|Portál zdrojů MetaCentra]]
 
 ===== Poznámka =====
 
-Původní prototyp uvádí [[https://metavo.metacentrum.cz/pbsmon2/hardware|dřívější adresu inventáře MetaVO]] jako zdroj snímku a zachovává postup inventář nejdříve, detail v postranním panelu. Názvy clusterů nejsou odkazy: původní stránky jednotlivých clusterů na webu MetaCentra už neexistují a jejich adresy na MetaVO přesměrují na obecný portál. Nejde o ověření aktuálního stavu strojů ani o nově propojený zdroj dat.
+Data pocházejí z [[https://metavo.metacentrum.cz/pbsmon2/hardware|dřívějšího přehledu hardwaru MetaVO]]. Názvy clusterů nejsou odkazy, protože stránky jednotlivých clusterů už neexistují a jejich adresy přesměrují na obecný portál.
 
 ===== Zdroj fotek =====
 

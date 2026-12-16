@@ -1,6 +1,6 @@
 ====== IT4I prvky – varianta ======
 
-**Demonstrační stránka:** ukázkové metriky, karty a starší zprávy ověřují rozvržení; nepředstavují živý provozní přehled.
+**Demonstrační stránka:** čísla, karty a zprávy jsou ukázky, ne aktuální data.
 
   * hlavní rozcestník,
   * hexagonální metriky,
@@ -16,8 +16,8 @@ Technická ukázka nativního přehrávače DokuWiki: dvě sekundy statického m
 
 ===== Obrázek a mapa =====
 
-Ilustrační obrázek z médií prototypu, nikoli ověřená fotografie konkrétního pracoviště:
+Obrázek ze složky médií:
 
-{{:server-room-computing-infrastructure.jpg?480|Ilustrační obrázek serverovny}}
+{{:resources:metacentrum-hw-map-2016.png|Mapa hardwaru MetaCentra (2016)}}
 
-Vložené statické mapy a jejich původní mapové odkazy jsou v [[cs:about:contacts|archivním kontaktním přehledu]]. Nejde o interaktivní mapu ani živou navigaci.
+Vložené statické mapy a jejich původní mapové odkazy jsou v [[cs:about:contacts|archivním kontaktním přehledu]].

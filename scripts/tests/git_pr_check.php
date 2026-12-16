@@ -81,7 +81,7 @@ try {
     mkdir($sandbox . '/toolkit/scripts', 0700, true);
     if (!copy($root . '/scripts/git_pr_check.php', $sandbox . '/toolkit/scripts/git_pr_check.php')) throw new RuntimeException('Unable to copy checker fixture.');
 
-    // Existing behaviour: selection, text policy, bracket balance, CLI.
+    // File selection, text policy, bracket balance and CLI options.
     $repository = $sandbox . '/repository';
     mkdir($repository, 0700);
     pr_require_command(['git', 'init', '--quiet'], $repository);
@@ -98,7 +98,7 @@ try {
     pr_page($repository, 'en/start', "====== Fixture ======\nValid text\n");
     pr_page($repository, 'en/new', "[[mailto:new@example.org|New]]\n");
     pr_check(pr_run($repository)[0] === 0, 'Untracked pages remain opt-in');
-    pr_check(pr_run($repository, ['--include-untracked'])[0] !== 0, 'Opted-in untracked page is checked by the new rules');
+    pr_check(pr_run($repository, ['--include-untracked'])[0] !== 0, 'Opted-in untracked page is checked');
     unlink($repository . '/data/pages/en/new.txt');
     pr_file($repository . '/PROVENANCE.md', "# Notes\n");
     pr_file($repository . '/NOTES.md', "# Notes\n");

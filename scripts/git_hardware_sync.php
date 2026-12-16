@@ -164,7 +164,7 @@ function renderPage($data, $language)
     $sourceLabel = $isEnglish ? 'Data source' : 'Zdroj dat';
     $source = $isEnglish ? $data['metadata']['source_en'] : $data['metadata']['source_cs'];
     $dateLabel = $isEnglish ? 'Data first committed' : 'Data poprvé uložena do Gitu';
-    $clusterLabel = $isEnglish ? 'Cluster' : 'Cluster';
+    $clusterLabel = 'Cluster';
     $cpuLabel = 'CPU';
     $nodesLabel = $isEnglish ? 'nodes' : 'uzlů';
     $locationLabel = $isEnglish ? 'Location' : 'Lokalita';

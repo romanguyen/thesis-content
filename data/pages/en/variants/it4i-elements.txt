@@ -1,6 +1,6 @@
 ====== IT4I elements – variant ======
 
-**Demonstration page:** sample metrics, cards and older reports exercise the layout; they are not a live operational overview.
+**Demonstration page:** the figures, cards and reports are examples, not current data.
 
   * main quick-link crossroad,
   * hexagonal metrics,
@@ -16,8 +16,8 @@ A native DokuWiki player check: two seconds of a static blue frame, with no audi
 
 ===== Image and map =====
 
-An illustrative image from the prototype media, not a verified photograph of a particular site:
+An image from the media folder:
 
-{{:server-room-computing-infrastructure.jpg?480|Illustrative server-room image}}
+{{:resources:metacentrum-hw-map-2016.png|MetaCentrum hardware map (2016)}}
 
-Embedded static maps and their original map links are in the [[en:about:contacts|archived contact directory]]. These are not interactive maps or live navigation.
+Embedded static maps and their original map links are in the [[en:about:contacts|archived contact directory]].

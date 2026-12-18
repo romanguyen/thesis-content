@@ -1,6 +1,10 @@
 #!/usr/bin/env php
 <?php
-if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 
 $options = parseOptions($argv);
 
@@ -28,24 +32,16 @@ try {
     fwrite(STDERR, 'git PR check failed: ' . $error->getMessage() . "\n");
     exit(1);
 }
-if ($files === []) exit(0);
+if ($files === []) {
+    exit(0);
+}
 
 $violations = [];
 $warnings = [];
 
-$allowedPrefixes = [
-    '.github/',
-    'scripts/',
-    'data/pages/',
-    'data/media/',
-];
+$allowedPrefixes = ['.github/', 'scripts/', 'data/pages/', 'data/media/'];
 
-$allowedExact = [
-    '.gitignore',
-    'README.md',
-    'PROVENANCE.md',
-    'CODEOWNERS',
-];
+$allowedExact = ['.gitignore', 'README.md', 'PROVENANCE.md', 'CODEOWNERS'];
 
 $deniedPrefixes = [
     'data/cache/',
@@ -57,11 +53,13 @@ $deniedPrefixes = [
     'data/media_meta/',
     'data/attic/',
     'data/media_attic/',
-    'data/conf/',
+    'data/conf/'
 ];
 
 foreach ($files as $path) {
-    if (strpos($path, '.git/') === 0) continue;
+    if (strpos($path, '.git/') === 0) {
+        continue;
+    }
 
     if (!isAllowedPath($path, $allowedPrefixes, $allowedExact)) {
         $violations[] = "path outside allowlist: {$path}";
@@ -76,7 +74,13 @@ foreach ($files as $path) {
     }
 
     $absolutePath = $repoRoot . '/' . $path;
-    if (!is_file($absolutePath)) continue;
+    if (is_link($absolutePath)) {
+        $violations[] = "symbolic link: {$path}";
+        continue;
+    }
+    if (!is_file($absolutePath)) {
+        continue;
+    }
 
     if (isTextPolicyTarget($path)) {
         $textViolations = checkTextPolicy($absolutePath, $path);
@@ -124,7 +128,9 @@ function parseOptions($argv)
     $options = [];
     for ($i = 1; $i < count($argv); $i++) {
         $arg = $argv[$i];
-        if (strpos($arg, '--') !== 0) continue;
+        if (strpos($arg, '--') !== 0) {
+            continue;
+        }
 
         $kv = explode('=', substr($arg, 2), 2);
         $key = $kv[0];
@@ -137,28 +143,25 @@ function parseOptions($argv)
 function printUsage()
 {
     $usage = <<<TXT
-Usage:
-  php scripts/git_pr_check.php [--repo-root=/path] [--mode=changed|all] [--include-untracked]
+    Usage:
+      php scripts/git_pr_check.php [--repo-root=/path] [--mode=changed|all] [--include-untracked]
 
-Checks the path allowlist/denylist and the text policy of every selected file.
+    Checks the path allowlist/denylist and the text policy of every selected file.
 
-Wiki syntax checks (`data/pages/*.txt`):
-  errors    unbalanced [[ ]] / {{ }}; [[mailto:...]] links; internal links to a page missing from `data/pages`;
-            bold that DokuWiki 2026-07-14 "Mort" does not read: a space just inside `**`, an empty `****`,
-            bold across a blank line
-  warnings  list lines starting with "* " or "- " without the two leading spaces (exit status unchanged)
+    Wiki syntax checks (`data/pages/*.txt`):
+      errors    unbalanced [[ ]] / {{ }}; [[mailto:...]] links; internal links to a page missing from `data/pages`;
+                bold that DokuWiki 2026-07-14 "Mort" does not read: a space just inside `**`, an empty `****`,
+                bold across a blank line
+      warnings  list lines starting with "* " or "- " without the two leading spaces (exit status unchanged)
 
-TXT;
+    TXT;
 
     fwrite(STDOUT, $usage);
 }
 
 function getChangedFiles($repoRoot, $includeUntracked = false)
 {
-    $commands = [
-        ['git', 'diff', '--name-only', '-z'],
-        ['git', 'diff', '--name-only', '--cached', '-z'],
-    ];
+    $commands = [['git', 'diff', '--name-only', '-z'], ['git', 'diff', '--name-only', '--cached', '-z']];
     if ($includeUntracked) {
         $commands[] = ['git', 'ls-files', '--others', '--exclude-standard', '-z'];
     }
@@ -174,12 +177,12 @@ function getChangedFiles($repoRoot, $includeUntracked = false)
 function listAllFiles($repoRoot)
 {
     $files = [];
-    $iterator = new RecursiveIteratorIterator(
-        new RecursiveDirectoryIterator($repoRoot, FilesystemIterator::SKIP_DOTS)
-    );
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($repoRoot, FilesystemIterator::SKIP_DOTS));
 
     foreach ($iterator as $fileInfo) {
-        if (!$fileInfo->isFile()) continue;
+        if (!$fileInfo->isFile() && !$fileInfo->isLink()) {
+            continue;
+        }
 
         $absolute = $fileInfo->getPathname();
         $relative = ltrim(str_replace($repoRoot, '', $absolute), '/');
@@ -199,11 +202,13 @@ function runGitPaths(array $command, string $cwd): array
     $descriptors = [
         0 => ['pipe', 'r'],
         1 => ['pipe', 'w'],
-        2 => ['pipe', 'w'],
+        2 => ['pipe', 'w']
     ];
 
     $process = proc_open($command, $descriptors, $pipes, $cwd);
-    if (!is_resource($process)) throw new RuntimeException('Unable to inspect Git changes.');
+    if (!is_resource($process)) {
+        throw new RuntimeException('Unable to inspect Git changes.');
+    }
 
     fclose($pipes[0]);
     $stdout = stream_get_contents($pipes[1]);
@@ -212,19 +217,27 @@ function runGitPaths(array $command, string $cwd): array
     fclose($pipes[2]);
     $exitCode = proc_close($process);
     if ($exitCode !== 0) {
-        throw new RuntimeException('Git change detection failed (' . implode(' ', $command) . '): ' . trim((string) $stderr));
+        throw new RuntimeException(
+            'Git change detection failed (' . implode(' ', $command) . '): ' . trim((string) $stderr)
+        );
     }
-    if ($stdout === false || $stderr === false) throw new RuntimeException('Unable to read Git change detection output.');
+    if ($stdout === false || $stderr === false) {
+        throw new RuntimeException('Unable to read Git change detection output.');
+    }
     // Do not trim: whitespace, quotes and newlines may be part of an exact path.
     return array_values(array_filter(explode("\0", $stdout), static fn ($path) => $path !== ''));
 }
 
 function isAllowedPath($path, $allowedPrefixes, $allowedExact)
 {
-    if (in_array($path, $allowedExact, true)) return true;
+    if (in_array($path, $allowedExact, true)) {
+        return true;
+    }
 
     foreach ($allowedPrefixes as $prefix) {
-        if (strpos($path, $prefix) === 0) return true;
+        if (strpos($path, $prefix) === 0) {
+            return true;
+        }
     }
 
     return false;
@@ -240,7 +253,9 @@ function checkTextPolicy($absolutePath, $relativePath)
 {
     $violations = [];
     $content = @file_get_contents($absolutePath);
-    if ($content === false) return $violations;
+    if ($content === false) {
+        return $violations;
+    }
 
     if (strpos($content, "\r") !== false) {
         $violations[] = "CRLF line endings found: {$relativePath}";
@@ -266,12 +281,11 @@ function checkWikiSyntaxSanity($absolutePath, $relativePath)
 {
     $violations = [];
     $text = @file_get_contents($absolutePath);
-    if ($text === false) return $violations;
+    if ($text === false) {
+        return $violations;
+    }
 
-    $pairs = [
-        ['[[', ']]', 'link tokens'],
-        ['{{', '}}', 'media/include tokens'],
-    ];
+    $pairs = [['[[', ']]', 'link tokens'], ['{{', '}}', 'media/include tokens']];
 
     foreach ($pairs as $pair) {
         $open = substr_count($text, $pair[0]);
@@ -301,7 +315,9 @@ function checkWikiMarkup($absolutePath, $relativePath, $pagesDir)
 {
     $result = ['violations' => [], 'warnings' => []];
     $text = @file_get_contents($absolutePath);
-    if ($text === false || $text === '') return $result;
+    if ($text === false || $text === '') {
+        return $result;
+    }
 
     $pageId = wikiPageIdFromPath($relativePath);
     $scan = scanWikiMarkup($text);
@@ -311,8 +327,9 @@ function checkWikiMarkup($absolutePath, $relativePath, $pagesDir)
     }
 
     foreach ($scan['boldIssues'] as [$line, $reason]) {
-        $result['violations'][] = "bold markup shown as literal ** since DokuWiki 2026-07-14: {$relativePath}:{$line}: "
-            . "{$reason}; write **text** with no space just inside the asterisks";
+        $result['violations'][] =
+            "bold markup shown as literal ** since DokuWiki 2026-07-14: {$relativePath}:{$line}: " .
+            "{$reason}; write **text** with no space just inside the asterisks";
     }
 
     foreach ($scan['links'] as $link) {
@@ -320,22 +337,30 @@ function checkWikiMarkup($absolutePath, $relativePath, $pagesDir)
         [$kind, $target] = classifyWikiLink($link['inner']);
 
         if (preg_match('/^mailto:/i', $target)) {
-            $result['violations'][] = "e-mail link written as [[mailto:...]]: {$where}: use [[x@y|text]] or <x@y> "
-                . "(DokuWiki renders [[mailto:x@y]] as href=\"mailto:mailto:x@y\")";
+            $result['violations'][] =
+                "e-mail link written as [[mailto:...]]: {$where}: use [[x@y|text]] or <x@y> " .
+                "(DokuWiki renders [[mailto:x@y]] as href=\"mailto:mailto:x@y\")";
             continue;
         }
-        if ($kind !== 'internal') continue;
+        if ($kind !== 'internal') {
+            continue;
+        }
 
         $resolved = resolveWikiPageId($target, $pageId, $pagesDir);
-        if ($resolved['exists']) continue;
+        if ($resolved['exists']) {
+            continue;
+        }
         // DokuWiki's bundled wiki:/playground: pages are not tracked in the content repository.
-        if (preg_match('/^(wiki|playground)(:|$)/', $resolved['id'])) continue;
+        if (preg_match('/^(wiki|playground)(:|$)/', $resolved['id'])) {
+            continue;
+        }
         if (!$resolved['exact']) {
             $result['warnings'][] = "internal link not verified (non-ASCII page ID): {$where}: [[{$target}]]";
             continue;
         }
-        $result['violations'][] = "internal link to a missing page: {$where}: [[{$target}]] resolves to "
-            . ($resolved['id'] === '' ? '(empty ID)' : $resolved['id']);
+        $result['violations'][] =
+            "internal link to a missing page: {$where}: [[{$target}]] resolves to " .
+            ($resolved['id'] === '' ? '(empty ID)' : $resolved['id']);
     }
 
     return $result;
@@ -350,10 +375,17 @@ function checkWikiMarkup($absolutePath, $relativePath, $pagesDir)
 function scanWikiMarkup($text)
 {
     $closers = [
-        '<code' => '</code>', '<file' => '</file>', '<nowiki>' => '</nowiki>', '%%' => '%%',
-        '<html>' => '</html>', '<HTML>' => '</HTML>', '<php>' => '</php>', '<PHP>' => '</PHP>',
+        '<code' => '</code>',
+        '<file' => '</file>',
+        '<nowiki>' => '</nowiki>',
+        '%%' => '%%',
+        '<html>' => '</html>',
+        '<HTML>' => '</HTML>',
+        '<php>' => '</php>',
+        '<PHP>' => '</PHP>'
     ];
-    $tokens = '/\[\[.*?\]\](?!\])|\{\{(?:[^\}]|(?:\}[^\}]))+\}\}|<code\b|<file\b|<nowiki>|%%|<html>|<HTML>|<php>|<PHP>/s';
+    $tokens =
+        '/\[\[.*?\]\](?!\])|\{\{(?:[^\}]|(?:\}[^\}]))+\}\}|<code\b|<file\b|<nowiki>|%%|<html>|<HTML>|<php>|<PHP>/s';
 
     $found = [];
     $skipped = [];
@@ -365,10 +397,14 @@ function scanWikiMarkup($text)
             $found[] = [substr($token, 2, -2), $start];
             continue;
         }
-        if (strncmp($token, '{{', 2) === 0) continue;
+        if (strncmp($token, '{{', 2) === 0) {
+            continue;
+        }
         // Like DokuWiki, a block without its closing tag is plain text.
         $close = strpos($text, $closers[$token], $offset);
-        if ($close === false) continue;
+        if ($close === false) {
+            continue;
+        }
         $offset = $close + strlen($closers[$token]);
         $skipped[] = [$start, $offset];
     }
@@ -386,22 +422,37 @@ function scanWikiMarkup($text)
         $index = substr_count($text, "\n", 0, $start);
         $line = $lines[$index];
         $column = $start - $lineStarts[$index];
-        if (isPreformattedWikiLine($line)) continue;
+        if (isPreformattedWikiLine($line)) {
+            continue;
+        }
         // A heading is plain text in DokuWiki; its pattern is not anchored to the line start.
-        if (preg_match('/[ \t]*={2,}[^\n]+={2,}[ \t]*$/', $line, $heading, PREG_OFFSET_CAPTURE) && $heading[0][1] <= $column) continue;
+        if (
+            preg_match('/[ \t]*={2,}[^\n]+={2,}[ \t]*$/', $line, $heading, PREG_OFFSET_CAPTURE) &&
+            $heading[0][1] <= $column
+        ) {
+            continue;
+        }
         $links[] = ['inner' => $inner, 'line' => $index + 1];
     }
 
     $listLines = [];
     foreach ($lines as $index => $line) {
-        if (!preg_match('/^[*-] /', $line)) continue;
+        if (!preg_match('/^[*-] /', $line)) {
+            continue;
+        }
         foreach ($skipped as [$from, $to]) {
-            if ($lineStarts[$index] >= $from && $lineStarts[$index] < $to) continue 2;
+            if ($lineStarts[$index] >= $from && $lineStarts[$index] < $to) {
+                continue 2;
+            }
         }
         $listLines[] = $index + 1;
     }
 
-    return ['links' => $links, 'listLines' => $listLines, 'boldIssues' => scanBoldMarkup($text, $skipped, $lines, $lineStarts)];
+    return [
+        'links' => $links,
+        'listLines' => $listLines,
+        'boldIssues' => scanBoldMarkup($text, $skipped, $lines, $lineStarts)
+    ];
 }
 
 /**
@@ -417,7 +468,11 @@ function scanBoldMarkup($text, $skipped, $lines, $lineStarts)
     foreach ($skipped as [$from, $to]) {
         $masked = substr_replace($masked, str_repeat(' ', $to - $from), $from, $to - $from);
     }
-    $masked = preg_replace_callback('/\{\{(?:[^\}]|(?:\}[^\}]))+\}\}/s', static fn($m) => str_repeat(' ', strlen($m[0])), $masked);
+    $masked = preg_replace_callback(
+        '/\{\{(?:[^\}]|(?:\}[^\}]))+\}\}/s',
+        static fn ($m) => str_repeat(' ', strlen($m[0])),
+        $masked
+    );
     foreach ($lines as $index => $line) {
         if (isPreformattedWikiLine($line)) {
             $masked = substr_replace($masked, str_repeat(' ', strlen($line)), $lineStarts[$index], strlen($line));
@@ -427,8 +482,12 @@ function scanBoldMarkup($text, $skipped, $lines, $lineStarts)
     $tokens = [];
     preg_match_all('/\*{2,}/', $masked, $runs, PREG_OFFSET_CAPTURE);
     foreach ($runs[0] as [$run, $position]) {
-        if (strlen($run) % 2 === 1) continue; // `***` is Markdown-style emphasis, not handled here
-        for ($i = 0; $i < strlen($run); $i += 2) $tokens[] = $position + $i;
+        if (strlen($run) % 2 === 1) {
+            continue;
+        } // `***` is Markdown-style emphasis, not handled here
+        for ($i = 0; $i < strlen($run); $i += 2) {
+            $tokens[] = $position + $i;
+        }
     }
 
     $issues = [];
@@ -452,7 +511,9 @@ function scanBoldMarkup($text, $skipped, $lines, $lineStarts)
 /** Two spaces or a tab start a preformatted line, unless a list marker follows them. */
 function isPreformattedWikiLine($line)
 {
-    if (!preg_match('/^(  |\t)/', $line)) return false;
+    if (!preg_match('/^(  |\t)/', $line)) {
+        return false;
+    }
     return !preg_match('/^( {2,}|\t+)[*-]/', $line);
 }
 
@@ -467,11 +528,21 @@ function classifyWikiLink($inner)
     $atext = '0-9a-zA-Z!#$%&\'*+/=?^_`{|}~-';
     $email = '[' . $atext . ']+(?:\.[' . $atext . ']+)*@(?i:[0-9a-z][0-9a-z-]*\.)+(?i:[a-z]{2,63})';
 
-    if (preg_match('/^[a-zA-Z0-9\.]+>/u', $target)) return ['interwiki', $target];
-    if (preg_match('/^\\\\\\\\[^\\\\]+?\\\\/u', $target)) return ['windowsshare', $target];
-    if (preg_match('#^([a-z0-9\-\.+]+?)://#i', $target)) return ['external', $target];
-    if (preg_match('<' . $email . '>', $target)) return ['email', $target];
-    if (preg_match('!^#.+!', $target)) return ['local', $target];
+    if (preg_match('/^[a-zA-Z0-9\.]+>/u', $target)) {
+        return ['interwiki', $target];
+    }
+    if (preg_match('/^\\\\\\\\[^\\\\]+?\\\\/u', $target)) {
+        return ['windowsshare', $target];
+    }
+    if (preg_match('#^([a-z0-9\-\.+]+?)://#i', $target)) {
+        return ['external', $target];
+    }
+    if (preg_match('<' . $email . '>', $target)) {
+        return ['email', $target];
+    }
+    if (preg_match('!^#.+!', $target)) {
+        return ['local', $target];
+    }
     return ['internal', $target];
 }
 
@@ -484,8 +555,12 @@ function classifyWikiLink($inner)
 function resolveWikiPageId($target, $contextId, $pagesDir)
 {
     $id = explode('?', $target, 2)[0];
-    if ($id === '') $id = $contextId;
-    if (strpos($id, '#') !== false) $id = explode('#', $id, 2)[0];
+    if ($id === '') {
+        $id = $contextId;
+    }
+    if (strpos($id, '#') !== false) {
+        $id = explode('#', $id, 2)[0];
+    }
 
     if ($id !== '') {
         $id = str_replace(';', ':', $id);
@@ -503,7 +578,9 @@ function resolveWikiPageId($target, $contextId, $pagesDir)
 /** Resolver::resolvePrefix(): "~" and leading dots, and IDs without a colon relative to the current namespace. */
 function resolveWikiPrefix($id, $contextId)
 {
-    if ($id === '') return $id;
+    if ($id === '') {
+        return $id;
+    }
     $contextNs = (string) wikiGetNs($contextId);
 
     if ($id[0] === '~') {
@@ -523,12 +600,16 @@ function resolveWikiPrefix($id, $contextId)
 function resolveWikiRelatives($id)
 {
     $id = rtrim($id, '.');
-    if ($id === '') return '';
+    if ($id === '') {
+        return '';
+    }
     $trail = substr($id, -1) === ':' ? ':' : '';
 
     $result = [];
     foreach (explode(':', $id) as $part) {
-        if ($part === '.' || $part === '') continue;
+        if ($part === '.' || $part === '') {
+            continue;
+        }
         if ($part === '..') {
             array_pop($result);
             continue;
@@ -541,12 +622,20 @@ function resolveWikiRelatives($id)
 /** PageResolver::resolveStartPage(): "ns:" is ns:start, else ns:ns, else the page ns, else ns:start. */
 function resolveWikiStartPage($id, $pagesDir)
 {
-    if ($id === '' || substr($id, -1) !== ':') return $id;
+    if ($id === '' || substr($id, -1) !== ':') {
+        return $id;
+    }
 
-    if (wikiPageExists($id . 'start', $pagesDir)) return $id . 'start';
+    if (wikiPageExists($id . 'start', $pagesDir)) {
+        return $id . 'start';
+    }
     $nsName = wikiNoNs(cleanWikiId($id)['id']);
-    if (wikiPageExists($id . $nsName, $pagesDir)) return $id . $nsName;
-    if (wikiPageExists(substr($id, 0, -1), $pagesDir)) return substr($id, 0, -1);
+    if (wikiPageExists($id . $nsName, $pagesDir)) {
+        return $id . $nsName;
+    }
+    if (wikiPageExists(substr($id, 0, -1), $pagesDir)) {
+        return substr($id, 0, -1);
+    }
     return $id . 'start';
 }
 
@@ -564,17 +653,23 @@ function cleanWikiId($raw)
     if ($exact) {
         $id = strtolower($id);
     } else {
-        if (function_exists('mb_strtolower')) $id = mb_strtolower($id, 'UTF-8');
+        if (function_exists('mb_strtolower')) {
+            $id = mb_strtolower($id, 'UTF-8');
+        }
         if (class_exists('Normalizer')) {
             $decomposed = Normalizer::normalize($id, Normalizer::FORM_D);
-            if (is_string($decomposed)) $id = (string) preg_replace('/\p{Mn}+/u', '', $decomposed);
+            if (is_string($decomposed)) {
+                $id = (string) preg_replace('/\p{Mn}+/u', '', $decomposed);
+            }
         }
     }
 
     $id = strtr($id, ';/', ':_');
     // DokuWiki's special characters (ASCII part) and "*" become the separator.
     $id = preg_replace('/[*\x00-\x20!"#$%&\'()+,\/;<=>?@\[\\\\\]^`{|}~]/', '_', $id);
-    if (!$exact) $id = (string) preg_replace('/[^\p{L}\p{N}_.:\-]/u', '_', $id);
+    if (!$exact) {
+        $id = (string) preg_replace('/[^\p{L}\p{N}_.:\-]/u', '_', $id);
+    }
 
     $id = preg_replace('#_+#', '_', $id);
     $id = preg_replace('#:+#', ':', $id);
@@ -589,7 +684,9 @@ function cleanWikiId($raw)
 function wikiPageExists($rawId, $pagesDir)
 {
     $id = cleanWikiId(explode('#', $rawId, 2)[0])['id'];
-    if ($id === '') return false;
+    if ($id === '') {
+        return false;
+    }
 
     $file = str_replace(':', '/', $id);
     if (!preg_match('#^[a-zA-Z0-9/_\-\.%]+$#', $file)) {

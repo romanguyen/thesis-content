@@ -10,9 +10,9 @@ if (!empty($options['help'])) {
 
 $root = dirname(__DIR__);
 
-$sourcePath = $options['source'] ?? ($root . '/scripts/hardware_clusters.json');
-$outEn = $options['out-en'] ?? ($root . '/scripts/generated/hardware_git_sync.en.txt');
-$outCs = $options['out-cs'] ?? ($root . '/scripts/generated/hardware_git_sync.cs.txt');
+$sourcePath = $options['source'] ?? $root . '/scripts/hardware_clusters.json';
+$outEn = $options['out-en'] ?? $root . '/scripts/generated/hardware_git_sync.en.txt';
+$outCs = $options['out-cs'] ?? $root . '/scripts/generated/hardware_git_sync.cs.txt';
 
 $sourceRealPath = resolvePath($root, $sourcePath);
 if (!is_file($sourceRealPath)) {
@@ -71,7 +71,9 @@ function parseOptions($argv)
     $options = [];
     for ($i = 1; $i < count($argv); $i++) {
         $arg = $argv[$i];
-        if (strpos($arg, '--') !== 0) continue;
+        if (strpos($arg, '--') !== 0) {
+            continue;
+        }
 
         $kv = explode('=', substr($arg, 2), 2);
         $key = $kv[0];
@@ -84,18 +86,22 @@ function parseOptions($argv)
 function printUsage()
 {
     $usage = <<<TXT
-Usage:
-  php scripts/git_hardware_sync.php [--source=scripts/hardware_clusters.json] [--out-en=scripts/generated/hardware_git_sync.en.txt] [--out-cs=scripts/generated/hardware_git_sync.cs.txt]
+    Usage:
+      php scripts/git_hardware_sync.php [--source=scripts/hardware_clusters.json] [--out-en=scripts/generated/hardware_git_sync.en.txt] [--out-cs=scripts/generated/hardware_git_sync.cs.txt]
 
-TXT;
+    TXT;
 
     fwrite(STDOUT, $usage);
 }
 
 function resolvePath($root, $path)
 {
-    if ($path === '') return $root;
-    if ($path[0] === '/') return $path;
+    if ($path === '') {
+        return $root;
+    }
+    if ($path[0] === '/') {
+        return $path;
+    }
     return $root . '/' . $path;
 }
 
@@ -104,18 +110,22 @@ function validateSource($data)
     $errors = [];
 
     if (!isset($data['metadata']) || !is_array($data['metadata'])) {
-        $errors[] = "missing metadata object";
+        $errors[] = 'missing metadata object';
         return $errors;
     }
 
     foreach (['source_en', 'source_cs', 'first_committed'] as $field) {
-        if (!isset($data['metadata'][$field]) || !is_string($data['metadata'][$field]) || $data['metadata'][$field] === '') {
+        if (
+            !isset($data['metadata'][$field]) ||
+            !is_string($data['metadata'][$field]) ||
+            $data['metadata'][$field] === ''
+        ) {
             $errors[] = "metadata.{$field} must be a non-empty string";
         }
     }
 
     if (!isset($data['organizations']) || !is_array($data['organizations'])) {
-        $errors[] = "missing organizations array";
+        $errors[] = 'missing organizations array';
         return $errors;
     }
 
@@ -133,7 +143,9 @@ function validateSource($data)
             }
         }
 
-        if (!isset($org['clusters']) || !is_array($org['clusters'])) continue;
+        if (!isset($org['clusters']) || !is_array($org['clusters'])) {
+            continue;
+        }
 
         foreach ($org['clusters'] as $clusterIndex => $cluster) {
             $clusterPrefix = "{$prefix}.clusters[{$clusterIndex}]";
@@ -157,14 +169,16 @@ function renderPage($data, $language)
 {
     $isEnglish = $language === 'en';
 
-    $title = $isEnglish ? 'Hardware (Git sync pilot, sample data)' : 'Hardware (pilot synchronizace z Gitu, ukázková data)';
+    $title = $isEnglish
+        ? 'Hardware (Git sync pilot, sample data)'
+        : 'Hardware (pilot synchronizace z Gitu, ukázková data)';
     $intro = $isEnglish
         ? "This page is generated from ''scripts/hardware_clusters.json'' by ''scripts/git_hardware_sync.php''."
         : "Tato stránka je generována ze souboru ''scripts/hardware_clusters.json'' skriptem ''scripts/git_hardware_sync.php''.";
     $sourceLabel = $isEnglish ? 'Data source' : 'Zdroj dat';
     $source = $isEnglish ? $data['metadata']['source_en'] : $data['metadata']['source_cs'];
     $dateLabel = $isEnglish ? 'Data first committed' : 'Data poprvé uložena do Gitu';
-    $clusterLabel = $isEnglish ? 'Cluster' : 'Cluster';
+    $clusterLabel = 'Cluster';
     $cpuLabel = 'CPU';
     $nodesLabel = $isEnglish ? 'nodes' : 'uzlů';
     $locationLabel = $isEnglish ? 'Location' : 'Lokalita';
@@ -212,7 +226,9 @@ function renderPage($data, $language)
 function ensureParentDirectory($path)
 {
     $dir = dirname($path);
-    if (is_dir($dir)) return;
+    if (is_dir($dir)) {
+        return;
+    }
 
     if (!mkdir($dir, 0775, true) && !is_dir($dir)) {
         fwrite(STDERR, "hardware sync failed: unable to create directory {$dir}\n");

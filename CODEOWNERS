@@ -1,21 +1,2 @@
-# Default owner for the whole repository.
+# One owner for the whole repository.
 * @romanguyen
-
-# News and outage content should always request review.
-/data/pages/**/news/** @romanguyen
-/data/pages/**/outages/** @romanguyen
-/data/pages/**/variants/news.txt @romanguyen
-
-# Hardware content and its generator inputs are a protected area.
-/data/pages/**/resources/hardware*.txt @romanguyen
-/data/media/hardware/** @romanguyen
-/scripts/git_hardware_sync.php @romanguyen
-/scripts/hardware_clusters.json @romanguyen
-
-# Reused upstream tables: converter, its configuration and the generated pages.
-/scripts/reuse_tables.py @romanguyen
-/scripts/reuse_tables.json @romanguyen
-/data/pages/*/resources/frontends.txt @romanguyen
-/data/pages/*/resources/storages.txt @romanguyen
-/data/pages/*/resources/storages-ssh.txt @romanguyen
-/data/pages/*/resources/gpu-clusters.txt @romanguyen

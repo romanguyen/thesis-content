@@ -1,13 +1,20 @@
 # MetaCentrum Wiki Content Repository
 
-This repository stores versioned DokuWiki content for offline editing,
-review, and controlled sync to live wiki host.
+This repository stores the versioned DokuWiki pages and media of the MetaCentrum prototype for offline editing,
+review, and controlled sync to the live wiki host. The wiki itself (DokuWiki, the `reskin` template and its plugins)
+is the sibling `dokuwiki` repository; place both folders side by side, as described in its README.
 
 ## Scope
 
 - tracked pages: `data/pages/**`
 - tracked media: `data/media/**`
-- excluded demo/default content: `data/pages/wiki/**`, `data/pages/playground/**`, `data/media/wiki/**`
+- DokuWiki's bundled `wiki:` and `playground:` pages are not part of this repository
+
+## Requirements
+
+- PHP 8.0 or newer for `scripts/git_pr_check.php` and `scripts/git_hardware_sync.php` (CI uses PHP 8.2)
+- Python 3.7 or newer, standard library only, for `scripts/reuse_tables.py`
+- Git; `reuse_tables.py` also needs network access unless `--upstream` is given
 
 ## Offline contributor workflow
 
@@ -26,13 +33,21 @@ the allowlist, CRLF, trailing whitespace, a missing final newline, unbalanced `[
 links to a page missing from `data/pages`, and bold that DokuWiki 2026-07-14 shows as literal asterisks (a space just
 inside `**`, an empty `****`, bold across a blank line). Link targets are resolved with DokuWiki's ID rules (relative links, `ns:` start
 pages, anchors); links to DokuWiki's bundled `wiki:` and `playground:` pages are not checked. List lines that start with
-`* ` or `- ` without the two leading spaces only produce a warning. Checker regressions: `php scripts/tests/git_pr_check.php`
-(the same check job also runs them and `scripts/tests/test_reuse_tables.py`).
+`* ` or `- ` without the two leading spaces only produce a warning.
+
+## Tests
+
+```bash
+php scripts/tests/git_pr_check.php        # content checker
+python3 scripts/tests/test_reuse_tables.py  # table reuse, no network needed
+```
+
+The `validate-content-repo` job in `.github/workflows/pr-check.yml` runs both on every pull request.
 
 ## How content reaches the demo server
 
 The server keeps a clone of `main` and updates it every 5 minutes with `deploy/content-pull.sh` from the
-application repository (`romanguyen/thesis`). The wiki cannot change that clone: pages and media change only
+`dokuwiki` repository. The wiki cannot change that clone: pages and media change only
 through pull requests to this repository, and nothing is pushed from the server.
 
 ## Selective one-way sync pilot (hardware)
@@ -89,6 +104,17 @@ No CI check regenerates these pages: the script has no pinned upstream commit, s
 request with whatever upstream looks like at that moment. Regenerate with `reuse_tables.py` and review the diff in the
 pull request. Edit the configuration or the script, not the generated pages.
 
+## Hardware catalogue
+
+`data/media/hardware/catalog.json` holds the machine details (CPU, memory, storage, network, owner, picture) that
+the template's hardware drawer (`lib/tpl/reskin/js/hardware-drawer.js` in `dokuwiki`) shows for each cluster.
+
 ## Change notes and provenance
 
 Dated notes on content repairs and the origin of media and news texts are in [PROVENANCE.md](PROVENANCE.md).
+
+## Licence
+
+The scripts in `scripts/` are under the MIT licence (`scripts/LICENSE`). Page texts and media come from the
+MetaCentrum and CESNET websites and documentation; their origin is recorded in [PROVENANCE.md](PROVENANCE.md) and on
+the reused pages.

@@ -15,7 +15,7 @@
     "ram": "1536 GiB",
     "storage": "2x 960GB NVMe",
     "network": "Ethernet 1Gbit/s, Omni-Path",
-    "comment": "A machine inteded for jobs requiring large amounts of memory.",
+    "comment": "A machine intended for jobs requiring large amounts of memory.",
     "comment_cs": "Stroj určený pro úlohy vyžadující velké množství paměti.",
     "owner": "Institute of Botany CAS",
     "owner_cs": "Ústav botaniky AV ČR",

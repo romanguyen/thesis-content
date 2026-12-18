@@ -1,8 +1,7 @@
 ====== Hardware ======
 
-**Static prototype snapshot, not current availability.** Its observation date and upstream provenance are not established here. Use the [[https://my.metacentrum.cz/|MetaCentrum resource portal]] for current information.
+**Snapshot of the former MetaVO hardware list, not current availability.** For current information use the [[https://my.metacentrum.cz/|MetaCentrum resource portal]].
 
-This page redesign follows the original MetaVO split: inventory first, technical profile second.
 Use **Detail** in the cluster table to open full machine profile in the side drawer.
 
 ===== Institution overview =====
@@ -81,11 +80,11 @@ Use **Detail** in the cluster table to open full machine profile in the side dra
 
 ===== Related links =====
 
-  * [[https://my.metacentrum.cz/|MetaCentrum resource portal (replaces the former MetaVO inventory destination)]]
+  * [[https://my.metacentrum.cz/|MetaCentrum resource portal]]
 
 ===== Note =====
 
-The original prototype cites [[https://metavo.metacentrum.cz/pbsmon2/hardware|the former MetaVO hardware URL]] as its snapshot source and keeps the index-first + drawer-detail workflow. The cluster names are not linked: the former per-cluster pages no longer exist on the MetaCentrum website, and their MetaVO addresses redirect to the general portal. No current machine state or renewed upstream-data integration is claimed.
+The data comes from [[https://metavo.metacentrum.cz/pbsmon2/hardware|the former MetaVO hardware list]]. The cluster names are not linked, because the per-cluster pages no longer exist and their addresses redirect to the general portal.
 
 ===== Photo source =====
 

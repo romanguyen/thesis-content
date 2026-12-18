@@ -1,31 +1,39 @@
 # Content change notes and provenance
 
-Dated notes on content repairs, replaced references and the origin of media and news texts. The operating guide is [README.md](README.md).
+Where the pages and media of this repository come from, and what was changed when they were copied. How to work
+with the repository is described in [README.md](README.md).
 
-## T2 representative content repairs (16 November 2026)
+## Repairs of the imported pages (16 November 2026)
 
-Application/template changes and browser drivers remain in sibling `dokuwiki`; the bounded result and source identities are recorded in the thesis evidence, which is not part of this repository.
+- News pages keep their original dates, heading IDs and links to the original articles; a short introduction says
+  that they are an archive.
+- The contact pages had three maps embedded as inline PNG data, which DokuWiki does not display. The images were
+  saved as media files (table below). Two Prague thumbnails that no longer exist were replaced by links to their
+  source. The phone number is plain text, because DokuWiki treated the `tel:` link as a missing wiki page.
+- The hardware pages say that the data is a snapshot and link to the current MetaCentrum portal.
+- The elements showcase marks its sample figures and cards as examples and contains a video and an image example.
 
-- CS/EN news retain their imported dates, heading IDs and original permalinks. Their new introduction explicitly identifies the historical archive, not current announcements. The template now preserves this native introduction.
-- Contact pages identify addresses/travel instructions/maps as archival. Three unsupported inline PNG data URIs in each language now use the **same decoded bytes** as native media. Original Mapy links remain. Two unavailable remote Prague thumbnails are replaced by descriptive historical source links; link availability and current addresses are not certified. The phone number is plain text because the native parser treated `tel:` as a missing wiki page; no global URL-scheme configuration was changed.
-- CS/EN hardware pages now explicitly say the snapshot date/provenance and current machine availability are unverified. The former MetaVO inventory URL was observed redirecting to `https://my.metacentrum.cz/`; the current-resource link now names that general portal, while original source/cluster references are retained as historical and may redirect there rather than to a machine profile.
-- The existing CS/EN elements showcase now labels sample metrics/cards as demonstrations, uses the current MetaCentrum layout name, and includes native video/image examples. Maps are **static embedded images**, not interactive map frames. No iframe plugin or raw HTML permission was added.
+### Replaced links
 
-### Replacement references (no page IDs renamed)
-
-| Previous reference | Replacement |
+| Previous link | Replacement |
 | --- | --- |
 | CS/EN contacts: Prague / České Budějovice / Plzeň inline PNG data | `:contacts:prague-map.png` / `:contacts:ceske-budejovice-map.png` / `:contacts:plzen-map.png` |
-| EN About links `en:about:meta`, `en:devel`, `en:devel:virtualization`, `en:results` | The corresponding existing `:start` page IDs |
+| EN About links `en:about:meta`, `en:devel`, `en:devel:virtualization`, `en:results` | The corresponding `:start` pages |
 | CS About/contact links `cs:vo`, and CS About `cs:vo:auger` | `cs:vo:start`, `cs:vo:auger:start` |
-| CS MetaVO grid link `cs:sluzby:grid` | `cs:sluzby:grid:start`, with a descriptive grid-service label |
-| CS/EN contact link parsed as `tel:420234680222` | Readable `+420 234 680 222` text, not a fabricated wiki destination |
+| CS MetaVO grid link `cs:sluzby:grid` | `cs:sluzby:grid:start` |
+| CS/EN contact link `tel:420234680222` | Plain text `+420 234 680 222` |
 
-### Media provenance and limits
+### Media made or extracted for this repository
 
-The contact PNGs were decoded from both pre-T2 authored contact pages and checked byte-for-byte between languages. Their SHA-256s are `092681b1c9c460f8aa34e6234278011602e24ee6af90581fef22e41e8178be54` (Prague), `f180967a86e792233708fbc7085519c5b6df31728dcf956426607119e00a66bd` (České Budějovice), and `08f1244fe282496d4d16a394c687c8b8d2ef4b1af75ddb6d731bf7ccd8c5dadf` (Plzeň). This preserves existing assets; it does **not** establish their original supplier, date or redistribution permission. Those decisions remain open in T0/D4.
+| File | Origin | SHA-256 |
+| --- | --- | --- |
+| `:contacts:prague-map.png` | Inline image of the original contact page | `092681b1c9c460f8aa34e6234278011602e24ee6af90581fef22e41e8178be54` |
+| `:contacts:ceske-budejovice-map.png` | Inline image of the original contact page | `f180967a86e792233708fbc7085519c5b6df31728dcf956426607119e00a66bd` |
+| `:contacts:plzen-map.png` | Inline image of the original contact page | `08f1244fe282496d4d16a394c687c8b8d2ef4b1af75ddb6d731bf7ccd8c5dadf` |
+| `:demo:embedding-sample.webm` | Made with FFmpeg: a two-second silent blue frame for the video example | |
 
-`data/media/demo/embedding-sample.webm` is a generated two-second silent blue frame, not infrastructure footage or third-party media. Adjacent CS/EN prose describes its entire content. It needs no autoplay, external video service or runtime FFmpeg installation. Reproduction command (FFmpeg was already installed):
+The contact maps come from the MetaCentrum website; their original author and licence are not known. The video was
+made with:
 
 ```sh
 ffmpeg -hide_banner -loglevel error -f lavfi \
@@ -33,11 +41,9 @@ ffmpeg -hide_banner -loglevel error -f lavfi \
   data/media/demo/embedding-sample.webm
 ```
 
-The illustrative server-room image was already present in this repository; the showcase does not claim it depicts a particular site. Media/source permissions, a full content migration, current external service availability and two separately deployed websites have not been approved or certified by these local repairs.
+## Local copies of media and news (26 November 2026)
 
-## Lockdown content changes (26 November 2026)
-
-### Media provenance (lockdown)
+### Media provenance
 
 Downloaded on 2026-11-26 so pages no longer load them from other sites. The bytes are unchanged; this records where
 they came from, not a redistribution permission.
@@ -51,7 +57,7 @@ they came from, not a redistribution permission.
 | `:news:2026:seminar-metacentrum-2026-cs.png` (800×400 PNG) | `cs:news:2026-09-02-metacentrum-seminar-cesnet-conference-2026` | `https://metavo.metacentrum.cz/export/sites/meta/images/other/seminar-metacentrum5-mensi.png_1380298540.png` | `3f5814bdc2910ba24805be537f696dfb7c0634a95d1b7f5e87b0f793a177b09a` |
 | `:news:2026:seminar-metacentrum-2026-en.jpg` (800×400 JPEG) | `en:news:2026-09-02-metacentrum-seminar-cesnet-conference-2026` | `https://metavo.metacentrum.cz/export/sites/meta/images/other/seminar-metacentra5-EN.jpg_1380298540.jpg` | `e6c265664934b68dddd666722950996944dbf09e79317fce139ef039321f2bfa` |
 
-### News text provenance (lockdown)
+### News text provenance
 
 The six newest articles in each language were taken on 2026-11-26 from the MetaVO news lists
 `https://metavo.metacentrum.cz/cs/news/news.jsp` and `https://metavo.metacentrum.cz/en/news/news.jsp`.

@@ -1,6 +1,6 @@
 ====== Contacts ======
 
-**Imported contact directory:** addresses, travel instructions and maps are archival; confirm them with [[meta@cesnet.cz|MetaCentrum support]] before visiting. The maps are not live navigation.
+**Archived contact page:** the addresses and directions may be out of date; check them with [[meta@cesnet.cz|MetaCentrum support]] before visiting.
 
 If for some reason you need to personally meet one of our user support workers, you can do so at following addresses:
 
